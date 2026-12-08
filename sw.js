@@ -23,7 +23,7 @@ self.addEventListener('fetch', function(event){
   if(req.method !== 'GET') return;
   event.respondWith(
     fetch(req).then(function(res){
-      if(res && res.status === 200 && (req.mode === 'navigate' || new URL(req.url).origin === self.location.origin)){
+      if(res && res.status === 200 && (req.mode === 'navigate' || req.url.indexOf(self.registration.scope) === 0)){
         var copy = res.clone();
         caches.open(CACHE_NAME).then(function(cache){ cache.put(req, copy); }).catch(function(){});
       }
