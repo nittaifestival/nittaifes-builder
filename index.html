@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja" data-hatch-color-scheme="dark" data-hatch-accent="blue"><head><script data-hatch-cvm-opaque-url-compat="" nonce="">(function(){var WINDOW=window;var HREF=WINDOW.location&&WINDOW.location.href;if(typeof HREF!=="string"||HREF.indexOf("blob:null/")!==0)return;var NATIVE_URL=WINDOW.URL;var NATIVE_REFLECT=WINDOW.Reflect;var SYNTHETIC_ORIGIN="https://hatch-cvm.invalid";WINDOW.URL=new Proxy(NATIVE_URL,{construct:function(target,args){if(args.length>1){var base=args[1];var baseValue=typeof base==="string"?base:base&&typeof base.href==="string"?base.href:String(base);if(baseValue.indexOf("null/")===0){var syntheticBase=new NATIVE_URL(SYNTHETIC_ORIGIN+"/"+baseValue.slice(5));var resolved=new NATIVE_URL(args[0],syntheticBase);return {href:"null"+resolved.pathname+resolved.search+resolved.hash};}}return NATIVE_REFLECT.construct(target,args);}});})();</script><script data-hatch-cvm-storage="" nonce="">try{(function(){var APPLY=Reflect.apply;var GET=Reflect.get;var HAS=Object.prototype.hasOwnProperty;var ERROR=window.DOMException;var PROTO=window.Storage?window.Storage.prototype:Object.prototype;var make=function(){var data=new Map();var used=0;var write=function(key,value){key=String(key);value=String(value);var next=used+key.length+value.length-(data.has(key)?key.length+data.get(key).length:0);if(next>5000000)throw new ERROR("The quota has been exceeded.","QuotaExceededError");data.set(key,value);used=next;};var erase=function(key){key=String(key);if(!data.has(key))return;used-=key.length+data.get(key).length;data.delete(key);};var api={getItem:function(key){key=String(key);return data.has(key)?data.get(key):null;},setItem:function(key,value){write(key,value);},removeItem:function(key){erase(key);},clear:function(){data.clear();used=0;},key:function(index){var keys=Array.from(data.keys());index=Number(index);return index>=0&&index<keys.length?keys[index]:null;}};var target=Object.create(PROTO);var member=function(name){return name==="length"||APPLY(HAS,api,[name])||name in target;};return new Proxy(target,{get:function(_,name){if(name==="length")return data.size;if(typeof name==="string"&&APPLY(HAS,api,[name]))return api[name];if(typeof name!=="string"||name in target)return GET(target,name);return data.has(name)?data.get(name):undefined;},set:function(_,name,value){if(typeof name==="string"&&!member(name))write(name,value);return true;},has:function(_,name){return member(name)||(typeof name==="string"&&data.has(name));},deleteProperty:function(_,name){if(typeof name==="string")erase(name);return true;},ownKeys:function(){return Array.from(data.keys());},getOwnPropertyDescriptor:function(_,name){return typeof name==="string"&&data.has(name)?{value:data.get(name),writable:true,enumerable:true,configurable:true}:undefined;}});};var install=function(name){try{void window[name];return;}catch{}var storage=make();Object.defineProperty(window,name,{configurable:true,enumerable:true,get:function(){return storage;}});};install("localStorage");install("sessionStorage");})();}catch{}</script><script data-hatch-cvm-bridge="" nonce="">(function(){var TOKEN="a5b81009-04e2-41ec-b425-beadb390bc85";var PORT=null;var POST=null;var CLOSE=null;var RECEIVERS=new WeakMap();var ADD=window.addEventListener.bind(window);var REMOVE=window.removeEventListener.bind(window);var DISPATCH=window.dispatchEvent.bind(window);var APPLY=Reflect.apply;var WEAK_GET=WeakMap.prototype.get;var WEAK_SET=WeakMap.prototype.set;var STOP=window.Event.prototype.stopImmediatePropagation;var PREVENT=window.Event.prototype.preventDefault;var ASSIGN=Object.assign;var DEFINE=Object.defineProperty;var ERROR=Error;var STRING=String;var MESSAGE_EVENT=window.MessageEvent;var SIGNALS=Object.create(null);var SIGNAL_COUNT=0;var CONSOLE_ROWS=0;var CONSOLE_COUNTS=Object.create(null);var PENDING=[];var DELIVERY_EVENT=null;var DELIVERY_CONSUMED=false;var DELIVERY_FAILED=false;var DELIVERY_ERROR;var receiver=function(listener){var wrapped=APPLY(WEAK_GET,RECEIVERS,[listener]);if(wrapped)return wrapped;wrapped=function(event){try{if(typeof listener==="function")return APPLY(listener,window,[event]);if(listener&&typeof listener.handleEvent==="function")return listener.handleEvent(event);}catch(listenerError){if(event!==DELIVERY_EVENT)throw listenerError;if(DELIVERY_CONSUMED){DELIVERY_FAILED=true;DELIVERY_ERROR=listenerError;}}};APPLY(WEAK_SET,RECEIVERS,[listener,wrapped]);return wrapped;};window.addEventListener=function(type,listener,options){if(type!=="message"||listener==null)return ADD(type,listener,options);return ADD(type,receiver(listener),options);};window.removeEventListener=function(type,listener,options){if(type!=="message"||listener==null)return REMOVE(type,listener,options);var wrapped=APPLY(WEAK_GET,RECEIVERS,[listener]);return REMOVE(type,wrapped||listener,options);};var reply=function(data){var message=ASSIGN({bridgeToken:TOKEN},data);if(POST!==null){POST(message);return;}if(PENDING.length<14)PENDING.push(message);};var reportSignal=function(signal,resourceKind,consoleErrorKind,consoleErrorCount){var key=signal==="console_error"?signal+":"+consoleErrorKind+":"+consoleErrorCount:signal;if(SIGNAL_COUNT>=12||SIGNALS[key]||(signal==="console_error"&&CONSOLE_ROWS>=8))return;SIGNALS[key]=true;SIGNAL_COUNT+=1;if(signal==="console_error")CONSOLE_ROWS+=1;var message={type:"cvm-bridge:runtime-signal",protocol:1,signal:signal};if(resourceKind)message.resourceKind=resourceKind;if(consoleErrorKind){message.consoleErrorKind=consoleErrorKind;message.consoleErrorCount=consoleErrorCount;}reply(message);};var consoleKind=function(args){if(args.length===0)return "no_arguments";var kind=typeof args[0];if(kind==="string"||kind==="object"||kind==="function")return kind;if(kind==="number"||kind==="boolean"||kind==="bigint"||kind==="symbol"||kind==="undefined")return "primitive";return "other";};var CONSOLE=window.console;var CONSOLE_ERROR=CONSOLE&&CONSOLE.error;if(typeof CONSOLE_ERROR==="function"){try{CONSOLE.error=function(){try{var kind=consoleKind(arguments);var count=(CONSOLE_COUNTS[kind]||0)+1;CONSOLE_COUNTS[kind]=count;if(count===1||count===2||count===4||count===8||count===16||count===32)reportSignal("console_error",null,kind,count);}catch{}return APPLY(CONSOLE_ERROR,CONSOLE,arguments);};}catch{}}var resourceKind=function(target){var tag=target&&target.nodeName;if(tag==="SCRIPT")return "script";if(tag==="LINK")return target.rel&&STRING(target.rel).toLowerCase().split(/\s+/).includes("stylesheet")?"stylesheet":"other";if(tag==="IMG")return "image";if(tag==="AUDIO"||tag==="VIDEO"||tag==="SOURCE"||tag==="TRACK")return "media";if(tag==="IFRAME"||tag==="FRAME")return "frame";return "other";};var reportParsed=function(){reply({type:"cvm-bridge:document-loaded"});};var reportLoaded=function(){reportSignal("document_loaded");};ADD("pagehide",function(){reply({type:"cvm-bridge:document-unloading"});},{capture:true,once:true});ADD("error",function(runtimeErrorEvent){var target=runtimeErrorEvent.target;if(target&&target!==window&&target!==document)reportSignal("resource_load_error",resourceKind(target));else reportSignal("uncaught_exception");},true);ADD("unhandledrejection",function(){reportSignal("unhandled_rejection");});var SHD_POST=(function(){var send=parent.postMessage.bind(parent);return function(m){send(m,"*");};})();var SHD_ROWS=0;var SHD_SEEN=Object.create(null);var SHD_TYPES=["AbortError","AggregateError","DataCloneError","Error","EvalError","HierarchyRequestError","IndexSizeError","InvalidAccessError","InvalidCharacterError","InvalidStateError","NetworkError","NotAllowedError","NotFoundError","NotReadableError","NotSupportedError","QuotaExceededError","RangeError","ReferenceError","SecurityError","SyntaxError","TimeoutError","TypeError","URIError"];var SHD_ERROR=Error;var shdType=function(value){try{var name=value&&typeof value==="object"?value.name:undefined;if(typeof name==="string"&&SHD_TYPES.indexOf(name)!==-1)return name;return value instanceof SHD_ERROR?"CustomError":"NonError";}catch(typeError){return "NonError";}};var shdReport=function(kind,value){var errorType=shdType(value);var key=kind+":"+errorType;if(SHD_ROWS>=20||SHD_SEEN[key])return;SHD_SEEN[key]=true;SHD_ROWS+=1;SHD_POST({type:"hatch:space:html-error",protocol:1,errorCode:"internal_error",errorType:errorType});};ADD("error",function(errorEvent){var target=errorEvent.target;if(target&&target.nodeType===1)return;shdReport("uncaught",errorEvent.error);},true);ADD("unhandledrejection",function(rejectionEvent){shdReport("rejection",rejectionEvent.reason);});ADD("message",function(checkEvent){var data=checkEvent.data;if(checkEvent.source!==parent||!data||typeof data!=="object"||data.type!=="hatch:space:blank-check"||data.protocol!==1||typeof data.nonce!=="string"||data.nonce.length!==36)return;var blank;try{blank=(() => { const b = document.body; if (!b) return true; if ((b.innerText || '').trim().length > 0) return false; for (const el of b.querySelectorAll('img,svg,canvas,video,iframe,input,button')) { const r = el.getBoundingClientRect(); if (r.width * r.height > 0) return false; } return true; })();}catch(blankError){return;}SHD_POST({type:"hatch:space:blank-result",protocol:1,nonce:data.nonce,blank:blank===true});},true);SHD_POST({type:"hatch:space:document-start",protocol:1});try{(function(ADD){var APPLY=Reflect.apply;var CONSTRUCT=Reflect.construct;var LISTEN=EventTarget.prototype.addEventListener;var ABORT=window.DOMException;var ELEMENT=window.HTMLMediaElement;var MEDIA=ELEMENT&&ELEMENT.prototype;var PLAY=MEDIA&&MEDIA.play;var PAUSE=MEDIA&&MEDIA.pause;var CONTEXT=window.AudioContext||window.webkitAudioContext;var RESUME=CONTEXT&&CONTEXT.prototype.resume;var SUSPEND=CONTEXT&&CONTEXT.prototype.suspend;var HELD=false;var PLAYING=new Set();var CONTEXTS=new Set();var RESTART=new Set();var WAITING=[];var quiet=function(result){if(result&&typeof result.catch==="function")result.catch(function(){});};var wait=function(target,start){return new Promise(function(resolve,reject){WAITING.push({target:target,start:start,resolve:resolve,reject:reject});});};var cancel=function(target){RESTART.delete(target);for(var i=WAITING.length-1;i>=0;i-=1)if(WAITING[i].target===target){var waiting=WAITING.splice(i,1)[0];waiting.reject(new ABORT("The request was interrupted.","AbortError"));}};var pauseMedia=function(media){if(media.paused||media.ended)return;RESTART.add(media);APPLY(PAUSE,media,[]);};var suspendContext=function(context){if(context.state==="closed")return;RESTART.add(context);quiet(APPLY(SUSPEND,context,[]));};if(typeof PLAY==="function"&&typeof PAUSE==="function"){var onStop=function(){if(this.paused||this.ended)PLAYING.delete(this);};var onEmptied=function(){PLAYING.delete(this);RESTART.delete(this);};var watch=function(media){APPLY(LISTEN,media,["play",onPlay]);APPLY(LISTEN,media,["pause",onStop]);APPLY(LISTEN,media,["ended",onStop]);APPLY(LISTEN,media,["emptied",onEmptied]);};var onPlay=function(playEvent){var media=playEvent.target;if(!(media instanceof ELEMENT))return;watch(media);PLAYING.add(media);if(HELD)pauseMedia(media);};ADD("play",onPlay,true);MEDIA.play=function(){var media=this;if(media instanceof ELEMENT){watch(media);if(HELD)return wait(media,function(){return APPLY(PLAY,media,[]);});}return APPLY(PLAY,media,arguments);};MEDIA.pause=function(){cancel(this);return APPLY(PAUSE,this,arguments);};}if(typeof CONTEXT==="function"&&typeof RESUME==="function"&&typeof SUSPEND==="function"){var onState=function(){if(this.state==="closed"){CONTEXTS.delete(this);RESTART.delete(this);}else if(HELD&&this.state==="running")suspendContext(this);};var TRACKED=new Proxy(CONTEXT,{construct:function(target,args,newTarget){var context=CONSTRUCT(target,args,newTarget);CONTEXTS.add(context);APPLY(LISTEN,context,["statechange",onState]);if(HELD)suspendContext(context);return context;}});if(window.AudioContext===CONTEXT)window.AudioContext=TRACKED;if(window.webkitAudioContext===CONTEXT)window.webkitAudioContext=TRACKED;CONTEXT.prototype.resume=function(){var context=this;if(HELD&&CONTEXTS.has(context))return wait(context,function(){return APPLY(RESUME,context,[]);});return APPLY(RESUME,context,arguments);};CONTEXT.prototype.suspend=function(){cancel(this);return APPLY(SUSPEND,this,arguments);};}var hold=function(){if(HELD)return;HELD=true;PLAYING.forEach(function(media){try{pauseMedia(media);}catch{}});PLAYING.clear();CONTEXTS.forEach(function(context){try{if(context.state==="running")suspendContext(context);}catch{}});};var release=function(){if(!HELD)return;HELD=false;var restart=RESTART;RESTART=new Set();var waiting=WAITING;WAITING=[];restart.forEach(function(target){try{if(CONTEXTS.has(target))quiet(APPLY(RESUME,target,[]));else if(target.paused&&!target.ended)quiet(APPLY(PLAY,target,[]));}catch{}});for(var i=0;i<waiting.length;i+=1){var entry=waiting[i];try{entry.resolve(entry.start());}catch(startError){entry.reject(startError);}}};ADD("message",function(audioEvent){var data=audioEvent.data;if(audioEvent.source!==parent||!data||typeof data!=="object"||data.type!=="hatch:space:audio"||data.protocol!==1||typeof data.audible!=="boolean")return;if(data.audible)release();else hold();},true);})(ADD);}catch{}var LOCATION=window.location;var URL_CONSTRUCTOR=window.URL;var GET_ELEMENT_BY_ID=window.Document.prototype.getElementById;var GET_ELEMENTS_BY_TAG_NAME=window.Document.prototype.getElementsByTagName;var scrollToFragment=function(fragment){if(!fragment)return;var decoded=fragment;try{decoded=decodeURIComponent(fragment);}catch{}var target=APPLY(GET_ELEMENT_BY_ID,document,[fragment])||APPLY(GET_ELEMENT_BY_ID,document,[decoded]);if(!target){var anchors=APPLY(GET_ELEMENTS_BY_TAG_NAME,document,["a"]);for(var anchorIndex=0;anchorIndex<anchors.length&&!target;anchorIndex+=1){var anchorName=anchors[anchorIndex].getAttribute("name");if(anchorName===fragment||anchorName===decoded)target=anchors[anchorIndex];}}if(target){if(typeof target.scrollIntoView==="function")target.scrollIntoView();}else if(decoded.toLowerCase()==="top")window.scrollTo(0,0);};var parseUrl=function(value){if(typeof value!=="string")return null;try{return new URL_CONSTRUCTOR(value,document.baseURI);}catch{return null;}};var withoutFragment=function(href){var hashIndex=href.indexOf("#");return hashIndex===-1?href:href.slice(0,hashIndex);};var targetsThisFrame=function(target){if(target===null){var base=document.querySelector("base[target]");target=base?base.getAttribute("target"):"";}target=STRING(target).trim().toLowerCase();return target===""||target==="_self";};var OPEN_SPACE_LINK=(function(){var SCOPE={"sourceSlug":"burotukuzu-mili-teturu","sourceOrigin":"https://muse.ai","appOrigin":"https://muse.ai","allowRelative":true};var RESOLVE=function r(e,t){if(0===e.length||e.length>2048||/[\s\\\u0000-\u001f\u007f]/.test(e)||e.startsWith("#"))return null;let r=e;if(/^https?:\/\//i.test(e)){let n=/^[Hh][Tt][Tt][Pp][Ss]:\/\/[^/?#@]+\/s\/([a-z0-9-]{1,200})\/([A-Za-z0-9_-]{43})$/.exec(e);if(null!=n&&null!=n[1]&&null!=n[2])return{kind:"share",shortcode:n[1],shareKey:n[2]};let a=/^(https?:\/\/[^/?#]+)(\/[^#]*)?(#.*)?$/i.exec(e);if(null==a||null==a[1])return null;try{let e=new URL(a[1]);if(""!==e.username||""!==e.password||e.origin!==t.sourceOrigin&&e.origin!==t.appOrigin)return null}catch{return null}r=(a[2]??"/")+(a[3]??"")}else t.allowRelative&&/^\.\.\/[A-Za-z0-9]/.test(e)&&(r=`/spaces/v2/${e.slice(3)}`);let n=/^\/(?:spaces\/v2|space|library\/artifacts)\/([A-Za-z0-9][A-Za-z0-9_-]{0,127})\/?([?#].*)?$/.exec(r);return null==n||null==n[1]||n[1]===t.sourceSlug?null:null!=n[2]?{kind:"unsupported"}:{kind:"space",slug:n[1]}};var POST=parent.postMessage.bind(parent);var PREVENT=Event.prototype.preventDefault;var ADD=window.addEventListener.bind(window);var APPLY=Reflect.apply;var GET=Element.prototype.getAttribute;var HAS=Element.prototype.hasAttribute;var PATH=Event.prototype.composedPath;var MATCHES=Element.prototype.matches;var ROOT_PATH=location.pathname;var URL_CTOR=URL;var CHANNEL=MessageChannel;var PORT_POST=MessagePort.prototype.postMessage;var PORT_CLOSE=MessagePort.prototype.close;var PORT_START=MessagePort.prototype.start;var LISTEN=EventTarget.prototype.addEventListener;var KEY=null;var PORT=null;var close=function(){if(PORT!==null){APPLY(PORT_POST,PORT,[{type:"closed"}]);APPLY(PORT_CLOSE,PORT,[]);PORT=null;}};ADD("pagehide",close,true);if(KEY!==null){var channel=new CHANNEL();PORT=channel.port1;APPLY(LISTEN,PORT,["message",function(event){if(event.data?.type==="finished")close();}]);APPLY(PORT_START,PORT,[]);POST({type:"hatch:space:link-bootstrap",protocol:1,k:KEY},"*",[channel.port2]);var cleanUrl=new URL_CTOR(location.href);cleanUrl.searchParams.delete("__hatch_space_link_key");history.replaceState(history.state,"",cleanUrl.href);}if(!SCOPE.sourceOrigin)SCOPE.sourceOrigin=location.origin;ADD("message",function(event){if(!event.isTrusted||event.source!==parent)return;var data=event.data;if(!data||data.protocol!==1)return;if(KEY!==null&&data.type==="hatch:space:link-host-ready"){SCOPE.appOrigin=event.origin;return;}if(data.type!=="hatch:space:confirm-open"||PORT===null||data.id!==KEY||event.origin!==SCOPE.appOrigin||typeof data.challenge!=="string"||data.challenge.length!==36)return;APPLY(PORT_POST,PORT,[{type:"confirmed",challenge:data.challenge}]);});return function(event){if(!event.isTrusted||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||!navigator.userActivation?.isActive)return false;var path=APPLY(PATH,event,[]);var link=null;for(var i=0;i<path.length;i+=1){var node=path[i];if(!(node instanceof Element))continue;if(APPLY(MATCHES,node,['[inert],[disabled],[aria-disabled="true"]']))return false;if(link===null&&APPLY(MATCHES,node,["a,area"]))link=node;}if(link===null||APPLY(HAS,link,["download"]))return false;var target=APPLY(GET,link,["target"]);if(target===null){var base=document.querySelector("base[target]");target=base?APPLY(GET,base,["target"]):"";}if(!["","_self","_top","_parent","_blank"].includes((target||"").toLowerCase()))return false;var href=APPLY(GET,link,["href"])??APPLY(GET,link,["xlink:href"]);var relative=SCOPE.allowRelative&&location.pathname===ROOT_PATH;var hrefBase=document.querySelector("base[href]");if(hrefBase){try{var baseUrl=new URL_CTOR(APPLY(GET,hrefBase,["href"]),location.href);relative=relative&&!baseUrl.search&&!baseUrl.hash&&((baseUrl.origin===SCOPE.sourceOrigin&&baseUrl.pathname===ROOT_PATH)||(baseUrl.origin===SCOPE.appOrigin&&baseUrl.pathname==="/spaces/v2/"+SCOPE.sourceSlug+"/"));}catch{relative=false;}}if(typeof href!=="string")return false;var destination=RESOLVE(href,{...SCOPE,allowRelative:relative});if(destination===null||(destination.kind==="share"&&(KEY!==null||(target||"").toLowerCase()==="_blank")))return false;APPLY(PREVENT,event,[]);POST({type:"hatch:space:open",protocol:1,href:href},"*");return true;};})();var guardClick=function(clickEvent){if(OPEN_SPACE_LINK(clickEvent))return;if(clickEvent.defaultPrevented||clickEvent.button!==0||clickEvent.metaKey||clickEvent.ctrlKey||clickEvent.shiftKey||clickEvent.altKey)return;var path=clickEvent.composedPath();var link=null;for(var pathIndex=0;pathIndex<path.length&&link===null;pathIndex+=1){var node=path[pathIndex];if(node&&typeof node.matches==="function"&&node.matches("a,area"))link=node;}if(link===null||!(link.hasAttribute("href")||link.hasAttribute("xlink:href"))||link.hasAttribute("download")||!targetsThisFrame(link.getAttribute("target")))return;var href=link.href;if(typeof href!=="string")href=href&&href.baseVal;var destination=parseUrl(href);if(destination!==null&&destination.protocol==="javascript:")return;APPLY(PREVENT,clickEvent,[]);if(destination!==null&&destination.href.indexOf("#")!==-1&&withoutFragment(destination.href)===withoutFragment(LOCATION.href))scrollToFragment(destination.hash.slice(1));};ADD("click",function(event){if(!event.isTrusted)guardClick(event);});(function(){var ADD=EventTarget.prototype.addEventListener;var REMOVE=EventTarget.prototype.removeEventListener;var APPLY=Reflect.apply;var PATH=Event.prototype.composedPath;var STOPPED=Object.getOwnPropertyDescriptor(Event.prototype,"cancelBubble").get;var PENDING=null;var TARGETS=[];var clear=function(){PENDING=null;var targets=TARGETS;TARGETS=[];for(var i=0;i<targets.length;i+=1)APPLY(REMOVE,targets[i],["click",finish]);};var finish=function(event){if(event!==PENDING)return;if(this!==window&&!APPLY(STOPPED,event,[]))return;clear();guardClick(event);};APPLY(ADD,window,["pagehide",clear,true]);APPLY(ADD,window,["click",function(event){if(!event.isTrusted)return;clear();var path=APPLY(PATH,event,[]);PENDING=event;TARGETS=path;try{for(var i=0;i<path.length;i+=1)APPLY(ADD,path[i],["click",finish]);}catch(error){clear();throw error;}},true]);})();ADD("submit",function(submitEvent){var form=submitEvent.target;var submitter=submitEvent.submitter;if(submitEvent.defaultPrevented||!form||form.nodeName!=="FORM")return;var formValue=function(submitterName,formName){return submitter&&submitter.hasAttribute(submitterName)?submitter.getAttribute(submitterName):form.getAttribute(formName);};if(STRING(formValue("formmethod","method")||"").trim().toLowerCase()==="dialog"||!targetsThisFrame(formValue("formtarget","target")))return;var destination=parseUrl(formValue("formaction","action")||LOCATION.href);if(destination!==null&&destination.protocol==="javascript:")return;APPLY(PREVENT,submitEvent,[]);});var WAIT_HOSTS={"ajax.googleapis.com":"google_libraries","cdn.jsdelivr.net":"jsdelivr","cdn.tailwindcss.com":"tailwind","cdnjs.cloudflare.com":"cdnjs","code.jquery.com":"jquery","esm.sh":"esm_sh","fastly.jsdelivr.net":"jsdelivr","fonts.googleapis.com":"google_fonts","fonts.gstatic.com":"google_fonts","kit.fontawesome.com":"fontawesome","unpkg.com":"unpkg","use.fontawesome.com":"fontawesome"};var HAS_OWN=Object.prototype.hasOwnProperty;var WAITING=[];var WAIT_STATE="";var WAIT_REPORTS=0;var MUTATION_OBSERVER=window.MutationObserver;var waitHost=function(element){var url=parseUrl(element.getAttribute("src")||element.getAttribute("href"));return url!==null&&APPLY(HAS_OWN,WAIT_HOSTS,[url.hostname])?WAIT_HOSTS[url.hostname]:"other";};var blocksParse=function(node){if(!node||node.nodeType!==1)return false;if(node.nodeName==="SCRIPT"){var scriptType=STRING(node.type).trim().toLowerCase();return node.hasAttribute("src")&&!node.async&&!node.defer&&(scriptType===""||scriptType.indexOf("javascript")!==-1||scriptType.indexOf("ecmascript")!==-1);}var rel=STRING(node.rel).toLowerCase().split(/\s+/);return node.nodeName==="LINK"&&node.hasAttribute("href")&&rel.includes("stylesheet")&&!rel.includes("alternate");};var postWaiting=function(){if(POST===null||WAIT_REPORTS>=64)return;WAIT_REPORTS+=1;POST({type:"cvm-bridge:document-waiting",bridgeToken:TOKEN,waiting:WAIT_STATE});};var reportWaiting=function(){var waiting=null;for(var waitIndex=0;waitIndex<WAITING.length&&waiting===null;waitIndex+=1)if(WAITING[waitIndex].nodeName==="SCRIPT")waiting=WAITING[waitIndex];if(waiting===null&&WAITING.length>0)waiting=WAITING[0];var state=waiting===null?"none":(waiting.nodeName==="SCRIPT"?"script":"stylesheet")+":"+waitHost(waiting);if(state===WAIT_STATE)return;WAIT_STATE=state;postWaiting();};var settleWaiting=function(settleEvent){var settled=WAITING.indexOf(settleEvent.target);if(settled===-1)return;WAITING.splice(settled,1);reportWaiting();};var DOCUMENT_ADD=document.addEventListener.bind(document);DOCUMENT_ADD("load",settleWaiting,true);DOCUMENT_ADD("error",settleWaiting,true);if(typeof MUTATION_OBSERVER==="function"){var WAIT_OBSERVER=new MUTATION_OBSERVER(function(records){if(document.readyState!=="loading")return;for(var recordIndex=0;recordIndex<records.length;recordIndex+=1){var added=records[recordIndex].addedNodes;for(var addedIndex=0;addedIndex<added.length;addedIndex+=1)if(blocksParse(added[addedIndex]))WAITING.push(added[addedIndex]);}reportWaiting();});WAIT_OBSERVER.observe(document,{childList:true,subtree:true});ADD("DOMContentLoaded",function(){WAIT_OBSERVER.disconnect();WAITING.length=0;reportWaiting();},{once:true});}ADD("message",function(messageEvent){var data=messageEvent.data;if(messageEvent.source!==parent||!data||typeof data!=="object"||data.bridgeToken!==TOKEN)return;if(data.type==="cvm-inner:install-bridge"&&PORT===null){APPLY(STOP,messageEvent,[]);var bridgePort=messageEvent.ports&&messageEvent.ports[0];if(!bridgePort)return;PORT=bridgePort;POST=PORT.postMessage.bind(PORT);CLOSE=PORT.close;for(var pendingIndex=0;pendingIndex<PENDING.length;pendingIndex+=1)POST(PENDING[pendingIndex]);PENDING.length=0;if(WAIT_STATE!=="")postWaiting();PORT.onmessage=function(portEvent){var portData=portEvent.data;if(!portData||typeof portData!=="object"||portData.bridgeToken!==TOKEN)return;if(portData.type!=="cvm-bridge:init-port"||typeof portData.id!=="string")return;var tunnel=portEvent.ports&&portEvent.ports[0];if(!tunnel){reply({type:"cvm-bridge:tunnel-failed",id:portData.id,message:"Missing tunnel port"});return;}var consumed=false;var receiverEvent=new MESSAGE_EVENT("message",{data:{type:"bundle:init-port"},source:null});DEFINE(receiverEvent,"ports",{get:function(){consumed=true;DELIVERY_CONSUMED=true;APPLY(STOP,receiverEvent,[]);return [tunnel];}});try{DELIVERY_EVENT=receiverEvent;DELIVERY_CONSUMED=false;DELIVERY_FAILED=false;DELIVERY_ERROR=undefined;DISPATCH(receiverEvent);DELIVERY_EVENT=null;if(DELIVERY_FAILED)throw DELIVERY_ERROR;if(!consumed)throw new ERROR("Missing bundle tunnel receiver");reply({type:"cvm-bridge:tunnel-ready",id:portData.id});}catch(err){DELIVERY_EVENT=null;try{APPLY(CLOSE,tunnel,[]);}catch{}var errorMessage;try{errorMessage=err&&typeof err==="object"&&typeof err.message==="string"?err.message:STRING(err);}catch{errorMessage="Bundle tunnel receiver failed";}reply({type:"cvm-bridge:tunnel-failed",id:portData.id,message:errorMessage});}};PORT.start();if(document.readyState==="loading")ADD("DOMContentLoaded",reportParsed,{once:true});else reportParsed();if(document.readyState==="complete")reportLoaded();else ADD("load",reportLoaded,{once:true});return;}if(data.type!=="cvm-bridge:confirm-document"||PORT===null||typeof data.id!=="string")return;reply({type:"cvm-bridge:document-confirmed",id:data.id});});ADD("error",function(errorEvent){if(DELIVERY_EVENT===null||!DELIVERY_CONSUMED)return;DELIVERY_FAILED=true;DELIVERY_ERROR=errorEvent.error||new ERROR(errorEvent.message||"Bundle tunnel receiver failed");APPLY(PREVENT,errorEvent,[]);},{capture:true});parent.postMessage({type:"cvm-inner:document-ready",bridgeToken:TOKEN},"*");})();</script><style>html img,html video,html canvas{height:revert-layer}@layer base{:where(button,[role=button],[role=tab],[role=menuitem],[role=option],[role=switch],[role=checkbox],[role=radio],a[href],summary,select,input:is([type=checkbox],[type=radio],[type=file],[type=range],[type=color],[type=submit],[type=button],[type=reset])){cursor:pointer}:where(:disabled,[aria-disabled=true]){cursor:not-allowed}@media (hover:hover){:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:hover:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent),color-mix(in srgb,currentColor 9%,transparent))}}:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:active:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 16%,transparent),color-mix(in srgb,currentColor 16%,transparent))}:where(:focus-visible){outline:2px solid var(--space-accent,var(--accent,Highlight));outline-offset:2px}:where(body){overflow-wrap:break-word}}</style>
+<html lang="ja" data-hatch-color-scheme="dark" data-hatch-accent="blue"><head><script data-hatch-cvm-opaque-url-compat="" nonce="">(function(){var WINDOW=window;var HREF=WINDOW.location&&WINDOW.location.href;if(typeof HREF!=="string"||HREF.indexOf("blob:null/")!==0)return;var NATIVE_URL=WINDOW.URL;var NATIVE_REFLECT=WINDOW.Reflect;var SYNTHETIC_ORIGIN="https://hatch-cvm.invalid";WINDOW.URL=new Proxy(NATIVE_URL,{construct:function(target,args){if(args.length>1){var base=args[1];var baseValue=typeof base==="string"?base:base&&typeof base.href==="string"?base.href:String(base);if(baseValue.indexOf("null/")===0){var syntheticBase=new NATIVE_URL(SYNTHETIC_ORIGIN+"/"+baseValue.slice(5));var resolved=new NATIVE_URL(args[0],syntheticBase);return {href:"null"+resolved.pathname+resolved.search+resolved.hash};}}return NATIVE_REFLECT.construct(target,args);}});})();</script><script data-hatch-cvm-storage="" nonce="">try{(function(){var APPLY=Reflect.apply;var GET=Reflect.get;var HAS=Object.prototype.hasOwnProperty;var ERROR=window.DOMException;var PROTO=window.Storage?window.Storage.prototype:Object.prototype;var make=function(){var data=new Map();var used=0;var write=function(key,value){key=String(key);value=String(value);var next=used+key.length+value.length-(data.has(key)?key.length+data.get(key).length:0);if(next>5000000)throw new ERROR("The quota has been exceeded.","QuotaExceededError");data.set(key,value);used=next;};var erase=function(key){key=String(key);if(!data.has(key))return;used-=key.length+data.get(key).length;data.delete(key);};var api={getItem:function(key){key=String(key);return data.has(key)?data.get(key):null;},setItem:function(key,value){write(key,value);},removeItem:function(key){erase(key);},clear:function(){data.clear();used=0;},key:function(index){var keys=Array.from(data.keys());index=Number(index);return index>=0&&index<keys.length?keys[index]:null;}};var target=Object.create(PROTO);var member=function(name){return name==="length"||APPLY(HAS,api,[name])||name in target;};return new Proxy(target,{get:function(_,name){if(name==="length")return data.size;if(typeof name==="string"&&APPLY(HAS,api,[name]))return api[name];if(typeof name!=="string"||name in target)return GET(target,name);return data.has(name)?data.get(name):undefined;},set:function(_,name,value){if(typeof name==="string"&&!member(name))write(name,value);return true;},has:function(_,name){return member(name)||(typeof name==="string"&&data.has(name));},deleteProperty:function(_,name){if(typeof name==="string")erase(name);return true;},ownKeys:function(){return Array.from(data.keys());},getOwnPropertyDescriptor:function(_,name){return typeof name==="string"&&data.has(name)?{value:data.get(name),writable:true,enumerable:true,configurable:true}:undefined;}});};var install=function(name){try{void window[name];return;}catch{}var storage=make();Object.defineProperty(window,name,{configurable:true,enumerable:true,get:function(){return storage;}});};install("localStorage");install("sessionStorage");})();}catch{}</script><script data-hatch-cvm-bridge="" nonce="">(function(){var TOKEN="bb8a8db4-675a-4b0b-b589-f9f918dc4857";var PORT=null;var POST=null;var CLOSE=null;var RECEIVERS=new WeakMap();var ADD=window.addEventListener.bind(window);var REMOVE=window.removeEventListener.bind(window);var DISPATCH=window.dispatchEvent.bind(window);var APPLY=Reflect.apply;var WEAK_GET=WeakMap.prototype.get;var WEAK_SET=WeakMap.prototype.set;var STOP=window.Event.prototype.stopImmediatePropagation;var PREVENT=window.Event.prototype.preventDefault;var ASSIGN=Object.assign;var DEFINE=Object.defineProperty;var ERROR=Error;var STRING=String;var MESSAGE_EVENT=window.MessageEvent;var SIGNALS=Object.create(null);var SIGNAL_COUNT=0;var CONSOLE_ROWS=0;var CONSOLE_COUNTS=Object.create(null);var PENDING=[];var DELIVERY_EVENT=null;var DELIVERY_CONSUMED=false;var DELIVERY_FAILED=false;var DELIVERY_ERROR;var receiver=function(listener){var wrapped=APPLY(WEAK_GET,RECEIVERS,[listener]);if(wrapped)return wrapped;wrapped=function(event){try{if(typeof listener==="function")return APPLY(listener,window,[event]);if(listener&&typeof listener.handleEvent==="function")return listener.handleEvent(event);}catch(listenerError){if(event!==DELIVERY_EVENT)throw listenerError;if(DELIVERY_CONSUMED){DELIVERY_FAILED=true;DELIVERY_ERROR=listenerError;}}};APPLY(WEAK_SET,RECEIVERS,[listener,wrapped]);return wrapped;};window.addEventListener=function(type,listener,options){if(type!=="message"||listener==null)return ADD(type,listener,options);return ADD(type,receiver(listener),options);};window.removeEventListener=function(type,listener,options){if(type!=="message"||listener==null)return REMOVE(type,listener,options);var wrapped=APPLY(WEAK_GET,RECEIVERS,[listener]);return REMOVE(type,wrapped||listener,options);};var reply=function(data){var message=ASSIGN({bridgeToken:TOKEN},data);if(POST!==null){POST(message);return;}if(PENDING.length<14)PENDING.push(message);};var reportSignal=function(signal,resourceKind,consoleErrorKind,consoleErrorCount){var key=signal==="console_error"?signal+":"+consoleErrorKind+":"+consoleErrorCount:signal;if(SIGNAL_COUNT>=12||SIGNALS[key]||(signal==="console_error"&&CONSOLE_ROWS>=8))return;SIGNALS[key]=true;SIGNAL_COUNT+=1;if(signal==="console_error")CONSOLE_ROWS+=1;var message={type:"cvm-bridge:runtime-signal",protocol:1,signal:signal};if(resourceKind)message.resourceKind=resourceKind;if(consoleErrorKind){message.consoleErrorKind=consoleErrorKind;message.consoleErrorCount=consoleErrorCount;}reply(message);};var consoleKind=function(args){if(args.length===0)return "no_arguments";var kind=typeof args[0];if(kind==="string"||kind==="object"||kind==="function")return kind;if(kind==="number"||kind==="boolean"||kind==="bigint"||kind==="symbol"||kind==="undefined")return "primitive";return "other";};var CONSOLE=window.console;var CONSOLE_ERROR=CONSOLE&&CONSOLE.error;if(typeof CONSOLE_ERROR==="function"){try{CONSOLE.error=function(){try{var kind=consoleKind(arguments);var count=(CONSOLE_COUNTS[kind]||0)+1;CONSOLE_COUNTS[kind]=count;if(count===1||count===2||count===4||count===8||count===16||count===32)reportSignal("console_error",null,kind,count);}catch{}return APPLY(CONSOLE_ERROR,CONSOLE,arguments);};}catch{}}var resourceKind=function(target){var tag=target&&target.nodeName;if(tag==="SCRIPT")return "script";if(tag==="LINK")return target.rel&&STRING(target.rel).toLowerCase().split(/\s+/).includes("stylesheet")?"stylesheet":"other";if(tag==="IMG")return "image";if(tag==="AUDIO"||tag==="VIDEO"||tag==="SOURCE"||tag==="TRACK")return "media";if(tag==="IFRAME"||tag==="FRAME")return "frame";return "other";};var reportParsed=function(){reply({type:"cvm-bridge:document-loaded"});};var reportLoaded=function(){reportSignal("document_loaded");};ADD("pagehide",function(){reply({type:"cvm-bridge:document-unloading"});},{capture:true,once:true});ADD("error",function(runtimeErrorEvent){var target=runtimeErrorEvent.target;if(target&&target!==window&&target!==document)reportSignal("resource_load_error",resourceKind(target));else reportSignal("uncaught_exception");},true);ADD("unhandledrejection",function(){reportSignal("unhandled_rejection");});var SHD_POST=(function(){var send=parent.postMessage.bind(parent);return function(m){send(m,"*");};})();var SHD_ROWS=0;var SHD_SEEN=Object.create(null);var SHD_TYPES=["AbortError","AggregateError","DataCloneError","Error","EvalError","HierarchyRequestError","IndexSizeError","InvalidAccessError","InvalidCharacterError","InvalidStateError","NetworkError","NotAllowedError","NotFoundError","NotReadableError","NotSupportedError","QuotaExceededError","RangeError","ReferenceError","SecurityError","SyntaxError","TimeoutError","TypeError","URIError"];var SHD_ERROR=Error;var shdType=function(value){try{var name=value&&typeof value==="object"?value.name:undefined;if(typeof name==="string"&&SHD_TYPES.indexOf(name)!==-1)return name;return value instanceof SHD_ERROR?"CustomError":"NonError";}catch(typeError){return "NonError";}};var shdReport=function(kind,value){var errorType=shdType(value);var key=kind+":"+errorType;if(SHD_ROWS>=20||SHD_SEEN[key])return;SHD_SEEN[key]=true;SHD_ROWS+=1;SHD_POST({type:"hatch:space:html-error",protocol:1,errorCode:"internal_error",errorType:errorType});};ADD("error",function(errorEvent){var target=errorEvent.target;if(target&&target.nodeType===1)return;shdReport("uncaught",errorEvent.error);},true);ADD("unhandledrejection",function(rejectionEvent){shdReport("rejection",rejectionEvent.reason);});ADD("message",function(checkEvent){var data=checkEvent.data;if(checkEvent.source!==parent||!data||typeof data!=="object"||data.type!=="hatch:space:blank-check"||data.protocol!==1||typeof data.nonce!=="string"||data.nonce.length!==36)return;var blank;try{blank=(() => { const b = document.body; if (!b) return true; if ((b.innerText || '').trim().length > 0) return false; for (const el of b.querySelectorAll('img,svg,canvas,video,iframe,input,button')) { const r = el.getBoundingClientRect(); if (r.width * r.height > 0) return false; } return true; })();}catch(blankError){return;}SHD_POST({type:"hatch:space:blank-result",protocol:1,nonce:data.nonce,blank:blank===true});},true);SHD_POST({type:"hatch:space:document-start",protocol:1});try{(function(ADD){var APPLY=Reflect.apply;var CONSTRUCT=Reflect.construct;var LISTEN=EventTarget.prototype.addEventListener;var ABORT=window.DOMException;var ELEMENT=window.HTMLMediaElement;var MEDIA=ELEMENT&&ELEMENT.prototype;var PLAY=MEDIA&&MEDIA.play;var PAUSE=MEDIA&&MEDIA.pause;var CONTEXT=window.AudioContext||window.webkitAudioContext;var RESUME=CONTEXT&&CONTEXT.prototype.resume;var SUSPEND=CONTEXT&&CONTEXT.prototype.suspend;var HELD=false;var PLAYING=new Set();var CONTEXTS=new Set();var RESTART=new Set();var WAITING=[];var quiet=function(result){if(result&&typeof result.catch==="function")result.catch(function(){});};var wait=function(target,start){return new Promise(function(resolve,reject){WAITING.push({target:target,start:start,resolve:resolve,reject:reject});});};var cancel=function(target){RESTART.delete(target);for(var i=WAITING.length-1;i>=0;i-=1)if(WAITING[i].target===target){var waiting=WAITING.splice(i,1)[0];waiting.reject(new ABORT("The request was interrupted.","AbortError"));}};var pauseMedia=function(media){if(media.paused||media.ended)return;RESTART.add(media);APPLY(PAUSE,media,[]);};var suspendContext=function(context){if(context.state==="closed")return;RESTART.add(context);quiet(APPLY(SUSPEND,context,[]));};if(typeof PLAY==="function"&&typeof PAUSE==="function"){var onStop=function(){if(this.paused||this.ended)PLAYING.delete(this);};var onEmptied=function(){PLAYING.delete(this);RESTART.delete(this);};var watch=function(media){APPLY(LISTEN,media,["play",onPlay]);APPLY(LISTEN,media,["pause",onStop]);APPLY(LISTEN,media,["ended",onStop]);APPLY(LISTEN,media,["emptied",onEmptied]);};var onPlay=function(playEvent){var media=playEvent.target;if(!(media instanceof ELEMENT))return;watch(media);PLAYING.add(media);if(HELD)pauseMedia(media);};ADD("play",onPlay,true);MEDIA.play=function(){var media=this;if(media instanceof ELEMENT){watch(media);if(HELD)return wait(media,function(){return APPLY(PLAY,media,[]);});}return APPLY(PLAY,media,arguments);};MEDIA.pause=function(){cancel(this);return APPLY(PAUSE,this,arguments);};}if(typeof CONTEXT==="function"&&typeof RESUME==="function"&&typeof SUSPEND==="function"){var onState=function(){if(this.state==="closed"){CONTEXTS.delete(this);RESTART.delete(this);}else if(HELD&&this.state==="running")suspendContext(this);};var TRACKED=new Proxy(CONTEXT,{construct:function(target,args,newTarget){var context=CONSTRUCT(target,args,newTarget);CONTEXTS.add(context);APPLY(LISTEN,context,["statechange",onState]);if(HELD)suspendContext(context);return context;}});if(window.AudioContext===CONTEXT)window.AudioContext=TRACKED;if(window.webkitAudioContext===CONTEXT)window.webkitAudioContext=TRACKED;CONTEXT.prototype.resume=function(){var context=this;if(HELD&&CONTEXTS.has(context))return wait(context,function(){return APPLY(RESUME,context,[]);});return APPLY(RESUME,context,arguments);};CONTEXT.prototype.suspend=function(){cancel(this);return APPLY(SUSPEND,this,arguments);};}var hold=function(){if(HELD)return;HELD=true;PLAYING.forEach(function(media){try{pauseMedia(media);}catch{}});PLAYING.clear();CONTEXTS.forEach(function(context){try{if(context.state==="running")suspendContext(context);}catch{}});};var release=function(){if(!HELD)return;HELD=false;var restart=RESTART;RESTART=new Set();var waiting=WAITING;WAITING=[];restart.forEach(function(target){try{if(CONTEXTS.has(target))quiet(APPLY(RESUME,target,[]));else if(target.paused&&!target.ended)quiet(APPLY(PLAY,target,[]));}catch{}});for(var i=0;i<waiting.length;i+=1){var entry=waiting[i];try{entry.resolve(entry.start());}catch(startError){entry.reject(startError);}}};ADD("message",function(audioEvent){var data=audioEvent.data;if(audioEvent.source!==parent||!data||typeof data!=="object"||data.type!=="hatch:space:audio"||data.protocol!==1||typeof data.audible!=="boolean")return;if(data.audible)release();else hold();},true);})(ADD);}catch{}var LOCATION=window.location;var URL_CONSTRUCTOR=window.URL;var GET_ELEMENT_BY_ID=window.Document.prototype.getElementById;var GET_ELEMENTS_BY_TAG_NAME=window.Document.prototype.getElementsByTagName;var scrollToFragment=function(fragment){if(!fragment)return;var decoded=fragment;try{decoded=decodeURIComponent(fragment);}catch{}var target=APPLY(GET_ELEMENT_BY_ID,document,[fragment])||APPLY(GET_ELEMENT_BY_ID,document,[decoded]);if(!target){var anchors=APPLY(GET_ELEMENTS_BY_TAG_NAME,document,["a"]);for(var anchorIndex=0;anchorIndex<anchors.length&&!target;anchorIndex+=1){var anchorName=anchors[anchorIndex].getAttribute("name");if(anchorName===fragment||anchorName===decoded)target=anchors[anchorIndex];}}if(target){if(typeof target.scrollIntoView==="function")target.scrollIntoView();}else if(decoded.toLowerCase()==="top")window.scrollTo(0,0);};var parseUrl=function(value){if(typeof value!=="string")return null;try{return new URL_CONSTRUCTOR(value,document.baseURI);}catch{return null;}};var withoutFragment=function(href){var hashIndex=href.indexOf("#");return hashIndex===-1?href:href.slice(0,hashIndex);};var targetsThisFrame=function(target){if(target===null){var base=document.querySelector("base[target]");target=base?base.getAttribute("target"):"";}target=STRING(target).trim().toLowerCase();return target===""||target==="_self";};var OPEN_SPACE_LINK=(function(){var SCOPE={"sourceSlug":"burotukuzu-mili-teturu","sourceOrigin":"https://muse.ai","appOrigin":"https://muse.ai","allowRelative":true};var RESOLVE=function r(e,t){if(0===e.length||e.length>2048||/[\s\\\u0000-\u001f\u007f]/.test(e)||e.startsWith("#"))return null;let r=e;if(/^https?:\/\//i.test(e)){let n=/^[Hh][Tt][Tt][Pp][Ss]:\/\/[^/?#@]+\/s\/([a-z0-9-]{1,200})\/([A-Za-z0-9_-]{43})$/.exec(e);if(null!=n&&null!=n[1]&&null!=n[2])return{kind:"share",shortcode:n[1],shareKey:n[2]};let a=/^(https?:\/\/[^/?#]+)(\/[^#]*)?(#.*)?$/i.exec(e);if(null==a||null==a[1])return null;try{let e=new URL(a[1]);if(""!==e.username||""!==e.password||e.origin!==t.sourceOrigin&&e.origin!==t.appOrigin)return null}catch{return null}r=(a[2]??"/")+(a[3]??"")}else t.allowRelative&&/^\.\.\/[A-Za-z0-9]/.test(e)&&(r=`/spaces/v2/${e.slice(3)}`);let n=/^\/(?:spaces\/v2|space|library\/artifacts)\/([A-Za-z0-9][A-Za-z0-9_-]{0,127})\/?([?#].*)?$/.exec(r);return null==n||null==n[1]||n[1]===t.sourceSlug?null:null!=n[2]?{kind:"unsupported"}:{kind:"space",slug:n[1]}};var POST=parent.postMessage.bind(parent);var PREVENT=Event.prototype.preventDefault;var ADD=window.addEventListener.bind(window);var APPLY=Reflect.apply;var GET=Element.prototype.getAttribute;var HAS=Element.prototype.hasAttribute;var PATH=Event.prototype.composedPath;var MATCHES=Element.prototype.matches;var ROOT_PATH=location.pathname;var URL_CTOR=URL;var CHANNEL=MessageChannel;var PORT_POST=MessagePort.prototype.postMessage;var PORT_CLOSE=MessagePort.prototype.close;var PORT_START=MessagePort.prototype.start;var LISTEN=EventTarget.prototype.addEventListener;var KEY=null;var PORT=null;var close=function(){if(PORT!==null){APPLY(PORT_POST,PORT,[{type:"closed"}]);APPLY(PORT_CLOSE,PORT,[]);PORT=null;}};ADD("pagehide",close,true);if(KEY!==null){var channel=new CHANNEL();PORT=channel.port1;APPLY(LISTEN,PORT,["message",function(event){if(event.data?.type==="finished")close();}]);APPLY(PORT_START,PORT,[]);POST({type:"hatch:space:link-bootstrap",protocol:1,k:KEY},"*",[channel.port2]);var cleanUrl=new URL_CTOR(location.href);cleanUrl.searchParams.delete("__hatch_space_link_key");history.replaceState(history.state,"",cleanUrl.href);}if(!SCOPE.sourceOrigin)SCOPE.sourceOrigin=location.origin;ADD("message",function(event){if(!event.isTrusted||event.source!==parent)return;var data=event.data;if(!data||data.protocol!==1)return;if(KEY!==null&&data.type==="hatch:space:link-host-ready"){SCOPE.appOrigin=event.origin;return;}if(data.type!=="hatch:space:confirm-open"||PORT===null||data.id!==KEY||event.origin!==SCOPE.appOrigin||typeof data.challenge!=="string"||data.challenge.length!==36)return;APPLY(PORT_POST,PORT,[{type:"confirmed",challenge:data.challenge}]);});return function(event){if(!event.isTrusted||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||!navigator.userActivation?.isActive)return false;var path=APPLY(PATH,event,[]);var link=null;for(var i=0;i<path.length;i+=1){var node=path[i];if(!(node instanceof Element))continue;if(APPLY(MATCHES,node,['[inert],[disabled],[aria-disabled="true"]']))return false;if(link===null&&APPLY(MATCHES,node,["a,area"]))link=node;}if(link===null||APPLY(HAS,link,["download"]))return false;var target=APPLY(GET,link,["target"]);if(target===null){var base=document.querySelector("base[target]");target=base?APPLY(GET,base,["target"]):"";}if(!["","_self","_top","_parent","_blank"].includes((target||"").toLowerCase()))return false;var href=APPLY(GET,link,["href"])??APPLY(GET,link,["xlink:href"]);var relative=SCOPE.allowRelative&&location.pathname===ROOT_PATH;var hrefBase=document.querySelector("base[href]");if(hrefBase){try{var baseUrl=new URL_CTOR(APPLY(GET,hrefBase,["href"]),location.href);relative=relative&&!baseUrl.search&&!baseUrl.hash&&((baseUrl.origin===SCOPE.sourceOrigin&&baseUrl.pathname===ROOT_PATH)||(baseUrl.origin===SCOPE.appOrigin&&baseUrl.pathname==="/spaces/v2/"+SCOPE.sourceSlug+"/"));}catch{relative=false;}}if(typeof href!=="string")return false;var destination=RESOLVE(href,{...SCOPE,allowRelative:relative});if(destination===null||(destination.kind==="share"&&(KEY!==null||(target||"").toLowerCase()==="_blank")))return false;APPLY(PREVENT,event,[]);POST({type:"hatch:space:open",protocol:1,href:href},"*");return true;};})();var guardClick=function(clickEvent){if(OPEN_SPACE_LINK(clickEvent))return;if(clickEvent.defaultPrevented||clickEvent.button!==0||clickEvent.metaKey||clickEvent.ctrlKey||clickEvent.shiftKey||clickEvent.altKey)return;var path=clickEvent.composedPath();var link=null;for(var pathIndex=0;pathIndex<path.length&&link===null;pathIndex+=1){var node=path[pathIndex];if(node&&typeof node.matches==="function"&&node.matches("a,area"))link=node;}if(link===null||!(link.hasAttribute("href")||link.hasAttribute("xlink:href"))||link.hasAttribute("download")||!targetsThisFrame(link.getAttribute("target")))return;var href=link.href;if(typeof href!=="string")href=href&&href.baseVal;var destination=parseUrl(href);if(destination!==null&&destination.protocol==="javascript:")return;APPLY(PREVENT,clickEvent,[]);if(destination!==null&&destination.href.indexOf("#")!==-1&&withoutFragment(destination.href)===withoutFragment(LOCATION.href))scrollToFragment(destination.hash.slice(1));};ADD("click",function(event){if(!event.isTrusted)guardClick(event);});(function(){var ADD=EventTarget.prototype.addEventListener;var REMOVE=EventTarget.prototype.removeEventListener;var APPLY=Reflect.apply;var PATH=Event.prototype.composedPath;var STOPPED=Object.getOwnPropertyDescriptor(Event.prototype,"cancelBubble").get;var PENDING=null;var TARGETS=[];var clear=function(){PENDING=null;var targets=TARGETS;TARGETS=[];for(var i=0;i<targets.length;i+=1)APPLY(REMOVE,targets[i],["click",finish]);};var finish=function(event){if(event!==PENDING)return;if(this!==window&&!APPLY(STOPPED,event,[]))return;clear();guardClick(event);};APPLY(ADD,window,["pagehide",clear,true]);APPLY(ADD,window,["click",function(event){if(!event.isTrusted)return;clear();var path=APPLY(PATH,event,[]);PENDING=event;TARGETS=path;try{for(var i=0;i<path.length;i+=1)APPLY(ADD,path[i],["click",finish]);}catch(error){clear();throw error;}},true]);})();ADD("submit",function(submitEvent){var form=submitEvent.target;var submitter=submitEvent.submitter;if(submitEvent.defaultPrevented||!form||form.nodeName!=="FORM")return;var formValue=function(submitterName,formName){return submitter&&submitter.hasAttribute(submitterName)?submitter.getAttribute(submitterName):form.getAttribute(formName);};if(STRING(formValue("formmethod","method")||"").trim().toLowerCase()==="dialog"||!targetsThisFrame(formValue("formtarget","target")))return;var destination=parseUrl(formValue("formaction","action")||LOCATION.href);if(destination!==null&&destination.protocol==="javascript:")return;APPLY(PREVENT,submitEvent,[]);});var WAIT_HOSTS={"ajax.googleapis.com":"google_libraries","cdn.jsdelivr.net":"jsdelivr","cdn.tailwindcss.com":"tailwind","cdnjs.cloudflare.com":"cdnjs","code.jquery.com":"jquery","esm.sh":"esm_sh","fastly.jsdelivr.net":"jsdelivr","fonts.googleapis.com":"google_fonts","fonts.gstatic.com":"google_fonts","kit.fontawesome.com":"fontawesome","unpkg.com":"unpkg","use.fontawesome.com":"fontawesome"};var HAS_OWN=Object.prototype.hasOwnProperty;var WAITING=[];var WAIT_STATE="";var WAIT_REPORTS=0;var MUTATION_OBSERVER=window.MutationObserver;var waitHost=function(element){var url=parseUrl(element.getAttribute("src")||element.getAttribute("href"));return url!==null&&APPLY(HAS_OWN,WAIT_HOSTS,[url.hostname])?WAIT_HOSTS[url.hostname]:"other";};var blocksParse=function(node){if(!node||node.nodeType!==1)return false;if(node.nodeName==="SCRIPT"){var scriptType=STRING(node.type).trim().toLowerCase();return node.hasAttribute("src")&&!node.async&&!node.defer&&(scriptType===""||scriptType.indexOf("javascript")!==-1||scriptType.indexOf("ecmascript")!==-1);}var rel=STRING(node.rel).toLowerCase().split(/\s+/);return node.nodeName==="LINK"&&node.hasAttribute("href")&&rel.includes("stylesheet")&&!rel.includes("alternate");};var postWaiting=function(){if(POST===null||WAIT_REPORTS>=64)return;WAIT_REPORTS+=1;POST({type:"cvm-bridge:document-waiting",bridgeToken:TOKEN,waiting:WAIT_STATE});};var reportWaiting=function(){var waiting=null;for(var waitIndex=0;waitIndex<WAITING.length&&waiting===null;waitIndex+=1)if(WAITING[waitIndex].nodeName==="SCRIPT")waiting=WAITING[waitIndex];if(waiting===null&&WAITING.length>0)waiting=WAITING[0];var state=waiting===null?"none":(waiting.nodeName==="SCRIPT"?"script":"stylesheet")+":"+waitHost(waiting);if(state===WAIT_STATE)return;WAIT_STATE=state;postWaiting();};var settleWaiting=function(settleEvent){var settled=WAITING.indexOf(settleEvent.target);if(settled===-1)return;WAITING.splice(settled,1);reportWaiting();};var DOCUMENT_ADD=document.addEventListener.bind(document);DOCUMENT_ADD("load",settleWaiting,true);DOCUMENT_ADD("error",settleWaiting,true);if(typeof MUTATION_OBSERVER==="function"){var WAIT_OBSERVER=new MUTATION_OBSERVER(function(records){if(document.readyState!=="loading")return;for(var recordIndex=0;recordIndex<records.length;recordIndex+=1){var added=records[recordIndex].addedNodes;for(var addedIndex=0;addedIndex<added.length;addedIndex+=1)if(blocksParse(added[addedIndex]))WAITING.push(added[addedIndex]);}reportWaiting();});WAIT_OBSERVER.observe(document,{childList:true,subtree:true});ADD("DOMContentLoaded",function(){WAIT_OBSERVER.disconnect();WAITING.length=0;reportWaiting();},{once:true});}ADD("message",function(messageEvent){var data=messageEvent.data;if(messageEvent.source!==parent||!data||typeof data!=="object"||data.bridgeToken!==TOKEN)return;if(data.type==="cvm-inner:install-bridge"&&PORT===null){APPLY(STOP,messageEvent,[]);var bridgePort=messageEvent.ports&&messageEvent.ports[0];if(!bridgePort)return;PORT=bridgePort;POST=PORT.postMessage.bind(PORT);CLOSE=PORT.close;for(var pendingIndex=0;pendingIndex<PENDING.length;pendingIndex+=1)POST(PENDING[pendingIndex]);PENDING.length=0;if(WAIT_STATE!=="")postWaiting();PORT.onmessage=function(portEvent){var portData=portEvent.data;if(!portData||typeof portData!=="object"||portData.bridgeToken!==TOKEN)return;if(portData.type!=="cvm-bridge:init-port"||typeof portData.id!=="string")return;var tunnel=portEvent.ports&&portEvent.ports[0];if(!tunnel){reply({type:"cvm-bridge:tunnel-failed",id:portData.id,message:"Missing tunnel port"});return;}var consumed=false;var receiverEvent=new MESSAGE_EVENT("message",{data:{type:"bundle:init-port"},source:null});DEFINE(receiverEvent,"ports",{get:function(){consumed=true;DELIVERY_CONSUMED=true;APPLY(STOP,receiverEvent,[]);return [tunnel];}});try{DELIVERY_EVENT=receiverEvent;DELIVERY_CONSUMED=false;DELIVERY_FAILED=false;DELIVERY_ERROR=undefined;DISPATCH(receiverEvent);DELIVERY_EVENT=null;if(DELIVERY_FAILED)throw DELIVERY_ERROR;if(!consumed)throw new ERROR("Missing bundle tunnel receiver");reply({type:"cvm-bridge:tunnel-ready",id:portData.id});}catch(err){DELIVERY_EVENT=null;try{APPLY(CLOSE,tunnel,[]);}catch{}var errorMessage;try{errorMessage=err&&typeof err==="object"&&typeof err.message==="string"?err.message:STRING(err);}catch{errorMessage="Bundle tunnel receiver failed";}reply({type:"cvm-bridge:tunnel-failed",id:portData.id,message:errorMessage});}};PORT.start();if(document.readyState==="loading")ADD("DOMContentLoaded",reportParsed,{once:true});else reportParsed();if(document.readyState==="complete")reportLoaded();else ADD("load",reportLoaded,{once:true});return;}if(data.type!=="cvm-bridge:confirm-document"||PORT===null||typeof data.id!=="string")return;reply({type:"cvm-bridge:document-confirmed",id:data.id});});ADD("error",function(errorEvent){if(DELIVERY_EVENT===null||!DELIVERY_CONSUMED)return;DELIVERY_FAILED=true;DELIVERY_ERROR=errorEvent.error||new ERROR(errorEvent.message||"Bundle tunnel receiver failed");APPLY(PREVENT,errorEvent,[]);},{capture:true});parent.postMessage({type:"cvm-inner:document-ready",bridgeToken:TOKEN},"*");})();</script><style>html img,html video,html canvas{height:revert-layer}@layer base{:where(button,[role=button],[role=tab],[role=menuitem],[role=option],[role=switch],[role=checkbox],[role=radio],a[href],summary,select,input:is([type=checkbox],[type=radio],[type=file],[type=range],[type=color],[type=submit],[type=button],[type=reset])){cursor:pointer}:where(:disabled,[aria-disabled=true]){cursor:not-allowed}@media (hover:hover){:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:hover:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent),color-mix(in srgb,currentColor 9%,transparent))}}:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:active:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 16%,transparent),color-mix(in srgb,currentColor 16%,transparent))}:where(:focus-visible){outline:2px solid var(--space-accent,var(--accent,Highlight));outline-offset:2px}:where(body){overflow-wrap:break-word}}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -24,7 +24,7 @@
   button,[role="button"],select,input,textarea{font-family:inherit}
   button,select,input:not([type="checkbox"]){min-height:44px}
   textarea{min-height:44px}
-  .wrap{max-width:1180px;margin:0 auto;padding:16px 16px 48px}
+  .wrap{max-width:1680px;margin:0 auto;padding:16px 16px 48px}
 
   /* steps */
   .steps{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
@@ -91,7 +91,9 @@
 
   /* layout */
   .cols{display:grid;grid-template-columns:1fr;gap:22px;margin-top:6px}
+  .cols>*{min-width:0}
   @media(min-width:960px){ .cols{grid-template-columns:1fr 1fr;align-items:start} .sticky{position:sticky;top:12px} }
+  @media(min-width:1500px){ .cols{grid-template-columns:minmax(520px,42%) 1fr} }
 
   /* editor blocks */
   .empty{background:var(--surface);border:2px dashed var(--line);border-radius:var(--radius);padding:26px 18px;text-align:center;color:var(--muted);font-size:15px}
@@ -287,6 +289,11 @@
   .fp .site-header .hnav.open{display:flex}
   .fp .site-header .hnav a{color:#003893;font-size:12.5px;text-decoration:none;border:1px solid #003893;padding:3px 9px;background:#fff}
   .fp .site-header.sticky{position:sticky;top:0;z-index:60;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+  /* バックスクリーン（一体化ユニット・プレビュー） */
+  .fp .backscreen{border:4px solid #ffffff;background:#000;margin-bottom:16px}
+  .fp .backscreen .site-header{border:none;margin:0}
+  .fp .backscreen .hero-board{border:none;margin:0;box-shadow:none}
+  .fp .backscreen .board-band{border:none;margin:0;border-top:2px solid rgba(255,255,255,.35)}
   /* ===== THE LIVE風テーマ（プレビュー用上書き） ===== */
   .fp .sec.theme-thelive{background:#0a1020}
   .fp .theme-thelive h2 .en{color:#ff9e00}
@@ -596,6 +603,50 @@
   .fp .pamphlet-frame-ph{border:2px dashed rgba(62,198,255,.5);color:#bfe3ff;font-size:13px;padding:16px;margin-bottom:10px;text-align:center}
   .fp .cmap-search{flex:1 1 150px;min-height:44px;border:2px solid var(--cyan);border-radius:10px;background:#000;color:#fff;padding:8px 12px;font-size:14px}
   .fp .cmap-search::placeholder{color:#8fb8d8}
+  /* ワードハント（プレビュー） */
+  .fp .wordhunt{background:rgba(0,0,0,.3);border:2px solid rgba(62,198,255,.35);padding:16px 14px;margin-bottom:16px}
+  .fp .wh-intro{font-size:14.5px;color:#e6eefc;line-height:1.7;margin:0 0 12px}
+  .fp .wh-new{background:var(--amber);color:#000;font-weight:900;font-size:15px;padding:10px 14px;margin-bottom:12px}
+  .fp .wh-slots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .fp .wh-slot{width:44px;height:52px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#5b7292;background:#000;border:2px dashed rgba(62,198,255,.5)}
+  .fp .wh-slot.got{color:#fff;background:var(--navy);border:2px solid var(--pink)}
+  .fp .wh-count{font-family:"DotGothic16",monospace;color:var(--amber);font-size:15px;margin:0 0 12px}
+  .fp .wh-spots{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+  .fp .wh-spots li{display:flex;gap:10px;align-items:baseline;background:rgba(0,0,0,.3);padding:8px 12px;font-size:13.5px;color:#e6eefc}
+  .fp .wh-spots .wh-mark{font-weight:900;color:var(--amber);white-space:nowrap}
+  .fp .wh-spots li.got .wh-mark{color:#35d07f}
+  .fp .wh-spots .wh-place{color:#8fb8d8;font-size:12.5px}
+  .fp .wh-done{background:var(--navy);border:3px solid var(--pink);padding:18px 14px;text-align:center;margin-bottom:12px}
+  .fp .wh-done .wh-done-label{font-size:13px;font-weight:900;color:var(--amber);letter-spacing:.2em}
+  .fp .wh-done .wh-keyword{font-size:38px;font-weight:900;color:#fff;line-height:1.3;word-break:break-all}
+  .fp .wh-done p{font-size:14.5px;color:#e6eefc;margin:6px 0 0}
+  .fp .wh-done .wh-goods{font-weight:900;color:var(--amber)}
+  .fp .wh-reset{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid #8a93a5;background:transparent;color:#c8cfdb;font-weight:900;font-size:13.5px;cursor:pointer}
+  .fp .wh-empty{color:#bfe3ff;font-size:14px}
+  /* ワードハント設定（ツール側エディタ） */
+  .wh-spot-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+  .wh-spot-row input[type="text"]{border:2px solid var(--line);border-radius:8px;padding:8px 10px;font-size:15px;background:var(--surface);color:var(--ink);min-height:40px}
+  .wh-spot-row .wh-char-inp{width:64px;text-align:center;font-weight:900;flex:0 0 auto}
+  .wh-spot-row .wh-name-inp{flex:1 1 130px;min-width:110px}
+  .wh-spot-row .wh-place-inp{flex:1 1 130px;min-width:110px}
+  .wh-spot-row .wh-code-inp{width:132px;font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--surface2);flex:0 0 auto}
+  .wh-code-lab{font-size:11.5px;color:var(--muted);font-weight:700;flex:0 0 auto}
+  /* QRコード印刷シート（ツール内モーダル） */
+  .wh-sheet-overlay{position:fixed;inset:0;z-index:300;background:rgba(2,6,18,.82);overflow-y:auto;padding:18px 10px calc(18px + max(env(safe-area-inset-bottom, 0px), 0px))}
+  .wh-sheet-paper{background:#fff;color:#111;max-width:840px;margin:0 auto;padding:22px 20px;border-radius:6px}
+  .wh-sheet-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+  .wh-sheet-head b{font-size:17px}
+  .wh-sheet-note{font-size:12.5px;color:#555;margin:0 0 14px;line-height:1.6}
+  .wh-sheet-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){ .wh-sheet-grid{grid-template-columns:1fr} }
+  .wh-cut{border:2px dashed #999;padding:14px 12px;text-align:center;break-inside:avoid}
+  .wh-cut .wh-cut-name{font-weight:900;font-size:17px}
+  .wh-cut .wh-cut-place{font-size:13px;color:#444;margin:2px 0 8px}
+  .wh-cut svg{width:180px;height:180px;max-width:70vw}
+  .wh-cut .wh-cut-hint{font-size:13.5px;font-weight:700;margin-top:8px}
+  .wh-cut .wh-cut-char{font-size:12px;color:#666;margin-top:2px}
+  .wh-cut .wh-cut-url{font-size:9.5px;color:#999;word-break:break-all;margin-top:4px}
+  @media print{ .wh-sheet-overlay{position:static;background:#fff;padding:0} .wh-sheet-paper{box-shadow:none;max-width:none} .wh-sheet-noprint{display:none !important} }
   /* 企画詳細モーダル（プレビュー） */
   .fp .nf-modal{position:fixed;inset:0;z-index:150;background:rgba(2,6,18,.74);display:flex;align-items:flex-start;justify-content:center;padding:16px 10px;overflow-y:auto}
   .fp .nf-box{background:var(--board2);color:#fff;max-width:540px;width:100%;border-top:6px solid var(--pink);padding:16px;position:relative;text-align:left}
@@ -717,7 +768,7 @@
   /* ===== 第7弾：公開前チェック／SEO／コード編集／端末別プレビュー ===== */
   .device-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
   .device-row .dev-label{font-size:13px;font-weight:900;color:var(--muted)}
-  .preview-shell{margin-left:auto;margin-right:auto;transition:max-width .25s ease;width:100%}
+  .preview-shell{margin-left:auto;margin-right:auto;transition:max-width .25s ease;width:100%;min-width:0}
   .preview-width-note{font-size:12.5px;color:var(--muted);font-weight:700}
   .check-summary{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
   .check-count{font-weight:900;font-size:14px;border-radius:999px;padding:4px 14px;border:2px solid var(--line);background:var(--surface)}
@@ -858,6 +909,27 @@
     </div>
     <div class="item-list" id="kikakuList" style="margin-top:0"></div>
 
+    <h3 style="margin:18px 0 6px;font-size:15.5px">ワードハント設定 ― QRコードで文字を集める企画（電子版）</h3>
+    <p class="proj-note">来場者がキャンパス内の各スポットに置かれたQRコードを読み取ると、ワードハントページ（「ワードハント」ブロックを置いたページ）にそのスポットの文字が自動で記録され、全部集めると完成画面が出ます。完成画面を受付で見せるとグッズと交換、という流れです。記録は来場者のスマホのブラウザに保存されます（サーバー不要）。合言葉や交換済みロックはありません（シンプル版）。この設定も自動保存・元に戻す／やり直す・バージョン・JSON書き出しに含まれます。企画データの「日体ワードハント」とは名前が連動するだけで、内容はここで独立して管理します。</p>
+    <div class="common-grid">
+      <div class="field"><label for="whKeyword">キーワード（10文字以内）</label><input type="text" id="whKeyword" maxlength="10" placeholder="例：ニッタイフェス">
+        <div class="hint">完成すると、この言葉が完成画面に大きく出ます。スポットの「担当する文字」は、基本はこのキーワードの順番どおりにします。</div></div>
+      <div class="field"><label for="whGoods">グッズ名（完成画面に出ます）</label><input type="text" id="whGoods" placeholder="例：オリジナルステッカー">
+        <div class="hint">完成画面に「受付でこの画面を見せて、○○と交換してね」と出ます。</div></div>
+      <div class="field"><label for="whBaseUrl">ワードハントページのURL（QRコード用）</label><input type="text" id="whBaseUrl" placeholder="例：https://nittaifestival.github.io/nittaifes/wordhunt.html">
+        <div class="hint">公開後のワードハントページのURLです。QRコードは「このURL＋スポット専用コード」で作られます。未入力のときは wordhunt.html で仮に作ります（印刷前に必ず入れてください）。</div></div>
+    </div>
+    <div class="toolbar" style="margin:12px 0 8px">
+      <button type="button" class="sub-btn" id="whAddSpotBtn" style="background:var(--navy);color:#fff;border-color:var(--navy)">＋ スポットを追加</button>
+      <button type="button" class="sub-btn" id="whSyncBtn">キーワードからスポットを作り直す</button>
+      <button type="button" class="sub-btn" id="whQrBtn">QRコード印刷シートを開く</button>
+      <button type="button" class="sub-btn" id="whQrDlBtn">印刷シートをHTMLで保存</button>
+      <span class="hint" style="align-self:center">登録中のスポット：<b id="whCount">7件</b></span>
+      <span class="hint" id="whWarn" style="align-self:center" role="status">QRコード用のページURLが未入力です（印刷前に必ず入力してください）。</span>
+    </div>
+    <div id="whSpotList"></div>
+    <p class="proj-note" style="margin-bottom:0">各スポットの「コード」はQRコードの中身になる推測しにくいランダム文字列です（連番ではありません）。「再生成」を押すと新しいコードになりますが、印刷済みのQRコードは使えなくなるので、印刷後は変えないでください。ページ側は、ブロック一覧の「ワードハント」ブロックを置いたページがワードハントページになります（ファイル名の目安：wordhunt.html）。</p>
+
     <h3 style="margin:16px 0 6px;font-size:15.5px">ページ管理 ― 作るページを選ぶ</h3>
     <p class="proj-note">14ページそれぞれにブロック構成が保存されています。ページを切り替えると、そのページのブロック・プレビュー・コードに切り替わります。今開いているページ：<b id="currentPageLabel">お知らせ（news.html）</b></p>
     <div class="page-tabs" id="pageTabs" role="tablist" aria-label="ページ一覧"></div>
@@ -894,6 +966,12 @@
           <input type="text" id="pageCtaColorText" value="#ff9e00" aria-label="ボタンの色コード">
         </div>
         <div class="hint">ページごとに表示ON/OFFできます。生成コードでは position:fixed で右下に固定表示されます。プレビューでも右下に出ます。</div>
+      </div>
+      <div class="field seo-wide"><label>バックスクリーン（一体化）― ヘッダーとメイン掲示板を1つのユニットにする（今のページ）</label>
+        <div class="toolbar" style="margin:0 0 6px">
+          <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;color:var(--ink)"><input type="checkbox" id="pageBackscreenOn" style="width:20px;height:20px"> ヘッダーとメイン掲示板を一体化（バックスクリーン風）</label>
+        </div>
+        <div class="hint">ONにすると、このページの「ヘッダー（大学名）」ブロックと「メイン掲示板」ブロックが、白枠で囲まれた1つのユニットとして表示されます（上段＝白い帯：ロゴ＋大学名、中段＝黒い電光掲示板：タイトル＋カウントダウン、下段＝お知らせ帯：黄色LEDテロップ）。野球場のバックスクリーン風の見た目で、HOMEでの使用を想定しています。ロゴ・大学名・タイトル・カウントダウン・テロップの内容は各ブロックと共通設定のものがそのまま使われます。両方のブロックが無いページでは何も変わりません。他のページは通常のヘッダーのままです。</div>
       </div>
     </div>
 
@@ -998,7 +1076,7 @@
   </section>
 
   <h2 class="sec-title">① ブロックを選ぶ（押す／ドラッグで追加）</h2>
-  <p class="lead" style="margin-bottom:10px">完成イメージ対応ブロック（白バーのヘッダー／白ドットLED＋赤カウントダウンのメイン掲示板／独立したお知らせ帯／黒板＋白枠の開催情報テーブル／野球ユニフォーム型SVGのユニフォームメニュー（背面デザイン・テンプレート5種、背番号と背ネームは別々に編集可）／黄色いALL-FANSバナー）に、イベント別ステータス（7イベント初期入り・状態を色分け）とミニ実演会専用ブロック（当日券・予約ボタンつき）を追加し、全56種類になりました。今回、横浜DeNAベイスターズの施設サイト「THE LIVE」のデザインパターン（ロゴ・写真そのものは複写せず、見せ方の型だけ）を混ぜて6ブロックが増え、全62種類になりました。共通設定で「デザインテーマ」を「THE LIVE風（暗紺×黒＋オレンジ）」に切り替えられます（生成コードの :root と全体の色使いが変わります）。新ブロックは「ポスターカルーセル・ヒーロー」（会場写真の上にポスター3枚・自動送り・LEDマーキー帯つき）、「巨大アウトライン見出し」（輪郭だけの大きな文字）、「本日＋日程 横スクロール」（企画データ連動）、「お知らせ行リスト」「ニュース3列カード」、「協賛帯（白背景ロゴ帯）」です。あわせて、ページごとに右下固定のフローティングボタンを出せるようになり、ヘッダーにはスティッキー（上部固定）と☰ボタンのドロップダウンメニュー（プレビューでも実際に開閉します）が入りました。第5弾で「企画管理」（上のプロジェクト欄）が加わり、企画データはイベント別ステータス／ミニ実演会／企画カード系／新しい「企画一覧（検索・絞り込み）」ブロックと連動します。企画一覧は公開ページでも検索・カテゴリー絞り込みが実際に動きます。第6弾では「校内マップ（ピン連動）」ブロックが加わりました。公式マップ画像の上にピンを置いて（タップで追加・ドラッグで移動）企画データや施設と連動でき、公開ページではピンを押すと企画の詳細ポップアップが出て、カテゴリー別の表示切替と拡大・縮小も実際に動きます。ピンはブロックごとに独立して保存されるので、健志台用・世田谷用など複数のマップが置けます。第8弾で「ビジュアル編集」モードが加わりました。上のプレビューで「ビジュアル編集」に切り替えると、プレビュー上の要素をクリックして選び、そのまま並べ替え・複製・ロック・非表示・前面／背面への移動ができ、ページ背景もキャンバスから色・画像を変更できます。新しい「自由配置エリア」ブロックでは、テキスト・画像・図形・ボタンを絶対配置で自由に置けて、ドラッグ移動・リサイズ・回転・数値指定ができます（生成コードは relative コンテナ内の absolute 配置で出ます）。「ページ全体」のプリセットで「HOME（完成イメージ）」を選ぶと、この並びと初期値で一括生成できます（背景は日体大ブルー #003893）。テキストは「タイトル／大見出し／小見出し／テキスト（本文）」の階層名で分かれていて、それぞれ個別にカスタムできます。フォントは一覧リストで各フォント自体の字形で表示され、先頭に「LED・電光掲示板」カテゴリーが常設されています。画像はファイルを選ぶとその場でプレビューに出ます。</p>
+  <p class="lead" style="margin-bottom:10px">完成イメージ対応ブロック（白バーのヘッダー／白ドットLED＋赤カウントダウンのメイン掲示板／独立したお知らせ帯／黒板＋白枠の開催情報テーブル／野球ユニフォーム型SVGのユニフォームメニュー（背面デザイン・テンプレート5種、背番号と背ネームは別々に編集可）／黄色いALL-FANSバナー）に、イベント別ステータス（7イベント初期入り・状態を色分け）とミニ実演会専用ブロック（当日券・予約ボタンつき）を追加し、全56種類になりました。今回、横浜DeNAベイスターズの施設サイト「THE LIVE」のデザインパターン（ロゴ・写真そのものは複写せず、見せ方の型だけ）を混ぜて6ブロックが増え、全62種類になりました。共通設定で「デザインテーマ」を「THE LIVE風（暗紺×黒＋オレンジ）」に切り替えられます（生成コードの :root と全体の色使いが変わります）。新ブロックは「ポスターカルーセル・ヒーロー」（会場写真の上にポスター3枚・自動送り・LEDマーキー帯つき）、「巨大アウトライン見出し」（輪郭だけの大きな文字）、「本日＋日程 横スクロール」（企画データ連動）、「お知らせ行リスト」「ニュース3列カード」、「協賛帯（白背景ロゴ帯）」です。あわせて、ページごとに右下固定のフローティングボタンを出せるようになり、ヘッダーにはスティッキー（上部固定）と☰ボタンのドロップダウンメニュー（プレビューでも実際に開閉します）が入りました。第5弾で「企画管理」（上のプロジェクト欄）が加わり、企画データはイベント別ステータス／ミニ実演会／企画カード系／新しい「企画一覧（検索・絞り込み）」ブロックと連動します。企画一覧は公開ページでも検索・カテゴリー絞り込みが実際に動きます。第6弾では「校内マップ（ピン連動）」ブロックが加わりました。公式マップ画像の上にピンを置いて（タップで追加・ドラッグで移動）企画データや施設と連動でき、公開ページではピンを押すと企画の詳細ポップアップが出て、カテゴリー別の表示切替と拡大・縮小も実際に動きます。ピンはブロックごとに独立して保存されるので、健志台用・世田谷用など複数のマップが置けます。第8弾で「ビジュアル編集」モードが加わりました。上のプレビューで「ビジュアル編集」に切り替えると、プレビュー上の要素をクリックして選び、そのまま並べ替え・複製・ロック・非表示・前面／背面への移動ができ、ページ背景もキャンバスから色・画像を変更できます。新しい「自由配置エリア」ブロックでは、テキスト・画像・図形・ボタンを絶対配置で自由に置けて、ドラッグ移動・リサイズ・回転・数値指定ができます（生成コードは relative コンテナ内の absolute 配置で出ます）。「ページ全体」のプリセットで「HOME（完成イメージ）」を選ぶと、この並びと初期値で一括生成できます（背景は日体大ブルー #003893）。テキストは「タイトル／大見出し／小見出し／テキスト（本文）」の階層名で分かれていて、それぞれ個別にカスタムできます。フォントは一覧リストで各フォント自体の字形で表示され、先頭に「LED・電光掲示板」カテゴリーが常設されています。画像はファイルを選ぶとその場でプレビューに出ます。今回、「ワードハント」ブロック（全63種類）とプロジェクト欄の「ワードハント設定」（キーワード・スポット・グッズ名・QRコード印刷シート）、HOME向けの「バックスクリーン（一体化）」設定（ページ管理内）が加わりました。ワードハントは、スポットのQRコードを読み取ると文字が来場者のブラウザに記録され、全部集めると完成画面が出ます。</p>
   <div id="palette"></div>
 
   <div class="cols">
@@ -1009,7 +1087,7 @@
         <button type="button" class="sub-btn" id="sampleBtn">見本を入れる</button>
         <button type="button" class="sub-btn danger" id="clearBtn">全部消す</button>
       </div>
-      <div id="editor"></div>
+      <div id="editor" class=""></div>
     </div>
 
     <div class="sticky">
@@ -1107,6 +1185,7 @@
               <option value="questionnaire">アンケート ― questionnaire.html</option>
               <option value="contact">お問い合わせ ― contact.html</option>
               <option value="recruit">実行委員募集 ― recruit.html</option>
+              <option value="wordhunt">ワードハント ― wordhunt.html</option>
             </select>
             <div class="hint" id="pgFileHint">保存するときのファイル名の目安：news.html</div>
           </div>
@@ -1134,6 +1213,18 @@
         </div>
       </div>
     </div>
+  </div>
+</div>
+
+<div class="wh-sheet-overlay" id="whSheetOverlay" hidden="">
+  <div class="wh-sheet-paper">
+    <div class="wh-sheet-head wh-sheet-noprint">
+      <b>QRコード印刷シート</b>
+      <button type="button" class="sub-btn" id="whSheetDlBtn">このシートをHTMLで保存</button>
+      <button type="button" class="sub-btn" id="whSheetCloseBtn">閉じる</button>
+    </div>
+    <p class="wh-sheet-note wh-sheet-noprint">印刷は、保存したHTMLファイルをブラウザで開いて印刷するのが確実です。各カードを点線で切り取って、対応するスポットに貼ってください。貼る前に、自分のスマホで読み取って文字が入るか必ず確認してください。</p>
+    <div id="whSheetBody"></div>
   </div>
 </div>
 
@@ -2749,6 +2840,7 @@ ${v}`;
     minijitsuen: "#7a3ec9",
     kikakulist: "#b0307a",
     campusmap: "#1e7a46",
+    wordhunt: "#e08a00",
     siteheader: "#003893",
     heroboard: "#ffb400",
     infotable: "#0e7d8a",
@@ -2804,7 +2896,7 @@ ${v}`;
     id: "content",
     label: "コンテンツ",
     color: "#fd1fa9",
-    types: ["news", "newsimp", "newslist", "newsgrid", "card", "carddetail", "experience", "match", "infobox", "faq", "overview", "access", "mapguide", "campusmap", "pamphlet", "clock", "timeline", "deptcard", "eventstatus", "minijitsuen", "kikakulist", "timetable", "myplan", "globalsearch", "faqset", "todayrail"]
+    types: ["news", "newsimp", "newslist", "newsgrid", "card", "carddetail", "experience", "match", "infobox", "faq", "overview", "access", "mapguide", "campusmap", "pamphlet", "clock", "timeline", "deptcard", "eventstatus", "minijitsuen", "kikakulist", "timetable", "myplan", "globalsearch", "faqset", "todayrail", "wordhunt"]
   }, {
     id: "ops",
     label: "運営・その他",
@@ -4430,6 +4522,30 @@ ${v}`;
         hint: "押した企画は来場者のブラウザに保存され、「マイ企画」ブロックに回遊スケジュールとして出ます。"
       }]
     },
+    wordhunt: {
+      name: "ワードハント",
+      ex: "ワードハント設定連動：スポットのQRコード（?k=コード）で開くと文字が自動で記録され、全部集めると完成画面が出る。記録は来場者のブラウザに保存",
+      fields: [{
+        k: "title",
+        label: "見出し",
+        ph: "日体ワードハント",
+        def: "日体ワードハント"
+      }, {
+        k: "intro",
+        label: "説明文（改行できます）",
+        ph: "遊び方の説明",
+        def: "キャンパス内のスポットにあるQRコードを読み取って、文字を集めよう！\n全部集めると完成画面が出ます。完成画面を受付（総合案内所）で見せると、グッズと交換できます。",
+        area: true,
+        hint: "キーワード・スポット・グッズ名は、上のプロジェクト欄の「ワードハント設定」で変えます（このブロック側にそれらの入力欄はありません）。スポット一覧には場所のヒントが出ます（担当する文字は集めるまで出ません）。"
+      }, {
+        k: "previewMode",
+        label: "ツール内プレビューの表示（公開ページには影響しません）",
+        type: "select",
+        options: ["途中（集めているところ）", "完成画面"],
+        def: "途中（集めているところ）",
+        hint: "公開ページでは、来場者が集めた文字に応じて自動で切り替わります。ここはツールのプレビューで見た目を確認するための切替です。"
+      }]
+    },
     campusmap: {
       name: "校内マップ（ピン連動）",
       ex: "地図にピンを置いて企画・施設と連動。ピンを押すと詳細ポップアップ、カテゴリー切替・拡大縮小つき",
@@ -4680,6 +4796,7 @@ ${v}`;
   EXTRA_CSS.myplan = NF_CSS;
   EXTRA_CSS.globalsearch = NF_CSS;
   EXTRA_CSS.faqset = EXTRA_CSS.faq || "";
+  EXTRA_CSS.wordhunt = ".wordhunt{background:rgba(0,0,0,.3);border:2px solid rgba(62,198,255,.35);padding:16px 14px;margin-bottom:16px}\n.wh-intro{font-size:14.5px;color:#e6eefc;line-height:1.7;margin:0 0 12px}\n.wh-new{background:#ffb400;color:#000;font-weight:900;font-size:15px;padding:10px 14px;margin-bottom:12px}\n.wh-slots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}\n.wh-slot{width:44px;height:52px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#5b7292;background:#000;border:2px dashed rgba(62,198,255,.5)}\n.wh-slot.got{color:#fff;background:#003893;border:2px solid #fd1fa9}\n.wh-count{font-family:\"DotGothic16\",monospace;color:#ffb400;font-size:15px;margin:0 0 12px}\n.wh-spots{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}\n.wh-spots li{display:flex;gap:10px;align-items:baseline;background:rgba(0,0,0,.3);padding:8px 12px;font-size:13.5px;color:#e6eefc}\n.wh-spots .wh-mark{font-weight:900;color:#ffb400;white-space:nowrap}\n.wh-spots li.got .wh-mark{color:#35d07f}\n.wh-spots .wh-place{color:#8fb8d8;font-size:12.5px}\n.wh-done{background:#003893;border:3px solid #fd1fa9;padding:18px 14px;text-align:center;margin-bottom:12px}\n.wh-done .wh-done-label{font-size:13px;font-weight:900;color:#ffb400;letter-spacing:.2em}\n.wh-done .wh-keyword{font-size:38px;font-weight:900;color:#fff;line-height:1.3;word-break:break-all}\n.wh-done p{font-size:14.5px;color:#e6eefc;margin:6px 0 0}\n.wh-done .wh-goods{font-weight:900;color:#ffb400}\n.wh-reset{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid #8a93a5;background:transparent;color:#c8cfdb;font-weight:900;font-size:13.5px;cursor:pointer}\n.wh-empty{color:#bfe3ff;font-size:14px}";
   function extraCssComment() {
     var seen = {},
       lines = [];
@@ -4689,6 +4806,7 @@ ${v}`;
         lines.push(EXTRA_CSS[b.type]);
       }
     });
+    if (typeof backscreenPair === "function" && backscreenPair()) lines.push(BACKSCREEN_CSS);
     if (!lines.length) return "";
     return "\x3C!-- \u2605\u8FFD\u52A0CSS\u6848\uFF1A\u3053\u306E\u30DA\u30FC\u30B8\u3067\u4F7F\u3046\u65B0\u3057\u3044\u898B\u305F\u76EE\u3067\u3059\u3002\u4E0B\u306ECSS\u3092 style.css \u306E\u672B\u5C3E\u306B\u30B3\u30D4\u30DA\u3057\u3066\u304F\u3060\u3055\u3044\uFF08\u7D3A #003893\u30FB\u30D4\u30F3\u30AF #fd1fa9\u30FB\u96FB\u5149\u63B2\u793A\u677F\u98A8\u306B\u5408\u308F\u305B\u305F\u6848\u3067\u3059\uFF09\n" + lines.join("\n") + "\n-->\n";
   }
@@ -4781,6 +4899,11 @@ ${v}`;
       en: "RECRUIT",
       jp: "実行委員募集",
       file: "recruit.html"
+    },
+    wordhunt: {
+      en: "WORD HUNT",
+      jp: "ワードハント",
+      file: "wordhunt.html"
     }
   };
   var FONT_CATEGORIES = [{
@@ -5400,6 +5523,7 @@ ${v}`;
     if (typeof p.ctaText !== "string") p.ctaText = p.ctaText ? String(p.ctaText) : "";
     if (typeof p.ctaHref !== "string") p.ctaHref = p.ctaHref ? String(p.ctaHref) : "";
     if (typeof p.ctaColor !== "string" || !/^#[0-9a-fA-F]{6}$/.test(p.ctaColor)) p.ctaColor = "#ff9e00";
+    if (typeof p.backscreenOn !== "boolean") p.backscreenOn = !!p.backscreenOn;
     return p;
   }
   function coreSnapshotObject() {
@@ -5451,6 +5575,9 @@ ${v}`;
   }, {
     key: "questionnaire",
     name: "アンケート"
+  }, {
+    key: "wordhunt",
+    name: "ワードハント"
   }];
   var project = null;
   var currentPageId = null;
@@ -5713,6 +5840,469 @@ ${v}`;
     }
     return null;
   }
+  var WH_CODE_CHARS = "abcdefghjkmnpqrstuvwxyz23456789";
+  function whGenCode() {
+    var s = "";
+    for (var i = 0; i < 8; i++) s += WH_CODE_CHARS.charAt(Math.floor(Math.random() * WH_CODE_CHARS.length));
+    return s;
+  }
+  function whDefaultSpots(keyword) {
+    var places = ["総合案内所（受付）", "メインステージ", "グラウンド", "教育研究棟", "模擬店エリア", "日体ミュージアム", "正門", "第1体育館", "教育研究棟2階", "メインステージ横テント"];
+    return String(keyword || "").split("").map(function (ch, i) {
+      return {
+        id: genId("wh"),
+        char: ch,
+        name: "スポット" + (i + 1),
+        place: places[i] || "",
+        code: whGenCode()
+      };
+    });
+  }
+  function defaultWordhuntData() {
+    return {
+      keyword: "ニッタイフェス",
+      goods: "オリジナルステッカー",
+      baseUrl: "",
+      spots: whDefaultSpots("ニッタイフェス")
+    };
+  }
+  var wordhuntData = defaultWordhuntData();
+  function sanitizeWordhunt(raw) {
+    var wd = defaultWordhuntData();
+    if (!raw || typeof raw !== "object") return wd;
+    wd.keyword = String(raw.keyword || "").slice(0, 10);
+    wd.goods = String(raw.goods || "");
+    wd.baseUrl = String(raw.baseUrl || "");
+    if (Array.isArray(raw.spots)) {
+      var usedCodes = {};
+      wd.spots = raw.spots.filter(function (s) {
+        return s && typeof s === "object";
+      }).slice(0, 10).map(function (s) {
+        var code = String(s.code || "");
+        if (!/^[a-z0-9]{6,12}$/i.test(code) || usedCodes[code]) code = whGenCode();
+        usedCodes[code] = 1;
+        return {
+          id: s.id || genId("wh"),
+          char: String(s.char || "").slice(0, 2),
+          name: String(s.name || ""),
+          place: String(s.place || ""),
+          code: code
+        };
+      });
+    }
+    return wd;
+  }
+  function whSpotUrl(spot) {
+    var base = String(wordhuntData.baseUrl || "").trim() || "wordhunt.html";
+    return base + (base.indexOf("?") >= 0 ? "&" : "?") + "k=" + spot.code;
+  }
+  function whCharsMatch() {
+    var kw = String(wordhuntData.keyword || "");
+    if (!kw) return true;
+    if (kw.length !== wordhuntData.spots.length) return false;
+    for (var i = 0; i < kw.length; i++) {
+      if (wordhuntData.spots[i].char !== kw.charAt(i)) return false;
+    }
+    return true;
+  }
+  var QR_M_BLOCKS = [null, {
+    ec: 10,
+    g: [[1, 16]]
+  }, {
+    ec: 16,
+    g: [[1, 28]]
+  }, {
+    ec: 26,
+    g: [[1, 44]]
+  }, {
+    ec: 18,
+    g: [[2, 32]]
+  }, {
+    ec: 24,
+    g: [[2, 43]]
+  }, {
+    ec: 16,
+    g: [[4, 27]]
+  }, {
+    ec: 18,
+    g: [[4, 31]]
+  }, {
+    ec: 22,
+    g: [[2, 38], [2, 39]]
+  }, {
+    ec: 22,
+    g: [[3, 36], [2, 37]]
+  }, {
+    ec: 26,
+    g: [[4, 43], [1, 44]]
+  }];
+  var QR_ALIGN_POS = [null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]];
+  var QR_REMAINDER = [0, 7, 7, 7, 7, 7, 7, 0, 0, 0, 0];
+  var QR_GF_EXP = [],
+    QR_GF_LOG = [];
+  (function () {
+    var x = 1;
+    for (var i = 0; i < 255; i++) {
+      QR_GF_EXP[i] = x;
+      QR_GF_LOG[x] = i;
+      x <<= 1;
+      if (x & 0x100) x ^= 0x11d;
+    }
+    for (var j = 255; j < 512; j++) QR_GF_EXP[j] = QR_GF_EXP[j - 255];
+  })();
+  function qrGexp(n) {
+    n %= 255;
+    if (n < 0) n += 255;
+    return QR_GF_EXP[n];
+  }
+  function qrGlog(n) {
+    return QR_GF_LOG[n];
+  }
+  function qrGfMul(a, b) {
+    return a && b ? QR_GF_EXP[QR_GF_LOG[a] + QR_GF_LOG[b]] : 0;
+  }
+  function qrPolyMul(a, b) {
+    var r = [],
+      i,
+      j;
+    for (i = 0; i < a.length + b.length - 1; i++) r.push(0);
+    for (i = 0; i < a.length; i++) for (j = 0; j < b.length; j++) r[i + j] ^= qrGfMul(a[i], b[j]);
+    return r;
+  }
+  function qrPolyMod(a, e) {
+    var num = a.slice();
+    while (true) {
+      while (num.length && num[0] === 0) num.shift();
+      if (num.length < e.length) break;
+      var ratio = qrGlog(num[0]) - qrGlog(e[0]);
+      for (var i = 0; i < e.length; i++) num[i] ^= qrGfMul(e[i], qrGexp(ratio));
+    }
+    return num;
+  }
+  function qrEcBytes(data, ec) {
+    var g = [1],
+      i;
+    for (i = 0; i < ec; i++) g = qrPolyMul(g, [1, qrGexp(i)]);
+    var raw = data.slice();
+    for (i = 0; i < ec; i++) raw.push(0);
+    var mod = qrPolyMod(raw, g);
+    var out = [];
+    for (i = 0; i < ec; i++) {
+      var idx = mod.length - ec + i;
+      out.push(idx >= 0 ? mod[idx] : 0);
+    }
+    return out;
+  }
+  function qrTotalDataCw(ver) {
+    return QR_M_BLOCKS[ver].g.reduce(function (a, gr) {
+      return a + gr[0] * gr[1];
+    }, 0);
+  }
+  function qrDataCodewords(bytes, ver) {
+    var bits = [];
+    function put(num, len) {
+      for (var i = 0; i < len; i++) bits.push(num >>> len - i - 1 & 1);
+    }
+    put(4, 4);
+    put(bytes.length, ver <= 9 ? 8 : 16);
+    bytes.forEach(function (b) {
+      put(b, 8);
+    });
+    var capBits = qrTotalDataCw(ver) * 8;
+    var term = Math.min(4, capBits - bits.length),
+      i;
+    for (i = 0; i < term; i++) bits.push(0);
+    while (bits.length % 8) bits.push(0);
+    var pads = [0xec, 0x11],
+      pi = 0;
+    while (bits.length < capBits) {
+      put(pads[pi % 2], 8);
+      pi++;
+    }
+    var out = [];
+    for (i = 0; i < bits.length; i += 8) {
+      var v = 0;
+      for (var k = 0; k < 8; k++) v = v << 1 | bits[i + k];
+      out.push(v);
+    }
+    return out;
+  }
+  function qrInterleave(dataCw, ver) {
+    var tbl = QR_M_BLOCKS[ver],
+      blocks = [],
+      offset = 0;
+    tbl.g.forEach(function (gr) {
+      for (var i = 0; i < gr[0]; i++) {
+        var dc = dataCw.slice(offset, offset + gr[1]);
+        offset += gr[1];
+        blocks.push({
+          data: dc,
+          ec: qrEcBytes(dc, tbl.ec)
+        });
+      }
+    });
+    var out = [],
+      maxData = 0,
+      i;
+    blocks.forEach(function (b) {
+      if (b.data.length > maxData) maxData = b.data.length;
+    });
+    for (i = 0; i < maxData; i++) blocks.forEach(function (b) {
+      if (i < b.data.length) out.push(b.data[i]);
+    });
+    for (i = 0; i < tbl.ec; i++) blocks.forEach(function (b) {
+      out.push(b.ec[i]);
+    });
+    return out;
+  }
+  function qrBchDigit(v) {
+    var d = 0;
+    while (v) {
+      d++;
+      v >>>= 1;
+    }
+    return d;
+  }
+  function qrFormatBits(mask) {
+    var data = mask;
+    var d = data << 10,
+      g = 0x537;
+    while (qrBchDigit(d) - qrBchDigit(g) >= 0) d ^= g << qrBchDigit(d) - qrBchDigit(g);
+    return (data << 10 | d) ^ 0x5412;
+  }
+  function qrVersionBits(ver) {
+    var d = ver << 12,
+      g = 0x1f25;
+    while (qrBchDigit(d) - qrBchDigit(g) >= 0) d ^= g << qrBchDigit(d) - qrBchDigit(g);
+    return ver << 12 | d;
+  }
+  function qrMaskBit(mask, r, c) {
+    switch (mask) {
+      case 0:
+        return (r + c) % 2 === 0;
+      case 1:
+        return r % 2 === 0;
+      case 2:
+        return c % 3 === 0;
+      case 3:
+        return (r + c) % 3 === 0;
+      case 4:
+        return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+      case 5:
+        return r * c % 2 + r * c % 3 === 0;
+      case 6:
+        return (r * c % 2 + r * c % 3) % 2 === 0;
+      default:
+        return ((r + c) % 2 + r * c % 3) % 2 === 0;
+    }
+  }
+  function qrPenalty(m) {
+    var size = m.length,
+      score = 0,
+      r,
+      c,
+      i;
+    function runScore(line) {
+      var s = 0,
+        run = 1;
+      for (var i = 1; i < line.length; i++) {
+        if (line[i] === line[i - 1]) {
+          run++;
+          if (run === 5) s += 3;else if (run > 5) s += 1;
+        } else run = 1;
+      }
+      return s;
+    }
+    for (r = 0; r < size; r++) {
+      score += runScore(m[r]);
+      var col = [];
+      for (c = 0; c < size; c++) col.push(m[c][r]);
+      score += runScore(col);
+    }
+    for (r = 0; r < size - 1; r++) for (c = 0; c < size - 1; c++) {
+      var v = m[r][c];
+      if (v === m[r][c + 1] && v === m[r + 1][c] && v === m[r + 1][c + 1]) score += 3;
+    }
+    var pat1 = [1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0],
+      pat2 = [0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1];
+    function patScore(line) {
+      var s = 0;
+      for (var i = 0; i + 11 <= line.length; i++) {
+        var ok1 = true,
+          ok2 = true;
+        for (var k = 0; k < 11; k++) {
+          var v = line[i + k] ? 1 : 0;
+          if (v !== pat1[k]) ok1 = false;
+          if (v !== pat2[k]) ok2 = false;
+        }
+        if (ok1 || ok2) s += 40;
+      }
+      return s;
+    }
+    for (r = 0; r < size; r++) {
+      score += patScore(m[r]);
+      var col2 = [];
+      for (c = 0; c < size; c++) col2.push(m[c][r]);
+      score += patScore(col2);
+    }
+    var dark = 0;
+    for (r = 0; r < size; r++) for (c = 0; c < size; c++) if (m[r][c]) dark++;
+    score += Math.floor(Math.abs(dark * 100 / (size * size) - 50) / 5) * 10;
+    return score;
+  }
+  function qrEncodeMatrix(text) {
+    var bytes = [],
+      encoded = encodeURIComponent(String(text));
+    for (var i = 0; i < encoded.length; i++) {
+      if (encoded.charAt(i) === "%") {
+        bytes.push(parseInt(encoded.substr(i + 1, 2), 16));
+        i += 2;
+      } else bytes.push(encoded.charCodeAt(i) & 0xff);
+    }
+    var ver = 0;
+    for (var v = 1; v <= 10; v++) {
+      if (4 + (v <= 9 ? 8 : 16) + bytes.length * 8 <= qrTotalDataCw(v) * 8) {
+        ver = v;
+        break;
+      }
+    }
+    if (!ver) return null;
+    var size = ver * 4 + 17;
+    var fn = [],
+      base = [],
+      r,
+      c;
+    for (r = 0; r < size; r++) {
+      fn.push([]);
+      base.push([]);
+      for (c = 0; c < size; c++) {
+        fn[r].push(false);
+        base[r].push(false);
+      }
+    }
+    function setFn(rr, cc, val) {
+      if (rr >= 0 && rr < size && cc >= 0 && cc < size) {
+        base[rr][cc] = !!val;
+        fn[rr][cc] = true;
+      }
+    }
+    function finder(r0, c0) {
+      for (var dr = -1; dr <= 7; dr++) for (var dc = -1; dc <= 7; dc++) {
+        var rr = r0 + dr,
+          cc = c0 + dc;
+        if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+        var val = dr >= 0 && dr <= 6 && (dc === 0 || dc === 6) || dc >= 0 && dc <= 6 && (dr === 0 || dr === 6) || dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+        setFn(rr, cc, val);
+      }
+    }
+    finder(0, 0);
+    finder(0, size - 7);
+    finder(size - 7, 0);
+    for (i = 8; i < size - 8; i++) {
+      setFn(6, i, i % 2 === 0);
+      setFn(i, 6, i % 2 === 0);
+    }
+    var pos = QR_ALIGN_POS[ver];
+    pos.forEach(function (pr) {
+      pos.forEach(function (pc) {
+        if (pr === 6 && pc === 6 || pr === 6 && pc === size - 7 || pr === size - 7 && pc === 6) return;
+        for (var dr = -2; dr <= 2; dr++) for (var dc = -2; dc <= 2; dc++) setFn(pr + dr, pc + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+      });
+    });
+    setFn(4 * ver + 9, 8, true);
+    for (i = 0; i < 9; i++) {
+      if (i !== 6) {
+        fn[8][i] = true;
+        fn[i][8] = true;
+      }
+    }
+    for (i = 0; i < 8; i++) {
+      fn[8][size - 1 - i] = true;
+      fn[size - 1 - i][8] = true;
+    }
+    if (ver >= 7) {
+      for (var vr = 0; vr < 6; vr++) for (var vc = 0; vc < 3; vc++) {
+        fn[vr][size - 11 + vc] = true;
+        fn[size - 11 + vc][vr] = true;
+      }
+    }
+    var codewords = qrInterleave(qrDataCodewords(bytes, ver), ver);
+    var bits = [];
+    codewords.forEach(function (b) {
+      for (var k = 7; k >= 0; k--) bits.push(b >> k & 1);
+    });
+    for (i = 0; i < QR_REMAINDER[ver]; i++) bits.push(0);
+    function placeData(mask) {
+      var m = base.map(function (row) {
+        return row.slice();
+      });
+      var bi = 0,
+        inc = -1,
+        row = size - 1;
+      for (var col = size - 1; col > 0; col -= 2) {
+        if (col === 6) col--;
+        while (true) {
+          for (var dc2 = 0; dc2 < 2; dc2++) {
+            var cc = col - dc2;
+            if (!fn[row][cc]) {
+              var val = bi < bits.length ? bits[bi] === 1 : false;
+              bi++;
+              if (qrMaskBit(mask, row, cc)) val = !val;
+              m[row][cc] = val;
+            }
+          }
+          row += inc;
+          if (row < 0 || row >= size) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+      return m;
+    }
+    function drawInfo(m, mask) {
+      var fb = qrFormatBits(mask),
+        i2,
+        val;
+      for (i2 = 0; i2 < 15; i2++) {
+        val = (fb >>> i2 & 1) === 1;
+        if (i2 < 6) m[i2][8] = val;else if (i2 < 8) m[i2 + 1][8] = val;else m[size - 15 + i2][8] = val;
+        if (i2 < 8) m[8][size - i2 - 1] = val;else if (i2 < 9) m[8][15 - i2] = val;else m[8][15 - i2 - 1] = val;
+      }
+      m[size - 8][8] = true;
+      if (ver >= 7) {
+        var vb = qrVersionBits(ver);
+        for (i2 = 0; i2 < 18; i2++) {
+          val = (vb >>> i2 & 1) === 1;
+          m[Math.floor(i2 / 3)][size - 11 + i2 % 3] = val;
+          m[size - 11 + i2 % 3][Math.floor(i2 / 3)] = val;
+        }
+      }
+      return m;
+    }
+    var best = null,
+      bestScore = Infinity;
+    for (var mask = 0; mask < 8; mask++) {
+      var cand = drawInfo(placeData(mask), mask);
+      var sc = qrPenalty(cand);
+      if (sc < bestScore) {
+        bestScore = sc;
+        best = cand;
+      }
+    }
+    return best;
+  }
+  function qrSvg(text) {
+    var m = qrEncodeMatrix(text);
+    if (!m) return "";
+    var n = m.length,
+      margin = 4,
+      S = n + margin * 2,
+      d = "";
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (m[r][c]) d += "M" + (c + margin) + " " + (r + margin) + "h1v1h-1z";
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + S + ' ' + S + '" role="img" aria-label="QRコード"><rect width="' + S + '" height="' + S + '" fill="#ffffff"/><path d="' + d + '" fill="#000000"/></svg>';
+  }
   function linkedItem(b) {
     if (!b || !b.data) return null;
     var it = kikakuItemById(b.data.kikakuId);
@@ -5828,7 +6418,6 @@ ${v}`;
     h += '<div class="ph2">' + imgHtml + '</div><div class="in">';
     h += '<span class="tag">' + esc(it.cat) + '</span> ' + evBadgeHTML(it.status);
     h += '<div class="ttl">' + esc(it.name) + '</div>';
-    if (it.desc) h += '<p>' + esc(it.desc).replace(/\n/g, "<br>") + '</p>';
     if (meta.length) h += '<div class="meta">' + meta.map(function (r) {
       return '<div><b>' + esc(r[0]) + '</b>' + esc(r[1]) + '</div>';
     }).join("") + '</div>';
@@ -5880,6 +6469,177 @@ ${v}`;
   function kikakuListScript() {
     var body = '(function(){document.querySelectorAll(".kikaku-wrap").forEach(function(w){' + 'if(w.dataset.kkBound)return;w.dataset.kkBound="1";' + 'var cat="all";var inp=w.querySelector(".kikaku-search");' + 'var cards=Array.prototype.slice.call(w.querySelectorAll(".kikaku-card"));' + 'var box=w.querySelector(".kikaku-cards");var empty=w.querySelector("[data-kk-empty]");var count=w.querySelector("[data-kk-count]");' + 'var btns=w.querySelectorAll(".kf-btn[data-kf]");var vsel=w.querySelector(".kikaku-venue");var dsel=w.querySelector(".kikaku-day");var ssel=w.querySelector(".kikaku-sort");var reset=w.querySelector("[data-kk-reset]");' + 'var activeBtn=w.querySelector(".kf-btn.active");if(activeBtn&&activeBtn.getAttribute("data-kf")!=="all")cat=activeBtn.getAttribute("data-kf");' + 'function apply(){var q=inp?inp.value.trim().toLowerCase():"";var venue=vsel?vsel.value:"";var day=dsel?dsel.value:"";var shown=0;' + 'cards.forEach(function(c){var okCat=(cat==="all"||c.getAttribute("data-cat")===cat);' + 'var okQ=(!q||(c.getAttribute("data-search")||"").indexOf(q)>=0);' + 'var okV=(!venue||c.getAttribute("data-place")===venue);' + 'var cd=c.getAttribute("data-day")||"";var okD=(!day||cd===day||cd==="両日"||cd==="");' + 'var show=okCat&&okQ&&okV&&okD;c.style.display=show?"":"none";if(show)shown++;});' + 'if(empty)empty.hidden=shown>0;if(count)count.textContent=shown+"件 / 全"+cards.length+"件";' + 'if(ssel&&box){var mode=ssel.value;var sorted=cards.slice();' + 'if(mode==="time")sorted.sort(function(a,b){var sa=a.getAttribute("data-smin"),sb=b.getAttribute("data-smin");sa=(sa===""||sa===null)?99999:parseInt(sa,10);sb=(sb===""||sb===null)?99999:parseInt(sb,10);return sa-sb||String(a.getAttribute("data-name")).localeCompare(String(b.getAttribute("data-name")),"ja");});' + 'else if(mode==="name")sorted.sort(function(a,b){return String(a.getAttribute("data-name")).localeCompare(String(b.getAttribute("data-name")),"ja");});' + 'else if(mode==="org")sorted.sort(function(a,b){return String(a.getAttribute("data-org")).localeCompare(String(b.getAttribute("data-org")),"ja")||String(a.getAttribute("data-name")).localeCompare(String(b.getAttribute("data-name")),"ja");});' + 'sorted.forEach(function(c){box.appendChild(c);});}' + '}' + 'btns.forEach(function(b){b.addEventListener("click",function(){btns.forEach(function(x){x.classList.remove("active");});b.classList.add("active");cat=b.getAttribute("data-kf");apply();});});' + 'if(inp)inp.addEventListener("input",apply);' + '[vsel,dsel,ssel].forEach(function(s){if(s)s.addEventListener("change",apply);});' + 'if(reset)reset.addEventListener("click",function(){cat="all";btns.forEach(function(x){x.classList.toggle("active",x.getAttribute("data-kf")==="all");});if(inp)inp.value="";if(vsel)vsel.value="";if(dsel)dsel.value="";if(ssel)ssel.value="";apply();});' + 'apply();});})();';
     return '<script>\n    ' + body + '\n    <\/script>';
+  }
+  function whRenderInner(wd, foundSet, newSpot) {
+    var spots = wd.spots || [];
+    var foundCount = 0;
+    spots.forEach(function (s) {
+      if (foundSet[s.code]) foundCount++;
+    });
+    var all = spots.length > 0 && foundCount === spots.length;
+    var h = "";
+    if (newSpot) h += '<div class="wh-new">新しい文字「' + esc(newSpot.char || "？") + '」をゲット！（' + esc(newSpot.name || "スポット") + '）</div>';
+    h += '<div class="wh-slots">' + spots.map(function (s) {
+      return foundSet[s.code] ? '<span class="wh-slot got">' + esc(s.char || "？") + '</span>' : '<span class="wh-slot">？</span>';
+    }).join("") + '</div>';
+    h += '<p class="wh-count">集めた文字：' + foundCount + ' / ' + spots.length + (all ? '（完成！）' : '（あと ' + (spots.length - foundCount) + ' 個）') + '</p>';
+    if (all) {
+      var kw = String(wd.keyword || "") || spots.map(function (s) {
+        return s.char || "";
+      }).join("");
+      h += '<div class="wh-done"><div class="wh-done-label">COMPLETE!</div><div class="wh-keyword">' + esc(kw) + '</div>' + '<p>受付（総合案内所）でこの画面を見せてね' + (wd.goods ? '<br>グッズ：<span class="wh-goods">' + esc(wd.goods) + '</span> と交換できます' : '') + '</p></div>';
+    } else {
+      h += '<ul class="wh-spots">' + spots.map(function (s, i) {
+        var got = !!foundSet[s.code];
+        return '<li class="' + (got ? "got" : "") + '"><span class="wh-mark">' + (got ? "✓ ゲット済み" : "○ 未ゲット") + '</span><span>' + esc(s.name || "スポット" + (i + 1)) + (s.place ? ' <span class="wh-place">' + esc(s.place) + '</span>' : '') + '</span></li>';
+      }).join("") + '</ul>';
+    }
+    h += '<button type="button" class="wh-reset" data-wh-reset>最初からやり直す（記録をリセット）</button>';
+    return h;
+  }
+  function wordhuntHTML(d, preview) {
+    var wd = wordhuntData;
+    var spots = wd.spots || [];
+    var h = '<div class="wordhunt" data-wordhunt>';
+    if (d.title && String(d.title).trim()) h += '<h3 class="sub-heading">' + esc(d.title) + '</h3>';
+    if (d.intro && String(d.intro).trim()) h += '<p class="wh-intro">' + esc(d.intro).replace(/\n/g, "<br>") + '</p>';
+    if (!spots.length) {
+      h += '<p class="wh-empty">スポットがまだ設定されていません。上のプロジェクト欄の「ワードハント設定」でキーワードとスポットを登録してください。</p>';
+      return h + '</div>';
+    }
+    if (preview) {
+      var doneAll = d.previewMode === "完成画面";
+      var foundSet = {};
+      spots.forEach(function (s, i) {
+        if (doneAll || i < 2) foundSet[s.code] = 1;
+      });
+      h += whRenderInner(wd, foundSet, null);
+      h += '<p class="wh-empty" style="margin-top:10px">※プレビューでは ' + (doneAll ? '完成画面' : '最初の2文字を集めた状態') + ' をサンプル表示しています。公開ページでは来場者の記録に合わせて自動で切り替わります。</p>';
+    } else {
+      h += '<div data-wh-body><div class="wh-slots">' + spots.map(function () {
+        return '<span class="wh-slot">？</span>';
+      }).join("") + '</div>' + '<p class="wh-count">集めた文字：0 / ' + spots.length + '</p></div>';
+      h += '<noscript><p class="wh-intro">ワードハントの記録にはJavaScriptが必要です。ブラウザの設定で有効にしてください。</p></noscript>';
+    }
+    return h + '</div>';
+  }
+  function whSiteImpl() {
+    var KEY = "nf_wordhunt_v1";
+    function escS(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        }[c];
+      });
+    }
+    document.querySelectorAll("[data-wordhunt]").forEach(function (w) {
+      var body = w.querySelector("[data-wh-body]");
+      if (!body || !window.WH_DATA) return;
+      var wd = window.WH_DATA;
+      var spots = wd.spots || [];
+      var byCode = {};
+      spots.forEach(function (s) {
+        byCode[s.code] = s;
+      });
+      function load() {
+        try {
+          var a = JSON.parse(localStorage.getItem(KEY) || "[]");
+          return Array.isArray(a) ? a.filter(function (cd) {
+            return !!byCode[cd];
+          }) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+      function save() {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(found));
+        } catch (e) {}
+      }
+      var found = load();
+      var newSpot = null;
+      try {
+        var m = /[?&]k=([^&#]+)/.exec(window.location.search || "");
+        if (m) {
+          var code = decodeURIComponent(m[1]);
+          if (byCode[code] && found.indexOf(code) < 0) {
+            found.push(code);
+            newSpot = byCode[code];
+            save();
+          }
+        }
+      } catch (e) {}
+      var resetArmed = false,
+        resetTimer = null;
+      function render() {
+        var foundSet = {};
+        found.forEach(function (cd) {
+          foundSet[cd] = 1;
+        });
+        var foundCount = 0;
+        spots.forEach(function (s) {
+          if (foundSet[s.code]) foundCount++;
+        });
+        var all = spots.length > 0 && foundCount === spots.length;
+        var h = "";
+        if (newSpot) h += '<div class="wh-new">新しい文字「' + escS(newSpot.char || "？") + '」をゲット！（' + escS(newSpot.name || "スポット") + '）</div>';
+        h += '<div class="wh-slots">' + spots.map(function (s) {
+          return foundSet[s.code] ? '<span class="wh-slot got">' + escS(s.char || "？") + '</span>' : '<span class="wh-slot">？</span>';
+        }).join("") + '</div>';
+        h += '<p class="wh-count">集めた文字：' + foundCount + ' / ' + spots.length + (all ? '（完成！）' : '（あと ' + (spots.length - foundCount) + ' 個）') + '</p>';
+        if (all) {
+          var kw = String(wd.keyword || "") || spots.map(function (s) {
+            return s.char || "";
+          }).join("");
+          h += '<div class="wh-done"><div class="wh-done-label">COMPLETE!</div><div class="wh-keyword">' + escS(kw) + '</div>' + '<p>受付（総合案内所）でこの画面を見せてね' + (wd.goods ? '<br>グッズ：<span class="wh-goods">' + escS(wd.goods) + '</span> と交換できます' : '') + '</p></div>';
+        } else {
+          h += '<ul class="wh-spots">' + spots.map(function (s, i) {
+            var got = !!foundSet[s.code];
+            return '<li class="' + (got ? "got" : "") + '"><span class="wh-mark">' + (got ? "✓ ゲット済み" : "○ 未ゲット") + '</span><span>' + escS(s.name || "スポット" + (i + 1)) + (s.place ? ' <span class="wh-place">' + escS(s.place) + '</span>' : '') + '</span></li>';
+          }).join("") + '</ul>';
+        }
+        h += '<button type="button" class="wh-reset" data-wh-reset>' + (resetArmed ? "本当にリセットしますか？もう一度押すと最初からになります" : "最初からやり直す（記録をリセット）") + '</button>';
+        __tunnel.setInnerHTML(body, h, "innerHTML");
+        var rb = body.querySelector("[data-wh-reset]");
+        if (rb) rb.addEventListener("click", function () {
+          if (!resetArmed) {
+            resetArmed = true;
+            render();
+            resetTimer = setTimeout(function () {
+              resetArmed = false;
+              render();
+            }, 3500);
+            return;
+          }
+          if (resetTimer) clearTimeout(resetTimer);
+          resetArmed = false;
+          found = [];
+          newSpot = null;
+          save();
+          render();
+        });
+      }
+      render();
+    });
+  }
+  function wordhuntScriptTag() {
+    var data = JSON.stringify({
+      keyword: wordhuntData.keyword || "",
+      goods: wordhuntData.goods || "",
+      spots: (wordhuntData.spots || []).map(function (s) {
+        return {
+          char: s.char || "",
+          name: s.name || "",
+          place: s.place || "",
+          code: s.code || ""
+        };
+      })
+    }).replace(/</g, "\\u003c");
+    return '<script>\n    var WH_DATA=' + data + ';\n    (' + whSiteImpl.toString() + ')();\n    <\/script>';
   }
   var PIN_ICONS = [{
     v: "kikaku",
@@ -7036,6 +7796,7 @@ ${v}`;
       commonData: commonData,
       menuData: menuData,
       kikakuData: JSON.parse(JSON.stringify(kikakuData)),
+      wordhuntData: JSON.parse(JSON.stringify(wordhuntData)),
       pages: project.pages.map(function (p) {
         return {
           id: p.id,
@@ -7054,6 +7815,7 @@ ${v}`;
           ctaText: p.ctaText || "",
           ctaHref: p.ctaHref || "",
           ctaColor: p.ctaColor || "#ff9e00",
+          backscreenOn: !!p.backscreenOn,
           blocks: (p.blocks || []).map(serializeBlock)
         };
       })
@@ -7160,6 +7922,7 @@ ${v}`;
           ctaText: p.ctaText || "",
           ctaHref: p.ctaHref || "",
           ctaColor: p.ctaColor || "#ff9e00",
+          backscreenOn: !!p.backscreenOn,
           blocks: deserializeBlocks(p.blocks)
         });
       })
@@ -7175,6 +7938,9 @@ ${v}`;
     } else {
       kikakuData = migrateKikakuFromPages(project.pages);
     }
+    if (obj.wordhuntData) {
+      wordhuntData = sanitizeWordhunt(obj.wordhuntData);
+    }
     currentPageId = obj.currentPageId;
     var pg = getCurrentPage();
     if (!pg) {
@@ -7185,6 +7951,7 @@ ${v}`;
     syncCommonUI();
     renderMenuEditor();
     renderKikakuEditor();
+    renderWordhuntEditor();
     renderPageTabs();
     syncOutputControlsFromPage();
     lastSnapshot = snapshotState();
@@ -7275,6 +8042,7 @@ ${v}`;
     if (hint) hint.textContent = "保存するときのファイル名の目安：" + pg.file;
     syncSeoUI();
     syncCtaUI();
+    syncBackscreenUI();
     if (typeof syncCustomCodeUI === "function") syncCustomCodeUI(false);
   }
   function autoSeoTitle(pg) {
@@ -7324,6 +8092,28 @@ ${v}`;
     var ct = document.getElementById("pageCtaColorText");
     if (ct && document.activeElement !== ct) ct.value = col;
   }
+  function syncBackscreenUI() {
+    var pg = getCurrentPage();
+    if (!pg) return;
+    var el = document.getElementById("pageBackscreenOn");
+    if (el) el.checked = !!pg.backscreenOn;
+  }
+  function backscreenPair() {
+    var pg = getCurrentPage();
+    if (!pg || !pg.backscreenOn) return null;
+    var header = null,
+      hero = null;
+    blocks.forEach(function (b) {
+      if (b.hidden) return;
+      if (b.type === "siteheader" && !header) header = b;
+      if (b.type === "heroboard" && !hero) hero = b;
+    });
+    return header && hero ? {
+      header: header,
+      hero: hero
+    } : null;
+  }
+  var BACKSCREEN_CSS = ".backscreen{border:4px solid #ffffff;background:#000000;margin-bottom:18px}\n.backscreen .site-header{border:none;margin:0}\n.backscreen .hero-board{border:none;margin:0;box-shadow:none}\n.backscreen .board-band{border:none;margin:0;border-top:2px solid rgba(255,255,255,.35)}";
   function switchPage(id) {
     if (!project || id === currentPageId) return;
     syncCurrentPage();
@@ -7368,6 +8158,7 @@ ${v}`;
                 ctaText: p.ctaText || "",
                 ctaHref: p.ctaHref || "",
                 ctaColor: p.ctaColor || "#ff9e00",
+                backscreenOn: !!p.backscreenOn,
                 blocks: deserializeBlocks(p.blocks)
               });
             })
@@ -7382,6 +8173,9 @@ ${v}`;
             kikakuData = sanitizeKikaku(obj.kikakuData);
           } else {
             kikakuData = migrateKikakuFromPages(project.pages);
+          }
+          if (obj.wordhuntData) {
+            wordhuntData = sanitizeWordhunt(obj.wordhuntData);
           }
           currentPageId = obj.currentPageId;
           loaded = true;
@@ -7409,6 +8203,7 @@ ${v}`;
             seoTitle: "",
             seoDesc: "",
             customCode: "",
+            backscreenOn: d.key === "home",
             blocks: []
           };
         })
@@ -7427,6 +8222,15 @@ ${v}`;
           return b;
         }(), function () {
           var b = newBlock("card");
+          return b;
+        }()];
+        if (p.key === "wordhunt") p.blocks = [function () {
+          var b = newBlock("heading");
+          b.data.en = "WORD HUNT";
+          b.data.jp = "ワードハント";
+          return b;
+        }(), function () {
+          var b = newBlock("wordhunt");
           return b;
         }()];
       });
@@ -8271,6 +9075,8 @@ ${v}`;
         }
       case "kikakulist":
         return kikakuListHTML(d, false) + "\n    " + kikakuListScript() + "\n    " + nfSharedScript();
+      case "wordhunt":
+        return wordhuntHTML(d, false) + "\n    " + wordhuntScriptTag();
       case "campusmap":
         return campusMapHTML(b, false) + "\n    " + campusMapScript() + "\n    " + campusMapSearchScript() + "\n    " + nfSharedScript();
       case "timetable":
@@ -8515,6 +9321,8 @@ ${v}`;
         }
       case "kikakulist":
         return kikakuListHTML(d, true);
+      case "wordhunt":
+        return wordhuntHTML(d, true);
       case "campusmap":
         return campusMapHTML(b, true);
       case "timetable":
@@ -8593,8 +9401,18 @@ ${v}`;
     var wrapP = wrapP_el ? wrapP_el.checked : true;
     var out = [],
       i = 0;
+    var bsPair = backscreenPair(),
+      bsDone = false;
     while (i < blocks.length) {
       var b = blocks[i];
+      if (bsPair && (b === bsPair.header || b === bsPair.hero)) {
+        if (!bsDone) {
+          out.push('    <div class="backscreen">\n    ' + blockCode(bsPair.header) + '\n    ' + blockCode(bsPair.hero) + '\n    </div>');
+          bsDone = true;
+        }
+        i++;
+        continue;
+      }
       if (isNews(b.type) && wrapN) {
         var items = [];
         while (i < blocks.length && isNews(blocks[i].type)) {
@@ -10616,7 +11434,21 @@ ${v}`;
       __tunnel.setInnerHTML(previewSec, '<div class="pv-empty">ブロックを追加すると、ここに見た目が出ます。</div>', "innerHTML");
       previewSec.className = "sec";
     } else {
-      if (editMode === "visual") {
+      var bsPairP = backscreenPair();
+      if (bsPairP) {
+        var bsUsed = false;
+        var pieces = blocks.map(function (b) {
+          var html = editMode === "visual" ? '<div class="vc-block" data-vbid="' + b.id + '">' + blockPreview(b) + '</div>' : blockPreview(b);
+          if (b === bsPairP.header || b === bsPairP.hero) {
+            if (bsUsed) return "";
+            bsUsed = true;
+            var hh = editMode === "visual" ? '<div class="vc-block" data-vbid="' + bsPairP.header.id + '">' + blockPreview(bsPairP.header) + '</div><div class="vc-block" data-vbid="' + bsPairP.hero.id + '">' + blockPreview(bsPairP.hero) + '</div>' : blockPreview(bsPairP.header) + blockPreview(bsPairP.hero);
+            return '<div class="backscreen">' + hh + '</div>';
+          }
+          return html;
+        });
+        __tunnel.setInnerHTML(previewSec, pieces.join(""), "innerHTML");
+      } else if (editMode === "visual") {
         __tunnel.setInnerHTML(previewSec, blocks.map(function (b) {
           return '<div class="vc-block" data-vbid="' + b.id + '">' + blockPreview(b) + '</div>';
         }).join(""), "innerHTML");
@@ -12223,6 +13055,288 @@ ${v}`;
     render();
     toast("カテゴリー「" + v + "」を追加しました");
   });
+  var whDelArmId = null,
+    whDelArmTimer = null,
+    whSyncArmed = false,
+    whSyncArmTimer = null;
+  function syncWordhuntUI() {
+    var kw = document.getElementById("whKeyword");
+    if (kw && document.activeElement !== kw) kw.value = wordhuntData.keyword || "";
+    var gd = document.getElementById("whGoods");
+    if (gd && document.activeElement !== gd) gd.value = wordhuntData.goods || "";
+    var bu = document.getElementById("whBaseUrl");
+    if (bu && document.activeElement !== bu) bu.value = wordhuntData.baseUrl || "";
+  }
+  function whWarnMessage() {
+    if (!wordhuntData.spots.length) return "スポットがありません。キーワードを入れて「キーワードからスポットを作り直す」か、「＋ スポットを追加」してください。";
+    if (!whCharsMatch()) return "キーワードとスポットの文字・数がずれています（完成画面では「キーワード」欄の文字が出ます）。そろえるときは「キーワードからスポットを作り直す」を押してください。";
+    if (!String(wordhuntData.baseUrl || "").trim()) return "QRコード用のページURLが未入力です（印刷前に必ず入力してください）。";
+    return "";
+  }
+  function renderWordhuntEditor() {
+    syncWordhuntUI();
+    var countEl = document.getElementById("whCount");
+    if (countEl) countEl.textContent = wordhuntData.spots.length + "件";
+    var warn = document.getElementById("whWarn");
+    if (warn) warn.textContent = whWarnMessage();
+    var listWrap = document.getElementById("whSpotList");
+    if (!listWrap) return;
+    __tunnel.setInnerHTML(listWrap, "", "innerHTML");
+    if (!wordhuntData.spots.length) {
+      __tunnel.setInnerHTML(listWrap, '<div class="fixed-note">まだスポットがありません。「キーワードからスポットを作り直す」か「＋ スポットを追加」してください。</div>', "innerHTML");
+      return;
+    }
+    wordhuntData.spots.forEach(function (sp, idx) {
+      var row = document.createElement("div");
+      row.className = "wh-spot-row";
+      var no = document.createElement("span");
+      no.className = "m-no";
+      no.textContent = String(idx + 1);
+      row.appendChild(no);
+      function mkOp(label, title, fn, dis) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "icon-btn";
+        b.textContent = label;
+        b.title = title;
+        __tunnel.setAttr(b, "aria-label", title);
+        b.disabled = !!dis;
+        b.addEventListener("click", function () {
+          fn(b);
+        });
+        return b;
+      }
+      var ch = document.createElement("input");
+      ch.type = "text";
+      ch.className = "wh-char-inp";
+      ch.value = sp.char || "";
+      ch.maxLength = 2;
+      __tunnel.setAttr(ch, "aria-label", "担当する文字");
+      ch.placeholder = "文字";
+      ch.addEventListener("input", function () {
+        var v = Array.from(ch.value || "")[0] || "";
+        sp.char = v;
+        if (ch.value !== v) ch.value = v;
+        var wEl = document.getElementById("whWarn");
+        if (wEl) wEl.textContent = whWarnMessage();
+        renderPreviewAndCode();
+      });
+      row.appendChild(ch);
+      var nm = document.createElement("input");
+      nm.type = "text";
+      nm.className = "wh-name-inp";
+      nm.value = sp.name || "";
+      nm.placeholder = "スポット名（例：正門）";
+      __tunnel.setAttr(nm, "aria-label", "スポット名");
+      nm.addEventListener("input", function () {
+        sp.name = nm.value;
+        renderPreviewAndCode();
+      });
+      row.appendChild(nm);
+      var pl = document.createElement("input");
+      pl.type = "text";
+      pl.className = "wh-place-inp";
+      pl.value = sp.place || "";
+      pl.placeholder = "場所（例：総合案内所）";
+      __tunnel.setAttr(pl, "aria-label", "場所");
+      pl.addEventListener("input", function () {
+        sp.place = pl.value;
+        renderPreviewAndCode();
+      });
+      row.appendChild(pl);
+      var lab = document.createElement("span");
+      lab.className = "wh-code-lab";
+      lab.textContent = "コード";
+      row.appendChild(lab);
+      var cd = document.createElement("input");
+      cd.type = "text";
+      cd.className = "wh-code-inp";
+      cd.value = sp.code;
+      cd.readOnly = true;
+      __tunnel.setAttr(cd, "aria-label", "スポット専用コード");
+      row.appendChild(cd);
+      row.appendChild(mkOp("再生成", "このスポットのコードを作り直す（印刷済みのQRコードは使えなくなります）", function () {
+        sp.code = whGenCode();
+        cd.value = sp.code;
+        renderWordhuntEditor();
+        render();
+        toast("スポット「" + (sp.name || "") + "」のコードを再生成しました。印刷済みのQRコードは使えなくなるので注意してください");
+      }));
+      row.appendChild(mkOp("↑", "上へ", function () {
+        if (idx <= 0) return;
+        var t = wordhuntData.spots[idx - 1];
+        wordhuntData.spots[idx - 1] = wordhuntData.spots[idx];
+        wordhuntData.spots[idx] = t;
+        renderWordhuntEditor();
+        render();
+      }, idx === 0));
+      row.appendChild(mkOp("↓", "下へ", function () {
+        if (idx >= wordhuntData.spots.length - 1) return;
+        var t = wordhuntData.spots[idx + 1];
+        wordhuntData.spots[idx + 1] = wordhuntData.spots[idx];
+        wordhuntData.spots[idx] = t;
+        renderWordhuntEditor();
+        render();
+      }, idx === wordhuntData.spots.length - 1));
+      var delBtn = mkOp("消す", "このスポットを削除", function (btn) {
+        if (whDelArmId !== sp.id) {
+          whDelArmId = sp.id;
+          btn.classList.add("armed");
+          btn.textContent = "本当に削除？もう一度押すと削除";
+          if (whDelArmTimer) clearTimeout(whDelArmTimer);
+          whDelArmTimer = setTimeout(function () {
+            whDelArmId = null;
+            renderWordhuntEditor();
+          }, 3500);
+          return;
+        }
+        if (whDelArmTimer) clearTimeout(whDelArmTimer);
+        whDelArmId = null;
+        wordhuntData.spots.splice(idx, 1);
+        renderWordhuntEditor();
+        render();
+        toast("スポット「" + (sp.name || "") + "」を削除しました");
+      });
+      delBtn.classList.add("del");
+      row.appendChild(delBtn);
+      listWrap.appendChild(row);
+    });
+  }
+  function whSheetCardsHTML() {
+    return wordhuntData.spots.map(function (s, i) {
+      var url = whSpotUrl(s);
+      return '<div class="wh-cut"><div class="wh-cut-name">' + esc(s.name || "スポット" + (i + 1)) + '</div>' + (s.place ? '<div class="wh-cut-place">' + esc(s.place) + '</div>' : '') + qrSvg(url) + '<div class="wh-cut-hint">QRコードを読み取ると、キーワードの ' + (i + 1) + ' 文字目が記録されます</div>' + '<div class="wh-cut-char">担当の文字：' + esc(s.char || "？") + '（貼るときの確認用）</div>' + '<div class="wh-cut-url">' + esc(url) + '</div></div>';
+    }).join("");
+  }
+  function openWhSheet() {
+    if (!wordhuntData.spots.length) {
+      toast("スポットがありません。先にスポットを登録してください");
+      return;
+    }
+    var body = document.getElementById("whSheetBody");
+    var ov = document.getElementById("whSheetOverlay");
+    if (!body || !ov) return;
+    var head = '<p class="wh-sheet-note">キーワード：<b>' + esc(wordhuntData.keyword || "（未設定）") + '</b>／スポット：' + wordhuntData.spots.length + '件' + (String(wordhuntData.baseUrl || "").trim() ? "" : '<br><b style="color:#c81e3a">ページURLが未入力のため、QRコードは wordhunt.html で仮に作っています。印刷前に「ワードハントページのURL」を入力してから開き直してください。</b>') + '</p>';
+    __tunnel.setInnerHTML(body, head + '<div class="wh-sheet-grid">' + whSheetCardsHTML() + '</div>', "innerHTML");
+    ov.hidden = false;
+    ov.scrollTop = 0;
+  }
+  function whSheetDocHTML() {
+    var css = "body{font-family:sans-serif;margin:24px;color:#111}h1{font-size:20px}.note{font-size:12.5px;color:#555;line-height:1.6}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.grid{grid-template-columns:1fr}}.wh-cut{border:2px dashed #999;padding:14px 12px;text-align:center;break-inside:avoid}.wh-cut-name{font-weight:900;font-size:17px}.wh-cut-place{font-size:13px;color:#444;margin:2px 0 8px}.wh-cut svg{width:180px;height:180px}.wh-cut-hint{font-size:13.5px;font-weight:700;margin-top:8px}.wh-cut-char{font-size:12px;color:#666;margin-top:2px}.wh-cut-url{font-size:9.5px;color:#999;word-break:break-all;margin-top:4px}";
+    return '<!DOCTYPE html>\n<html lang="ja">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>ワードハント QRコード印刷シート</title>\n<style>' + css + '</style>\n</head>\n<body>\n<h1>日体ワードハント QRコード印刷シート</h1>\n<p class="note">キーワード：' + esc(wordhuntData.keyword || "（未設定）") + '／スポット：' + wordhuntData.spots.length + '件<br>各カードを点線で切り取って、対応するスポットに貼ってください。貼る前に、自分のスマホで読み取って文字が入るか必ず確認してください。</p>\n<div class="grid">' + whSheetCardsHTML() + '</div>\n</body>\n</html>';
+  }
+  function downloadWhSheet() {
+    if (!wordhuntData.spots.length) {
+      toast("スポットがありません。先にスポットを登録してください");
+      return;
+    }
+    var blob = new Blob([whSheetDocHTML()], {
+      type: "text/html;charset=utf-8"
+    });
+    var a = document.createElement("a");
+    __tunnel.setUrlProp(a, "href", URL.createObjectURL(blob));
+    a.download = "wordhunt-qr-sheet.html";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () {
+      URL.revokeObjectURL(a.href);
+    }, 2000);
+    toast("QRコード印刷シートをHTMLで保存しました。ブラウザで開いて印刷してください");
+  }
+  (function () {
+    var kw = document.getElementById("whKeyword");
+    if (kw) kw.addEventListener("input", function () {
+      wordhuntData.keyword = kw.value.slice(0, 10);
+      if (kw.value !== wordhuntData.keyword) kw.value = wordhuntData.keyword;
+      var wEl = document.getElementById("whWarn");
+      if (wEl) wEl.textContent = whWarnMessage();
+      renderPreviewAndCode();
+    });
+    var gd = document.getElementById("whGoods");
+    if (gd) gd.addEventListener("input", function () {
+      wordhuntData.goods = gd.value;
+      renderPreviewAndCode();
+    });
+    var bu = document.getElementById("whBaseUrl");
+    if (bu) bu.addEventListener("input", function () {
+      wordhuntData.baseUrl = bu.value;
+      var wEl = document.getElementById("whWarn");
+      if (wEl) wEl.textContent = whWarnMessage();
+      renderPreviewAndCode();
+    });
+    var addBtn = document.getElementById("whAddSpotBtn");
+    if (addBtn) addBtn.addEventListener("click", function () {
+      if (wordhuntData.spots.length >= 10) {
+        toast("スポットは最大10件までです（キーワードが最大10文字のため）");
+        return;
+      }
+      var kwChars = String(wordhuntData.keyword || "").split("");
+      var n = wordhuntData.spots.length;
+      wordhuntData.spots.push({
+        id: genId("wh"),
+        char: kwChars[n] || "",
+        name: "スポット" + (n + 1),
+        place: "",
+        code: whGenCode()
+      });
+      renderWordhuntEditor();
+      render();
+      toast("スポットを追加しました。文字・名前・場所を入力してください");
+    });
+    var syncBtn = document.getElementById("whSyncBtn");
+    if (syncBtn) syncBtn.addEventListener("click", function () {
+      var kw2 = String(wordhuntData.keyword || "");
+      if (!kw2) {
+        toast("先にキーワードを入力してください");
+        return;
+      }
+      if (!whSyncArmed) {
+        whSyncArmed = true;
+        syncBtn.classList.add("armed");
+        syncBtn.textContent = "スポットの文字と数をキーワードにそろえます。よければもう一度押してください";
+        whSyncArmTimer = setTimeout(function () {
+          whSyncArmed = false;
+          syncBtn.classList.remove("armed");
+          syncBtn.textContent = "キーワードからスポットを作り直す";
+        }, 4000);
+        return;
+      }
+      clearTimeout(whSyncArmTimer);
+      whSyncArmed = false;
+      syncBtn.classList.remove("armed");
+      syncBtn.textContent = "キーワードからスポットを作り直す";
+      var old = wordhuntData.spots;
+      wordhuntData.spots = kw2.split("").map(function (ch2, i) {
+        var prev = old[i];
+        if (prev) {
+          prev.char = ch2;
+          return prev;
+        }
+        return {
+          id: genId("wh"),
+          char: ch2,
+          name: "スポット" + (i + 1),
+          place: "",
+          code: whGenCode()
+        };
+      });
+      renderWordhuntEditor();
+      render();
+      toast("スポットをキーワード「" + kw2 + "」にそろえました（名前・場所・コードは残っています）");
+    });
+    var qrBtn = document.getElementById("whQrBtn");
+    if (qrBtn) qrBtn.addEventListener("click", openWhSheet);
+    var qrDlBtn = document.getElementById("whQrDlBtn");
+    if (qrDlBtn) qrDlBtn.addEventListener("click", downloadWhSheet);
+    var sheetDl = document.getElementById("whSheetDlBtn");
+    if (sheetDl) sheetDl.addEventListener("click", downloadWhSheet);
+    var sheetClose = document.getElementById("whSheetCloseBtn");
+    if (sheetClose) sheetClose.addEventListener("click", function () {
+      var ov = document.getElementById("whSheetOverlay");
+      if (ov) ov.hidden = true;
+    });
+  })();
   var suppressPalClickUntil = 0;
   var dragGhostEl = null;
   function showGhost(text, x, y) {
@@ -12556,6 +13670,16 @@ ${v}`;
       renderPreviewAndCode();
     });
   })();
+  (function () {
+    var bs = document.getElementById("pageBackscreenOn");
+    if (bs) bs.addEventListener("change", function () {
+      var pg = getCurrentPage();
+      if (!pg) return;
+      pg.backscreenOn = bs.checked;
+      renderPreviewAndCode();
+      toast(bs.checked ? "バックスクリーン（一体化）をONにしました（ヘッダーとメイン掲示板があるページで一体化されます）" : "バックスクリーン（一体化）をOFFにしました");
+    });
+  })();
   document.getElementById("pageRenameBtn").addEventListener("click", function () {
     var pg = getCurrentPage();
     if (!pg) return;
@@ -12587,6 +13711,7 @@ ${v}`;
       seoTitle: pg.seoTitle || "",
       seoDesc: pg.seoDesc || "",
       customCode: pg.customCode || "",
+      backscreenOn: !!pg.backscreenOn,
       blocks: deserializeBlocks(pg.blocks.map(serializeBlock))
     };
     var idx = project.pages.indexOf(pg);
@@ -12709,6 +13834,7 @@ ${v}`;
     lines.push("企画データ：" + (s.kikakuData && s.kikakuData.items ? s.kikakuData.items.length : 0) + "件" + (s.kikakuData && s.kikakuData.items && s.kikakuData.items.length ? "（" + s.kikakuData.items.map(function (it) {
       return it.name;
     }).join("、") + "）" : ""));
+    lines.push("ワードハント：" + (s.wordhuntData && s.wordhuntData.keyword ? "キーワード「" + s.wordhuntData.keyword + "」" : "キーワード未設定") + "／スポット" + (s.wordhuntData && s.wordhuntData.spots ? s.wordhuntData.spots.length : 0) + "件" + (s.wordhuntData && s.wordhuntData.goods ? "／グッズ「" + s.wordhuntData.goods + "」" : ""));
     lines.push("ページ：" + (s.pages || []).length + "ページ");
     (s.pages || []).forEach(function (p) {
       var names = (p.blocks || []).map(function (b) {
@@ -12743,15 +13869,18 @@ ${v}`;
         var savedBlocks = blocks;
         var savedMenu = menuData;
         var savedKikaku = kikakuData;
+        var savedWh = wordhuntData;
         var tmpBlocks = deserializeBlocks(targetPage.blocks);
         if (s.menuData && s.menuData.length) menuData = s.menuData;
         if (s.kikakuData) kikakuData = sanitizeKikaku(s.kikakuData);
+        if (s.wordhuntData) wordhuntData = sanitizeWordhunt(s.wordhuntData);
         visual = tmpBlocks.map(function (b) {
           return blockPreview(b);
         }).join("");
         menuData = savedMenu;
         blocks = savedBlocks;
         kikakuData = savedKikaku;
+        wordhuntData = savedWh;
       } catch (e) {
         visual = "";
       }
@@ -13159,10 +14288,10 @@ ${v}`;
     });
     if (shell) {
       if (dev === "tablet") {
-        __tunnel.setStyle(shell, "maxWidth", "min(768px, 88%)");
+        __tunnel.setStyle(shell, "maxWidth", "min(768px, 100%)");
         if (note) note.textContent = "幅：最大768px（タブレット表示）";
       } else if (dev === "phone") {
-        __tunnel.setStyle(shell, "maxWidth", "min(390px, 78%)");
+        __tunnel.setStyle(shell, "maxWidth", "min(390px, 100%)");
         if (note) note.textContent = "幅：最大390px（スマートフォン表示）";
       } else {
         __tunnel.setStyle(shell, "maxWidth", "none");
@@ -13557,6 +14686,9 @@ ${v}`;
               return !s.name;
             })) addB("warning", "協賛帯に団体名（ロゴの代替テキスト）が無い項目があります");
             break;
+          case "wordhunt":
+            if (!wordhuntData.spots.length) addB("error", "ワードハントのスポットが0件です（ワードハント設定でスポットを登録してください）");else if (!String(wordhuntData.keyword || "").trim()) addB("warning", "ワードハントのキーワードが未設定です（完成画面にキーワードが出ません）");
+            break;
         }
       });
     });
@@ -13578,6 +14710,44 @@ ${v}`;
       if (it.start && !it.end || !it.start && it.end) add("warning", "kikaku", "企画「" + (it.name || "") + "」の開始・終了時刻が片方だけ入力されています（タイムテーブルでは30分枠として扱います）", loc, tgt);
       if (!kkTime(it).day) add("info", "kikaku", "企画「" + (it.name || "") + "」の開催日が未設定です（タイムテーブルでは両方の日に表示されます）", loc, tgt);
     });
+    (function () {
+      var usedWh = false;
+      if (project && project.pages) project.pages.forEach(function (pg) {
+        (pg.blocks || []).forEach(function (b) {
+          if (b.type === "wordhunt" && !b.hidden) usedWh = true;
+        });
+      });
+      if (usedWh || wordhuntData.spots.length) {
+        if (!wordhuntData.spots.length) add("error", "wordhunt", "ワードハントのスポットが0件です（ワードハント設定で登録してください）", "ワードハント設定", {
+          kind: "wordhunt"
+        });
+        if (wordhuntData.spots.length && !whCharsMatch()) add("warning", "wordhunt", "ワードハントのキーワードとスポットの文字・数がずれています（ワードハント設定の「キーワードからスポットを作り直す」でそろえられます）", "ワードハント設定", {
+          kind: "wordhunt"
+        });
+        wordhuntData.spots.forEach(function (s, i) {
+          if (!String(s.name || "").trim() || !String(s.place || "").trim()) add("info", "wordhunt", "ワードハントのスポット" + (i + 1) + "件目（" + (s.name || "名称未設定") + "）の名前または場所が未入力です（印刷シートの案内が不完全になります）", "ワードハント設定", {
+            kind: "wordhunt"
+          });
+        });
+        if (usedWh && !String(wordhuntData.baseUrl || "").trim()) add("info", "wordhunt", "ワードハントページのURL（QRコード用）が未入力です。QRコードを印刷する前にワードハント設定で入力してください", "ワードハント設定", {
+          kind: "wordhunt"
+        });
+      }
+    })();
+    if (project && project.pages) {
+      project.pages.forEach(function (pg) {
+        if (!pg.backscreenOn) return;
+        var types = (pg.blocks || []).filter(function (b) {
+          return !b.hidden;
+        }).map(function (b) {
+          return b.type;
+        });
+        if (types.indexOf("siteheader") < 0 || types.indexOf("heroboard") < 0) add("info", "page", "ページ「" + pg.name + "」はバックスクリーン（一体化）がONですが、ヘッダーとメイン掲示板の両方が無いため一体化されません", pg.name, {
+          kind: "page",
+          pageId: pg.id
+        });
+      });
+    }
     var rank = {
       error: 0,
       warning: 1,
@@ -13626,6 +14796,11 @@ ${v}`;
           __tunnel.setStyle(row, "outline", "");
         }, 2600);
       }
+      return;
+    }
+    if (t.kind === "wordhunt") {
+      scrollToEl(document.getElementById("whKeyword"), true);
+      toast("ワードハント設定へ移動しました");
       return;
     }
     if (t.kind === "seo" || t.kind === "page" || t.kind === "block") {
@@ -13906,7 +15081,7 @@ ${v}`;
   }
   function pwaBuildStandaloneHtml() {
     var clone = document.documentElement.cloneNode(true);
-    var clearIds = ["editor", "palette", "previewSec", "menuList", "kikakuList", "kikakuCatList", "pageTabs", "versionList", "templateList", "checkList", "versionPreview"];
+    var clearIds = ["editor", "palette", "previewSec", "menuList", "kikakuList", "kikakuCatList", "pageTabs", "versionList", "templateList", "checkList", "versionPreview", "whSpotList", "whSheetBody"];
     clearIds.forEach(function (id) {
       var el = clone.querySelector("#" + id);
       if (el) __tunnel.setInnerHTML(el, "", "innerHTML");
@@ -13921,6 +15096,18 @@ ${v}`;
     if (customArea) customArea.textContent = "";
     var shell = clone.querySelector("#previewShell");
     if (shell) shell.removeAttribute("style");
+    clone.querySelectorAll("[data-device]").forEach(function (b) {
+      b.classList.toggle("sel", b.getAttribute("data-device") === "pc");
+    });
+    var pvNote = clone.querySelector("#previewWidthNote");
+    if (pvNote) pvNote.textContent = "幅：100%（PC表示）";
+    var pvSec = clone.querySelector("#previewSec");
+    if (pvSec) {
+      pvSec.removeAttribute("style");
+      __tunnel.setAttr(pvSec, "class", "sec");
+    }
+    var whOv = clone.querySelector("#whSheetOverlay");
+    if (whOv) __tunnel.setAttr(whOv, "hidden", "");
     var toastEl = clone.querySelector("#toast");
     if (toastEl) {
       toastEl.classList.remove("show");
@@ -14124,6 +15311,7 @@ ${v}`;
   initProject();
   render();
   renderKikakuEditor();
+  renderWordhuntEditor();
   renderVersionList();
   renderTemplateList();
   updateTplSelCount();
