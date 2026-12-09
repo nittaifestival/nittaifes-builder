@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja" data-hatch-color-scheme="dark" data-hatch-accent="blue"><head><script data-hatch-cvm-opaque-url-compat="" nonce="">(function(){var WINDOW=window;var HREF=WINDOW.location&&WINDOW.location.href;if(typeof HREF!=="string"||HREF.indexOf("blob:null/")!==0)return;var NATIVE_URL=WINDOW.URL;var NATIVE_REFLECT=WINDOW.Reflect;var SYNTHETIC_ORIGIN="https://hatch-cvm.invalid";WINDOW.URL=new Proxy(NATIVE_URL,{construct:function(target,args){if(args.length>1){var base=args[1];var baseValue=typeof base==="string"?base:base&&typeof base.href==="string"?base.href:String(base);if(baseValue.indexOf("null/")===0){var syntheticBase=new NATIVE_URL(SYNTHETIC_ORIGIN+"/"+baseValue.slice(5));var resolved=new NATIVE_URL(args[0],syntheticBase);return {href:"null"+resolved.pathname+resolved.search+resolved.hash};}}return NATIVE_REFLECT.construct(target,args);}});})();</script><script data-hatch-cvm-storage="" nonce="">try{(function(){var APPLY=Reflect.apply;var GET=Reflect.get;var HAS=Object.prototype.hasOwnProperty;var ERROR=window.DOMException;var PROTO=window.Storage?window.Storage.prototype:Object.prototype;var make=function(){var data=new Map();var used=0;var write=function(key,value){key=String(key);value=String(value);var next=used+key.length+value.length-(data.has(key)?key.length+data.get(key).length:0);if(next>5000000)throw new ERROR("The quota has been exceeded.","QuotaExceededError");data.set(key,value);used=next;};var erase=function(key){key=String(key);if(!data.has(key))return;used-=key.length+data.get(key).length;data.delete(key);};var api={getItem:function(key){key=String(key);return data.has(key)?data.get(key):null;},setItem:function(key,value){write(key,value);},removeItem:function(key){erase(key);},clear:function(){data.clear();used=0;},key:function(index){var keys=Array.from(data.keys());index=Number(index);return index>=0&&index<keys.length?keys[index]:null;}};var target=Object.create(PROTO);var member=function(name){return name==="length"||APPLY(HAS,api,[name])||name in target;};return new Proxy(target,{get:function(_,name){if(name==="length")return data.size;if(typeof name==="string"&&APPLY(HAS,api,[name]))return api[name];if(typeof name!=="string"||name in target)return GET(target,name);return data.has(name)?data.get(name):undefined;},set:function(_,name,value){if(typeof name==="string"&&!member(name))write(name,value);return true;},has:function(_,name){return member(name)||(typeof name==="string"&&data.has(name));},deleteProperty:function(_,name){if(typeof name==="string")erase(name);return true;},ownKeys:function(){return Array.from(data.keys());},getOwnPropertyDescriptor:function(_,name){return typeof name==="string"&&data.has(name)?{value:data.get(name),writable:true,enumerable:true,configurable:true}:undefined;}});};var install=function(name){try{void window[name];return;}catch{}var storage=make();Object.defineProperty(window,name,{configurable:true,enumerable:true,get:function(){return storage;}});};install("localStorage");install("sessionStorage");})();}catch{}</script><script data-hatch-cvm-bridge="" nonce="">(function(){var TOKEN="4909f428-5006-4b66-af10-74694d6dc0ca";var PORT=null;var POST=null;var CLOSE=null;var RECEIVERS=new WeakMap();var ADD=window.addEventListener.bind(window);var REMOVE=window.removeEventListener.bind(window);var DISPATCH=window.dispatchEvent.bind(window);var APPLY=Reflect.apply;var WEAK_GET=WeakMap.prototype.get;var WEAK_SET=WeakMap.prototype.set;var STOP=window.Event.prototype.stopImmediatePropagation;var PREVENT=window.Event.prototype.preventDefault;var ASSIGN=Object.assign;var DEFINE=Object.defineProperty;var ERROR=Error;var STRING=String;var MESSAGE_EVENT=window.MessageEvent;var SIGNALS=Object.create(null);var SIGNAL_COUNT=0;var CONSOLE_ROWS=0;var CONSOLE_COUNTS=Object.create(null);var PENDING=[];var DELIVERY_EVENT=null;var DELIVERY_CONSUMED=false;var DELIVERY_FAILED=false;var DELIVERY_ERROR;var receiver=function(listener){var wrapped=APPLY(WEAK_GET,RECEIVERS,[listener]);if(wrapped)return wrapped;wrapped=function(event){try{if(typeof listener==="function")return APPLY(listener,window,[event]);if(listener&&typeof listener.handleEvent==="function")return listener.handleEvent(event);}catch(listenerError){if(event!==DELIVERY_EVENT)throw listenerError;if(DELIVERY_CONSUMED){DELIVERY_FAILED=true;DELIVERY_ERROR=listenerError;}}};APPLY(WEAK_SET,RECEIVERS,[listener,wrapped]);return wrapped;};window.addEventListener=function(type,listener,options){if(type!=="message"||listener==null)return ADD(type,listener,options);return ADD(type,receiver(listener),options);};window.removeEventListener=function(type,listener,options){if(type!=="message"||listener==null)return REMOVE(type,listener,options);var wrapped=APPLY(WEAK_GET,RECEIVERS,[listener]);return REMOVE(type,wrapped||listener,options);};var reply=function(data){var message=ASSIGN({bridgeToken:TOKEN},data);if(POST!==null){POST(message);return;}if(PENDING.length<14)PENDING.push(message);};var reportSignal=function(signal,resourceKind,consoleErrorKind,consoleErrorCount){var key=signal==="console_error"?signal+":"+consoleErrorKind+":"+consoleErrorCount:signal;if(SIGNAL_COUNT>=12||SIGNALS[key]||(signal==="console_error"&&CONSOLE_ROWS>=8))return;SIGNALS[key]=true;SIGNAL_COUNT+=1;if(signal==="console_error")CONSOLE_ROWS+=1;var message={type:"cvm-bridge:runtime-signal",protocol:1,signal:signal};if(resourceKind)message.resourceKind=resourceKind;if(consoleErrorKind){message.consoleErrorKind=consoleErrorKind;message.consoleErrorCount=consoleErrorCount;}reply(message);};var consoleKind=function(args){if(args.length===0)return "no_arguments";var kind=typeof args[0];if(kind==="string"||kind==="object"||kind==="function")return kind;if(kind==="number"||kind==="boolean"||kind==="bigint"||kind==="symbol"||kind==="undefined")return "primitive";return "other";};var CONSOLE=window.console;var CONSOLE_ERROR=CONSOLE&&CONSOLE.error;if(typeof CONSOLE_ERROR==="function"){try{CONSOLE.error=function(){try{var kind=consoleKind(arguments);var count=(CONSOLE_COUNTS[kind]||0)+1;CONSOLE_COUNTS[kind]=count;if(count===1||count===2||count===4||count===8||count===16||count===32)reportSignal("console_error",null,kind,count);}catch{}return APPLY(CONSOLE_ERROR,CONSOLE,arguments);};}catch{}}var resourceKind=function(target){var tag=target&&target.nodeName;if(tag==="SCRIPT")return "script";if(tag==="LINK")return target.rel&&STRING(target.rel).toLowerCase().split(/\s+/).includes("stylesheet")?"stylesheet":"other";if(tag==="IMG")return "image";if(tag==="AUDIO"||tag==="VIDEO"||tag==="SOURCE"||tag==="TRACK")return "media";if(tag==="IFRAME"||tag==="FRAME")return "frame";return "other";};var reportParsed=function(){reply({type:"cvm-bridge:document-loaded"});};var reportLoaded=function(){reportSignal("document_loaded");};ADD("pagehide",function(){reply({type:"cvm-bridge:document-unloading"});},{capture:true,once:true});ADD("error",function(runtimeErrorEvent){var target=runtimeErrorEvent.target;if(target&&target!==window&&target!==document)reportSignal("resource_load_error",resourceKind(target));else reportSignal("uncaught_exception");},true);ADD("unhandledrejection",function(){reportSignal("unhandled_rejection");});var SHD_POST=(function(){var send=parent.postMessage.bind(parent);return function(m){send(m,"*");};})();var SHD_ROWS=0;var SHD_SEEN=Object.create(null);var SHD_TYPES=["AbortError","AggregateError","DataCloneError","Error","EvalError","HierarchyRequestError","IndexSizeError","InvalidAccessError","InvalidCharacterError","InvalidStateError","NetworkError","NotAllowedError","NotFoundError","NotReadableError","NotSupportedError","QuotaExceededError","RangeError","ReferenceError","SecurityError","SyntaxError","TimeoutError","TypeError","URIError"];var SHD_ERROR=Error;var shdType=function(value){try{var name=value&&typeof value==="object"?value.name:undefined;if(typeof name==="string"&&SHD_TYPES.indexOf(name)!==-1)return name;return value instanceof SHD_ERROR?"CustomError":"NonError";}catch(typeError){return "NonError";}};var shdReport=function(kind,value){var errorType=shdType(value);var key=kind+":"+errorType;if(SHD_ROWS>=20||SHD_SEEN[key])return;SHD_SEEN[key]=true;SHD_ROWS+=1;SHD_POST({type:"hatch:space:html-error",protocol:1,errorCode:"internal_error",errorType:errorType});};ADD("error",function(errorEvent){var target=errorEvent.target;if(target&&target.nodeType===1)return;shdReport("uncaught",errorEvent.error);},true);ADD("unhandledrejection",function(rejectionEvent){shdReport("rejection",rejectionEvent.reason);});ADD("message",function(checkEvent){var data=checkEvent.data;if(checkEvent.source!==parent||!data||typeof data!=="object"||data.type!=="hatch:space:blank-check"||data.protocol!==1||typeof data.nonce!=="string"||data.nonce.length!==36)return;var blank;try{blank=(() => { const b = document.body; if (!b) return true; if ((b.innerText || '').trim().length > 0) return false; for (const el of b.querySelectorAll('img,svg,canvas,video,iframe,input,button')) { const r = el.getBoundingClientRect(); if (r.width * r.height > 0) return false; } return true; })();}catch(blankError){return;}SHD_POST({type:"hatch:space:blank-result",protocol:1,nonce:data.nonce,blank:blank===true});},true);SHD_POST({type:"hatch:space:document-start",protocol:1});try{(function(ADD){var APPLY=Reflect.apply;var CONSTRUCT=Reflect.construct;var LISTEN=EventTarget.prototype.addEventListener;var ABORT=window.DOMException;var ELEMENT=window.HTMLMediaElement;var MEDIA=ELEMENT&&ELEMENT.prototype;var PLAY=MEDIA&&MEDIA.play;var PAUSE=MEDIA&&MEDIA.pause;var CONTEXT=window.AudioContext||window.webkitAudioContext;var RESUME=CONTEXT&&CONTEXT.prototype.resume;var SUSPEND=CONTEXT&&CONTEXT.prototype.suspend;var HELD=false;var PLAYING=new Set();var CONTEXTS=new Set();var RESTART=new Set();var WAITING=[];var quiet=function(result){if(result&&typeof result.catch==="function")result.catch(function(){});};var wait=function(target,start){return new Promise(function(resolve,reject){WAITING.push({target:target,start:start,resolve:resolve,reject:reject});});};var cancel=function(target){RESTART.delete(target);for(var i=WAITING.length-1;i>=0;i-=1)if(WAITING[i].target===target){var waiting=WAITING.splice(i,1)[0];waiting.reject(new ABORT("The request was interrupted.","AbortError"));}};var pauseMedia=function(media){if(media.paused||media.ended)return;RESTART.add(media);APPLY(PAUSE,media,[]);};var suspendContext=function(context){if(context.state==="closed")return;RESTART.add(context);quiet(APPLY(SUSPEND,context,[]));};if(typeof PLAY==="function"&&typeof PAUSE==="function"){var onStop=function(){if(this.paused||this.ended)PLAYING.delete(this);};var onEmptied=function(){PLAYING.delete(this);RESTART.delete(this);};var watch=function(media){APPLY(LISTEN,media,["play",onPlay]);APPLY(LISTEN,media,["pause",onStop]);APPLY(LISTEN,media,["ended",onStop]);APPLY(LISTEN,media,["emptied",onEmptied]);};var onPlay=function(playEvent){var media=playEvent.target;if(!(media instanceof ELEMENT))return;watch(media);PLAYING.add(media);if(HELD)pauseMedia(media);};ADD("play",onPlay,true);MEDIA.play=function(){var media=this;if(media instanceof ELEMENT){watch(media);if(HELD)return wait(media,function(){return APPLY(PLAY,media,[]);});}return APPLY(PLAY,media,arguments);};MEDIA.pause=function(){cancel(this);return APPLY(PAUSE,this,arguments);};}if(typeof CONTEXT==="function"&&typeof RESUME==="function"&&typeof SUSPEND==="function"){var onState=function(){if(this.state==="closed"){CONTEXTS.delete(this);RESTART.delete(this);}else if(HELD&&this.state==="running")suspendContext(this);};var TRACKED=new Proxy(CONTEXT,{construct:function(target,args,newTarget){var context=CONSTRUCT(target,args,newTarget);CONTEXTS.add(context);APPLY(LISTEN,context,["statechange",onState]);if(HELD)suspendContext(context);return context;}});if(window.AudioContext===CONTEXT)window.AudioContext=TRACKED;if(window.webkitAudioContext===CONTEXT)window.webkitAudioContext=TRACKED;CONTEXT.prototype.resume=function(){var context=this;if(HELD&&CONTEXTS.has(context))return wait(context,function(){return APPLY(RESUME,context,[]);});return APPLY(RESUME,context,arguments);};CONTEXT.prototype.suspend=function(){cancel(this);return APPLY(SUSPEND,this,arguments);};}var hold=function(){if(HELD)return;HELD=true;PLAYING.forEach(function(media){try{pauseMedia(media);}catch{}});PLAYING.clear();CONTEXTS.forEach(function(context){try{if(context.state==="running")suspendContext(context);}catch{}});};var release=function(){if(!HELD)return;HELD=false;var restart=RESTART;RESTART=new Set();var waiting=WAITING;WAITING=[];restart.forEach(function(target){try{if(CONTEXTS.has(target))quiet(APPLY(RESUME,target,[]));else if(target.paused&&!target.ended)quiet(APPLY(PLAY,target,[]));}catch{}});for(var i=0;i<waiting.length;i+=1){var entry=waiting[i];try{entry.resolve(entry.start());}catch(startError){entry.reject(startError);}}};ADD("message",function(audioEvent){var data=audioEvent.data;if(audioEvent.source!==parent||!data||typeof data!=="object"||data.type!=="hatch:space:audio"||data.protocol!==1||typeof data.audible!=="boolean")return;if(data.audible)release();else hold();},true);})(ADD);}catch{}var LOCATION=window.location;var URL_CONSTRUCTOR=window.URL;var GET_ELEMENT_BY_ID=window.Document.prototype.getElementById;var GET_ELEMENTS_BY_TAG_NAME=window.Document.prototype.getElementsByTagName;var scrollToFragment=function(fragment){if(!fragment)return;var decoded=fragment;try{decoded=decodeURIComponent(fragment);}catch{}var target=APPLY(GET_ELEMENT_BY_ID,document,[fragment])||APPLY(GET_ELEMENT_BY_ID,document,[decoded]);if(!target){var anchors=APPLY(GET_ELEMENTS_BY_TAG_NAME,document,["a"]);for(var anchorIndex=0;anchorIndex<anchors.length&&!target;anchorIndex+=1){var anchorName=anchors[anchorIndex].getAttribute("name");if(anchorName===fragment||anchorName===decoded)target=anchors[anchorIndex];}}if(target){if(typeof target.scrollIntoView==="function")target.scrollIntoView();}else if(decoded.toLowerCase()==="top")window.scrollTo(0,0);};var parseUrl=function(value){if(typeof value!=="string")return null;try{return new URL_CONSTRUCTOR(value,document.baseURI);}catch{return null;}};var withoutFragment=function(href){var hashIndex=href.indexOf("#");return hashIndex===-1?href:href.slice(0,hashIndex);};var targetsThisFrame=function(target){if(target===null){var base=document.querySelector("base[target]");target=base?base.getAttribute("target"):"";}target=STRING(target).trim().toLowerCase();return target===""||target==="_self";};var OPEN_SPACE_LINK=(function(){var SCOPE={"sourceSlug":"burotukuzu-mili-teturu","sourceOrigin":"https://muse.ai","appOrigin":"https://muse.ai","allowRelative":true};var RESOLVE=function r(e,t){if(0===e.length||e.length>2048||/[\s\\\u0000-\u001f\u007f]/.test(e)||e.startsWith("#"))return null;let r=e;if(/^https?:\/\//i.test(e)){let n=/^[Hh][Tt][Tt][Pp][Ss]:\/\/[^/?#@]+\/s\/([a-z0-9-]{1,200})\/([A-Za-z0-9_-]{43})$/.exec(e);if(null!=n&&null!=n[1]&&null!=n[2])return{kind:"share",shortcode:n[1],shareKey:n[2]};let a=/^(https?:\/\/[^/?#]+)(\/[^#]*)?(#.*)?$/i.exec(e);if(null==a||null==a[1])return null;try{let e=new URL(a[1]);if(""!==e.username||""!==e.password||e.origin!==t.sourceOrigin&&e.origin!==t.appOrigin)return null}catch{return null}r=(a[2]??"/")+(a[3]??"")}else t.allowRelative&&/^\.\.\/[A-Za-z0-9]/.test(e)&&(r=`/spaces/v2/${e.slice(3)}`);let n=/^\/(?:spaces\/v2|space|library\/artifacts)\/([A-Za-z0-9][A-Za-z0-9_-]{0,127})\/?([?#].*)?$/.exec(r);return null==n||null==n[1]||n[1]===t.sourceSlug?null:null!=n[2]?{kind:"unsupported"}:{kind:"space",slug:n[1]}};var POST=parent.postMessage.bind(parent);var PREVENT=Event.prototype.preventDefault;var ADD=window.addEventListener.bind(window);var APPLY=Reflect.apply;var GET=Element.prototype.getAttribute;var HAS=Element.prototype.hasAttribute;var PATH=Event.prototype.composedPath;var MATCHES=Element.prototype.matches;var ROOT_PATH=location.pathname;var URL_CTOR=URL;var CHANNEL=MessageChannel;var PORT_POST=MessagePort.prototype.postMessage;var PORT_CLOSE=MessagePort.prototype.close;var PORT_START=MessagePort.prototype.start;var LISTEN=EventTarget.prototype.addEventListener;var KEY=null;var PORT=null;var close=function(){if(PORT!==null){APPLY(PORT_POST,PORT,[{type:"closed"}]);APPLY(PORT_CLOSE,PORT,[]);PORT=null;}};ADD("pagehide",close,true);if(KEY!==null){var channel=new CHANNEL();PORT=channel.port1;APPLY(LISTEN,PORT,["message",function(event){if(event.data?.type==="finished")close();}]);APPLY(PORT_START,PORT,[]);POST({type:"hatch:space:link-bootstrap",protocol:1,k:KEY},"*",[channel.port2]);var cleanUrl=new URL_CTOR(location.href);cleanUrl.searchParams.delete("__hatch_space_link_key");history.replaceState(history.state,"",cleanUrl.href);}if(!SCOPE.sourceOrigin)SCOPE.sourceOrigin=location.origin;ADD("message",function(event){if(!event.isTrusted||event.source!==parent)return;var data=event.data;if(!data||data.protocol!==1)return;if(KEY!==null&&data.type==="hatch:space:link-host-ready"){SCOPE.appOrigin=event.origin;return;}if(data.type!=="hatch:space:confirm-open"||PORT===null||data.id!==KEY||event.origin!==SCOPE.appOrigin||typeof data.challenge!=="string"||data.challenge.length!==36)return;APPLY(PORT_POST,PORT,[{type:"confirmed",challenge:data.challenge}]);});return function(event){if(!event.isTrusted||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||!navigator.userActivation?.isActive)return false;var path=APPLY(PATH,event,[]);var link=null;for(var i=0;i<path.length;i+=1){var node=path[i];if(!(node instanceof Element))continue;if(APPLY(MATCHES,node,['[inert],[disabled],[aria-disabled="true"]']))return false;if(link===null&&APPLY(MATCHES,node,["a,area"]))link=node;}if(link===null||APPLY(HAS,link,["download"]))return false;var target=APPLY(GET,link,["target"]);if(target===null){var base=document.querySelector("base[target]");target=base?APPLY(GET,base,["target"]):"";}if(!["","_self","_top","_parent","_blank"].includes((target||"").toLowerCase()))return false;var href=APPLY(GET,link,["href"])??APPLY(GET,link,["xlink:href"]);var relative=SCOPE.allowRelative&&location.pathname===ROOT_PATH;var hrefBase=document.querySelector("base[href]");if(hrefBase){try{var baseUrl=new URL_CTOR(APPLY(GET,hrefBase,["href"]),location.href);relative=relative&&!baseUrl.search&&!baseUrl.hash&&((baseUrl.origin===SCOPE.sourceOrigin&&baseUrl.pathname===ROOT_PATH)||(baseUrl.origin===SCOPE.appOrigin&&baseUrl.pathname==="/spaces/v2/"+SCOPE.sourceSlug+"/"));}catch{relative=false;}}if(typeof href!=="string")return false;var destination=RESOLVE(href,{...SCOPE,allowRelative:relative});if(destination===null||(destination.kind==="share"&&(KEY!==null||(target||"").toLowerCase()==="_blank")))return false;APPLY(PREVENT,event,[]);POST({type:"hatch:space:open",protocol:1,href:href},"*");return true;};})();var guardClick=function(clickEvent){if(OPEN_SPACE_LINK(clickEvent))return;if(clickEvent.defaultPrevented||clickEvent.button!==0||clickEvent.metaKey||clickEvent.ctrlKey||clickEvent.shiftKey||clickEvent.altKey)return;var path=clickEvent.composedPath();var link=null;for(var pathIndex=0;pathIndex<path.length&&link===null;pathIndex+=1){var node=path[pathIndex];if(node&&typeof node.matches==="function"&&node.matches("a,area"))link=node;}if(link===null||!(link.hasAttribute("href")||link.hasAttribute("xlink:href"))||link.hasAttribute("download")||!targetsThisFrame(link.getAttribute("target")))return;var href=link.href;if(typeof href!=="string")href=href&&href.baseVal;var destination=parseUrl(href);if(destination!==null&&destination.protocol==="javascript:")return;APPLY(PREVENT,clickEvent,[]);if(destination!==null&&destination.href.indexOf("#")!==-1&&withoutFragment(destination.href)===withoutFragment(LOCATION.href))scrollToFragment(destination.hash.slice(1));};ADD("click",function(event){if(!event.isTrusted)guardClick(event);});(function(){var ADD=EventTarget.prototype.addEventListener;var REMOVE=EventTarget.prototype.removeEventListener;var APPLY=Reflect.apply;var PATH=Event.prototype.composedPath;var STOPPED=Object.getOwnPropertyDescriptor(Event.prototype,"cancelBubble").get;var PENDING=null;var TARGETS=[];var clear=function(){PENDING=null;var targets=TARGETS;TARGETS=[];for(var i=0;i<targets.length;i+=1)APPLY(REMOVE,targets[i],["click",finish]);};var finish=function(event){if(event!==PENDING)return;if(this!==window&&!APPLY(STOPPED,event,[]))return;clear();guardClick(event);};APPLY(ADD,window,["pagehide",clear,true]);APPLY(ADD,window,["click",function(event){if(!event.isTrusted)return;clear();var path=APPLY(PATH,event,[]);PENDING=event;TARGETS=path;try{for(var i=0;i<path.length;i+=1)APPLY(ADD,path[i],["click",finish]);}catch(error){clear();throw error;}},true]);})();ADD("submit",function(submitEvent){var form=submitEvent.target;var submitter=submitEvent.submitter;if(submitEvent.defaultPrevented||!form||form.nodeName!=="FORM")return;var formValue=function(submitterName,formName){return submitter&&submitter.hasAttribute(submitterName)?submitter.getAttribute(submitterName):form.getAttribute(formName);};if(STRING(formValue("formmethod","method")||"").trim().toLowerCase()==="dialog"||!targetsThisFrame(formValue("formtarget","target")))return;var destination=parseUrl(formValue("formaction","action")||LOCATION.href);if(destination!==null&&destination.protocol==="javascript:")return;APPLY(PREVENT,submitEvent,[]);});var WAIT_HOSTS={"ajax.googleapis.com":"google_libraries","cdn.jsdelivr.net":"jsdelivr","cdn.tailwindcss.com":"tailwind","cdnjs.cloudflare.com":"cdnjs","code.jquery.com":"jquery","esm.sh":"esm_sh","fastly.jsdelivr.net":"jsdelivr","fonts.googleapis.com":"google_fonts","fonts.gstatic.com":"google_fonts","kit.fontawesome.com":"fontawesome","unpkg.com":"unpkg","use.fontawesome.com":"fontawesome"};var HAS_OWN=Object.prototype.hasOwnProperty;var WAITING=[];var WAIT_STATE="";var WAIT_REPORTS=0;var MUTATION_OBSERVER=window.MutationObserver;var waitHost=function(element){var url=parseUrl(element.getAttribute("src")||element.getAttribute("href"));return url!==null&&APPLY(HAS_OWN,WAIT_HOSTS,[url.hostname])?WAIT_HOSTS[url.hostname]:"other";};var blocksParse=function(node){if(!node||node.nodeType!==1)return false;if(node.nodeName==="SCRIPT"){var scriptType=STRING(node.type).trim().toLowerCase();return node.hasAttribute("src")&&!node.async&&!node.defer&&(scriptType===""||scriptType.indexOf("javascript")!==-1||scriptType.indexOf("ecmascript")!==-1);}var rel=STRING(node.rel).toLowerCase().split(/\s+/);return node.nodeName==="LINK"&&node.hasAttribute("href")&&rel.includes("stylesheet")&&!rel.includes("alternate");};var postWaiting=function(){if(POST===null||WAIT_REPORTS>=64)return;WAIT_REPORTS+=1;POST({type:"cvm-bridge:document-waiting",bridgeToken:TOKEN,waiting:WAIT_STATE});};var reportWaiting=function(){var waiting=null;for(var waitIndex=0;waitIndex<WAITING.length&&waiting===null;waitIndex+=1)if(WAITING[waitIndex].nodeName==="SCRIPT")waiting=WAITING[waitIndex];if(waiting===null&&WAITING.length>0)waiting=WAITING[0];var state=waiting===null?"none":(waiting.nodeName==="SCRIPT"?"script":"stylesheet")+":"+waitHost(waiting);if(state===WAIT_STATE)return;WAIT_STATE=state;postWaiting();};var settleWaiting=function(settleEvent){var settled=WAITING.indexOf(settleEvent.target);if(settled===-1)return;WAITING.splice(settled,1);reportWaiting();};var DOCUMENT_ADD=document.addEventListener.bind(document);DOCUMENT_ADD("load",settleWaiting,true);DOCUMENT_ADD("error",settleWaiting,true);if(typeof MUTATION_OBSERVER==="function"){var WAIT_OBSERVER=new MUTATION_OBSERVER(function(records){if(document.readyState!=="loading")return;for(var recordIndex=0;recordIndex<records.length;recordIndex+=1){var added=records[recordIndex].addedNodes;for(var addedIndex=0;addedIndex<added.length;addedIndex+=1)if(blocksParse(added[addedIndex]))WAITING.push(added[addedIndex]);}reportWaiting();});WAIT_OBSERVER.observe(document,{childList:true,subtree:true});ADD("DOMContentLoaded",function(){WAIT_OBSERVER.disconnect();WAITING.length=0;reportWaiting();},{once:true});}ADD("message",function(messageEvent){var data=messageEvent.data;if(messageEvent.source!==parent||!data||typeof data!=="object"||data.bridgeToken!==TOKEN)return;if(data.type==="cvm-inner:install-bridge"&&PORT===null){APPLY(STOP,messageEvent,[]);var bridgePort=messageEvent.ports&&messageEvent.ports[0];if(!bridgePort)return;PORT=bridgePort;POST=PORT.postMessage.bind(PORT);CLOSE=PORT.close;for(var pendingIndex=0;pendingIndex<PENDING.length;pendingIndex+=1)POST(PENDING[pendingIndex]);PENDING.length=0;if(WAIT_STATE!=="")postWaiting();PORT.onmessage=function(portEvent){var portData=portEvent.data;if(!portData||typeof portData!=="object"||portData.bridgeToken!==TOKEN)return;if(portData.type!=="cvm-bridge:init-port"||typeof portData.id!=="string")return;var tunnel=portEvent.ports&&portEvent.ports[0];if(!tunnel){reply({type:"cvm-bridge:tunnel-failed",id:portData.id,message:"Missing tunnel port"});return;}var consumed=false;var receiverEvent=new MESSAGE_EVENT("message",{data:{type:"bundle:init-port"},source:null});DEFINE(receiverEvent,"ports",{get:function(){consumed=true;DELIVERY_CONSUMED=true;APPLY(STOP,receiverEvent,[]);return [tunnel];}});try{DELIVERY_EVENT=receiverEvent;DELIVERY_CONSUMED=false;DELIVERY_FAILED=false;DELIVERY_ERROR=undefined;DISPATCH(receiverEvent);DELIVERY_EVENT=null;if(DELIVERY_FAILED)throw DELIVERY_ERROR;if(!consumed)throw new ERROR("Missing bundle tunnel receiver");reply({type:"cvm-bridge:tunnel-ready",id:portData.id});}catch(err){DELIVERY_EVENT=null;try{APPLY(CLOSE,tunnel,[]);}catch{}var errorMessage;try{errorMessage=err&&typeof err==="object"&&typeof err.message==="string"?err.message:STRING(err);}catch{errorMessage="Bundle tunnel receiver failed";}reply({type:"cvm-bridge:tunnel-failed",id:portData.id,message:errorMessage});}};PORT.start();if(document.readyState==="loading")ADD("DOMContentLoaded",reportParsed,{once:true});else reportParsed();if(document.readyState==="complete")reportLoaded();else ADD("load",reportLoaded,{once:true});return;}if(data.type!=="cvm-bridge:confirm-document"||PORT===null||typeof data.id!=="string")return;reply({type:"cvm-bridge:document-confirmed",id:data.id});});ADD("error",function(errorEvent){if(DELIVERY_EVENT===null||!DELIVERY_CONSUMED)return;DELIVERY_FAILED=true;DELIVERY_ERROR=errorEvent.error||new ERROR(errorEvent.message||"Bundle tunnel receiver failed");APPLY(PREVENT,errorEvent,[]);},{capture:true});parent.postMessage({type:"cvm-inner:document-ready",bridgeToken:TOKEN},"*");})();</script><style>html img,html video,html canvas{height:revert-layer}@layer base{:where(button,[role=button],[role=tab],[role=menuitem],[role=option],[role=switch],[role=checkbox],[role=radio],a[href],summary,select,input:is([type=checkbox],[type=radio],[type=file],[type=range],[type=color],[type=submit],[type=button],[type=reset])){cursor:pointer}:where(:disabled,[aria-disabled=true]){cursor:not-allowed}@media (hover:hover){:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:hover:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent),color-mix(in srgb,currentColor 9%,transparent))}}:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:active:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 16%,transparent),color-mix(in srgb,currentColor 16%,transparent))}:where(:focus-visible){outline:2px solid var(--space-accent,var(--accent,Highlight));outline-offset:2px}:where(body){overflow-wrap:break-word}}</style>
+<html lang="ja" data-hatch-color-scheme="dark" data-hatch-accent="blue"><head><script data-hatch-cvm-opaque-url-compat="" nonce="">(function(){var WINDOW=window;var HREF=WINDOW.location&&WINDOW.location.href;if(typeof HREF!=="string"||HREF.indexOf("blob:null/")!==0)return;var NATIVE_URL=WINDOW.URL;var NATIVE_REFLECT=WINDOW.Reflect;var SYNTHETIC_ORIGIN="https://hatch-cvm.invalid";WINDOW.URL=new Proxy(NATIVE_URL,{construct:function(target,args){if(args.length>1){var base=args[1];var baseValue=typeof base==="string"?base:base&&typeof base.href==="string"?base.href:String(base);if(baseValue.indexOf("null/")===0){var syntheticBase=new NATIVE_URL(SYNTHETIC_ORIGIN+"/"+baseValue.slice(5));var resolved=new NATIVE_URL(args[0],syntheticBase);return {href:"null"+resolved.pathname+resolved.search+resolved.hash};}}return NATIVE_REFLECT.construct(target,args);}});})();</script><script data-hatch-cvm-storage="" nonce="">try{(function(){var APPLY=Reflect.apply;var GET=Reflect.get;var HAS=Object.prototype.hasOwnProperty;var ERROR=window.DOMException;var PROTO=window.Storage?window.Storage.prototype:Object.prototype;var make=function(){var data=new Map();var used=0;var write=function(key,value){key=String(key);value=String(value);var next=used+key.length+value.length-(data.has(key)?key.length+data.get(key).length:0);if(next>5000000)throw new ERROR("The quota has been exceeded.","QuotaExceededError");data.set(key,value);used=next;};var erase=function(key){key=String(key);if(!data.has(key))return;used-=key.length+data.get(key).length;data.delete(key);};var api={getItem:function(key){key=String(key);return data.has(key)?data.get(key):null;},setItem:function(key,value){write(key,value);},removeItem:function(key){erase(key);},clear:function(){data.clear();used=0;},key:function(index){var keys=Array.from(data.keys());index=Number(index);return index>=0&&index<keys.length?keys[index]:null;}};var target=Object.create(PROTO);var member=function(name){return name==="length"||APPLY(HAS,api,[name])||name in target;};return new Proxy(target,{get:function(_,name){if(name==="length")return data.size;if(typeof name==="string"&&APPLY(HAS,api,[name]))return api[name];if(typeof name!=="string"||name in target)return GET(target,name);return data.has(name)?data.get(name):undefined;},set:function(_,name,value){if(typeof name==="string"&&!member(name))write(name,value);return true;},has:function(_,name){return member(name)||(typeof name==="string"&&data.has(name));},deleteProperty:function(_,name){if(typeof name==="string")erase(name);return true;},ownKeys:function(){return Array.from(data.keys());},getOwnPropertyDescriptor:function(_,name){return typeof name==="string"&&data.has(name)?{value:data.get(name),writable:true,enumerable:true,configurable:true}:undefined;}});};var install=function(name){try{void window[name];return;}catch{}var storage=make();Object.defineProperty(window,name,{configurable:true,enumerable:true,get:function(){return storage;}});};install("localStorage");install("sessionStorage");})();}catch{}</script><script data-hatch-cvm-bridge="" nonce="">(function(){var TOKEN="5c05a9ad-2de4-4cd3-a711-3df137d2f74b";var PORT=null;var POST=null;var CLOSE=null;var RECEIVERS=new WeakMap();var ADD=window.addEventListener.bind(window);var REMOVE=window.removeEventListener.bind(window);var DISPATCH=window.dispatchEvent.bind(window);var APPLY=Reflect.apply;var WEAK_GET=WeakMap.prototype.get;var WEAK_SET=WeakMap.prototype.set;var STOP=window.Event.prototype.stopImmediatePropagation;var PREVENT=window.Event.prototype.preventDefault;var ASSIGN=Object.assign;var DEFINE=Object.defineProperty;var ERROR=Error;var STRING=String;var MESSAGE_EVENT=window.MessageEvent;var SIGNALS=Object.create(null);var SIGNAL_COUNT=0;var CONSOLE_ROWS=0;var CONSOLE_COUNTS=Object.create(null);var PENDING=[];var DELIVERY_EVENT=null;var DELIVERY_CONSUMED=false;var DELIVERY_FAILED=false;var DELIVERY_ERROR;var receiver=function(listener){var wrapped=APPLY(WEAK_GET,RECEIVERS,[listener]);if(wrapped)return wrapped;wrapped=function(event){try{if(typeof listener==="function")return APPLY(listener,window,[event]);if(listener&&typeof listener.handleEvent==="function")return listener.handleEvent(event);}catch(listenerError){if(event!==DELIVERY_EVENT)throw listenerError;if(DELIVERY_CONSUMED){DELIVERY_FAILED=true;DELIVERY_ERROR=listenerError;}}};APPLY(WEAK_SET,RECEIVERS,[listener,wrapped]);return wrapped;};window.addEventListener=function(type,listener,options){if(type!=="message"||listener==null)return ADD(type,listener,options);return ADD(type,receiver(listener),options);};window.removeEventListener=function(type,listener,options){if(type!=="message"||listener==null)return REMOVE(type,listener,options);var wrapped=APPLY(WEAK_GET,RECEIVERS,[listener]);return REMOVE(type,wrapped||listener,options);};var reply=function(data){var message=ASSIGN({bridgeToken:TOKEN},data);if(POST!==null){POST(message);return;}if(PENDING.length<14)PENDING.push(message);};var reportSignal=function(signal,resourceKind,consoleErrorKind,consoleErrorCount){var key=signal==="console_error"?signal+":"+consoleErrorKind+":"+consoleErrorCount:signal;if(SIGNAL_COUNT>=12||SIGNALS[key]||(signal==="console_error"&&CONSOLE_ROWS>=8))return;SIGNALS[key]=true;SIGNAL_COUNT+=1;if(signal==="console_error")CONSOLE_ROWS+=1;var message={type:"cvm-bridge:runtime-signal",protocol:1,signal:signal};if(resourceKind)message.resourceKind=resourceKind;if(consoleErrorKind){message.consoleErrorKind=consoleErrorKind;message.consoleErrorCount=consoleErrorCount;}reply(message);};var consoleKind=function(args){if(args.length===0)return "no_arguments";var kind=typeof args[0];if(kind==="string"||kind==="object"||kind==="function")return kind;if(kind==="number"||kind==="boolean"||kind==="bigint"||kind==="symbol"||kind==="undefined")return "primitive";return "other";};var CONSOLE=window.console;var CONSOLE_ERROR=CONSOLE&&CONSOLE.error;if(typeof CONSOLE_ERROR==="function"){try{CONSOLE.error=function(){try{var kind=consoleKind(arguments);var count=(CONSOLE_COUNTS[kind]||0)+1;CONSOLE_COUNTS[kind]=count;if(count===1||count===2||count===4||count===8||count===16||count===32)reportSignal("console_error",null,kind,count);}catch{}return APPLY(CONSOLE_ERROR,CONSOLE,arguments);};}catch{}}var resourceKind=function(target){var tag=target&&target.nodeName;if(tag==="SCRIPT")return "script";if(tag==="LINK")return target.rel&&STRING(target.rel).toLowerCase().split(/\s+/).includes("stylesheet")?"stylesheet":"other";if(tag==="IMG")return "image";if(tag==="AUDIO"||tag==="VIDEO"||tag==="SOURCE"||tag==="TRACK")return "media";if(tag==="IFRAME"||tag==="FRAME")return "frame";return "other";};var reportParsed=function(){reply({type:"cvm-bridge:document-loaded"});};var reportLoaded=function(){reportSignal("document_loaded");};ADD("pagehide",function(){reply({type:"cvm-bridge:document-unloading"});},{capture:true,once:true});ADD("error",function(runtimeErrorEvent){var target=runtimeErrorEvent.target;if(target&&target!==window&&target!==document)reportSignal("resource_load_error",resourceKind(target));else reportSignal("uncaught_exception");},true);ADD("unhandledrejection",function(){reportSignal("unhandled_rejection");});var SHD_POST=(function(){var send=parent.postMessage.bind(parent);return function(m){send(m,"*");};})();var SHD_ROWS=0;var SHD_SEEN=Object.create(null);var SHD_TYPES=["AbortError","AggregateError","DataCloneError","Error","EvalError","HierarchyRequestError","IndexSizeError","InvalidAccessError","InvalidCharacterError","InvalidStateError","NetworkError","NotAllowedError","NotFoundError","NotReadableError","NotSupportedError","QuotaExceededError","RangeError","ReferenceError","SecurityError","SyntaxError","TimeoutError","TypeError","URIError"];var SHD_ERROR=Error;var shdType=function(value){try{var name=value&&typeof value==="object"?value.name:undefined;if(typeof name==="string"&&SHD_TYPES.indexOf(name)!==-1)return name;return value instanceof SHD_ERROR?"CustomError":"NonError";}catch(typeError){return "NonError";}};var shdReport=function(kind,value){var errorType=shdType(value);var key=kind+":"+errorType;if(SHD_ROWS>=20||SHD_SEEN[key])return;SHD_SEEN[key]=true;SHD_ROWS+=1;SHD_POST({type:"hatch:space:html-error",protocol:1,errorCode:"internal_error",errorType:errorType});};ADD("error",function(errorEvent){var target=errorEvent.target;if(target&&target.nodeType===1)return;shdReport("uncaught",errorEvent.error);},true);ADD("unhandledrejection",function(rejectionEvent){shdReport("rejection",rejectionEvent.reason);});ADD("message",function(checkEvent){var data=checkEvent.data;if(checkEvent.source!==parent||!data||typeof data!=="object"||data.type!=="hatch:space:blank-check"||data.protocol!==1||typeof data.nonce!=="string"||data.nonce.length!==36)return;var blank;try{blank=(() => { const b = document.body; if (!b) return true; if ((b.innerText || '').trim().length > 0) return false; for (const el of b.querySelectorAll('img,svg,canvas,video,iframe,input,button')) { const r = el.getBoundingClientRect(); if (r.width * r.height > 0) return false; } return true; })();}catch(blankError){return;}SHD_POST({type:"hatch:space:blank-result",protocol:1,nonce:data.nonce,blank:blank===true});},true);SHD_POST({type:"hatch:space:document-start",protocol:1});try{(function(ADD){var APPLY=Reflect.apply;var CONSTRUCT=Reflect.construct;var LISTEN=EventTarget.prototype.addEventListener;var ABORT=window.DOMException;var ELEMENT=window.HTMLMediaElement;var MEDIA=ELEMENT&&ELEMENT.prototype;var PLAY=MEDIA&&MEDIA.play;var PAUSE=MEDIA&&MEDIA.pause;var CONTEXT=window.AudioContext||window.webkitAudioContext;var RESUME=CONTEXT&&CONTEXT.prototype.resume;var SUSPEND=CONTEXT&&CONTEXT.prototype.suspend;var HELD=false;var PLAYING=new Set();var CONTEXTS=new Set();var RESTART=new Set();var WAITING=[];var quiet=function(result){if(result&&typeof result.catch==="function")result.catch(function(){});};var wait=function(target,start){return new Promise(function(resolve,reject){WAITING.push({target:target,start:start,resolve:resolve,reject:reject});});};var cancel=function(target){RESTART.delete(target);for(var i=WAITING.length-1;i>=0;i-=1)if(WAITING[i].target===target){var waiting=WAITING.splice(i,1)[0];waiting.reject(new ABORT("The request was interrupted.","AbortError"));}};var pauseMedia=function(media){if(media.paused||media.ended)return;RESTART.add(media);APPLY(PAUSE,media,[]);};var suspendContext=function(context){if(context.state==="closed")return;RESTART.add(context);quiet(APPLY(SUSPEND,context,[]));};if(typeof PLAY==="function"&&typeof PAUSE==="function"){var onStop=function(){if(this.paused||this.ended)PLAYING.delete(this);};var onEmptied=function(){PLAYING.delete(this);RESTART.delete(this);};var watch=function(media){APPLY(LISTEN,media,["play",onPlay]);APPLY(LISTEN,media,["pause",onStop]);APPLY(LISTEN,media,["ended",onStop]);APPLY(LISTEN,media,["emptied",onEmptied]);};var onPlay=function(playEvent){var media=playEvent.target;if(!(media instanceof ELEMENT))return;watch(media);PLAYING.add(media);if(HELD)pauseMedia(media);};ADD("play",onPlay,true);MEDIA.play=function(){var media=this;if(media instanceof ELEMENT){watch(media);if(HELD)return wait(media,function(){return APPLY(PLAY,media,[]);});}return APPLY(PLAY,media,arguments);};MEDIA.pause=function(){cancel(this);return APPLY(PAUSE,this,arguments);};}if(typeof CONTEXT==="function"&&typeof RESUME==="function"&&typeof SUSPEND==="function"){var onState=function(){if(this.state==="closed"){CONTEXTS.delete(this);RESTART.delete(this);}else if(HELD&&this.state==="running")suspendContext(this);};var TRACKED=new Proxy(CONTEXT,{construct:function(target,args,newTarget){var context=CONSTRUCT(target,args,newTarget);CONTEXTS.add(context);APPLY(LISTEN,context,["statechange",onState]);if(HELD)suspendContext(context);return context;}});if(window.AudioContext===CONTEXT)window.AudioContext=TRACKED;if(window.webkitAudioContext===CONTEXT)window.webkitAudioContext=TRACKED;CONTEXT.prototype.resume=function(){var context=this;if(HELD&&CONTEXTS.has(context))return wait(context,function(){return APPLY(RESUME,context,[]);});return APPLY(RESUME,context,arguments);};CONTEXT.prototype.suspend=function(){cancel(this);return APPLY(SUSPEND,this,arguments);};}var hold=function(){if(HELD)return;HELD=true;PLAYING.forEach(function(media){try{pauseMedia(media);}catch{}});PLAYING.clear();CONTEXTS.forEach(function(context){try{if(context.state==="running")suspendContext(context);}catch{}});};var release=function(){if(!HELD)return;HELD=false;var restart=RESTART;RESTART=new Set();var waiting=WAITING;WAITING=[];restart.forEach(function(target){try{if(CONTEXTS.has(target))quiet(APPLY(RESUME,target,[]));else if(target.paused&&!target.ended)quiet(APPLY(PLAY,target,[]));}catch{}});for(var i=0;i<waiting.length;i+=1){var entry=waiting[i];try{entry.resolve(entry.start());}catch(startError){entry.reject(startError);}}};ADD("message",function(audioEvent){var data=audioEvent.data;if(audioEvent.source!==parent||!data||typeof data!=="object"||data.type!=="hatch:space:audio"||data.protocol!==1||typeof data.audible!=="boolean")return;if(data.audible)release();else hold();},true);})(ADD);}catch{}var LOCATION=window.location;var URL_CONSTRUCTOR=window.URL;var GET_ELEMENT_BY_ID=window.Document.prototype.getElementById;var GET_ELEMENTS_BY_TAG_NAME=window.Document.prototype.getElementsByTagName;var scrollToFragment=function(fragment){if(!fragment)return;var decoded=fragment;try{decoded=decodeURIComponent(fragment);}catch{}var target=APPLY(GET_ELEMENT_BY_ID,document,[fragment])||APPLY(GET_ELEMENT_BY_ID,document,[decoded]);if(!target){var anchors=APPLY(GET_ELEMENTS_BY_TAG_NAME,document,["a"]);for(var anchorIndex=0;anchorIndex<anchors.length&&!target;anchorIndex+=1){var anchorName=anchors[anchorIndex].getAttribute("name");if(anchorName===fragment||anchorName===decoded)target=anchors[anchorIndex];}}if(target){if(typeof target.scrollIntoView==="function")target.scrollIntoView();}else if(decoded.toLowerCase()==="top")window.scrollTo(0,0);};var parseUrl=function(value){if(typeof value!=="string")return null;try{return new URL_CONSTRUCTOR(value,document.baseURI);}catch{return null;}};var withoutFragment=function(href){var hashIndex=href.indexOf("#");return hashIndex===-1?href:href.slice(0,hashIndex);};var targetsThisFrame=function(target){if(target===null){var base=document.querySelector("base[target]");target=base?base.getAttribute("target"):"";}target=STRING(target).trim().toLowerCase();return target===""||target==="_self";};var OPEN_SPACE_LINK=(function(){var SCOPE={"sourceSlug":"burotukuzu-mili-teturu","sourceOrigin":"https://muse.ai","appOrigin":"https://muse.ai","allowRelative":true};var RESOLVE=function r(e,t){if(0===e.length||e.length>2048||/[\s\\\u0000-\u001f\u007f]/.test(e)||e.startsWith("#"))return null;let r=e;if(/^https?:\/\//i.test(e)){let n=/^[Hh][Tt][Tt][Pp][Ss]:\/\/[^/?#@]+\/s\/([a-z0-9-]{1,200})\/([A-Za-z0-9_-]{43})$/.exec(e);if(null!=n&&null!=n[1]&&null!=n[2])return{kind:"share",shortcode:n[1],shareKey:n[2]};let a=/^(https?:\/\/[^/?#]+)(\/[^#]*)?(#.*)?$/i.exec(e);if(null==a||null==a[1])return null;try{let e=new URL(a[1]);if(""!==e.username||""!==e.password||e.origin!==t.sourceOrigin&&e.origin!==t.appOrigin)return null}catch{return null}r=(a[2]??"/")+(a[3]??"")}else t.allowRelative&&/^\.\.\/[A-Za-z0-9]/.test(e)&&(r=`/spaces/v2/${e.slice(3)}`);let n=/^\/(?:spaces\/v2|space|library\/artifacts)\/([A-Za-z0-9][A-Za-z0-9_-]{0,127})\/?([?#].*)?$/.exec(r);return null==n||null==n[1]||n[1]===t.sourceSlug?null:null!=n[2]?{kind:"unsupported"}:{kind:"space",slug:n[1]}};var POST=parent.postMessage.bind(parent);var PREVENT=Event.prototype.preventDefault;var ADD=window.addEventListener.bind(window);var APPLY=Reflect.apply;var GET=Element.prototype.getAttribute;var HAS=Element.prototype.hasAttribute;var PATH=Event.prototype.composedPath;var MATCHES=Element.prototype.matches;var ROOT_PATH=location.pathname;var URL_CTOR=URL;var CHANNEL=MessageChannel;var PORT_POST=MessagePort.prototype.postMessage;var PORT_CLOSE=MessagePort.prototype.close;var PORT_START=MessagePort.prototype.start;var LISTEN=EventTarget.prototype.addEventListener;var KEY=null;var PORT=null;var close=function(){if(PORT!==null){APPLY(PORT_POST,PORT,[{type:"closed"}]);APPLY(PORT_CLOSE,PORT,[]);PORT=null;}};ADD("pagehide",close,true);if(KEY!==null){var channel=new CHANNEL();PORT=channel.port1;APPLY(LISTEN,PORT,["message",function(event){if(event.data?.type==="finished")close();}]);APPLY(PORT_START,PORT,[]);POST({type:"hatch:space:link-bootstrap",protocol:1,k:KEY},"*",[channel.port2]);var cleanUrl=new URL_CTOR(location.href);cleanUrl.searchParams.delete("__hatch_space_link_key");history.replaceState(history.state,"",cleanUrl.href);}if(!SCOPE.sourceOrigin)SCOPE.sourceOrigin=location.origin;ADD("message",function(event){if(!event.isTrusted||event.source!==parent)return;var data=event.data;if(!data||data.protocol!==1)return;if(KEY!==null&&data.type==="hatch:space:link-host-ready"){SCOPE.appOrigin=event.origin;return;}if(data.type!=="hatch:space:confirm-open"||PORT===null||data.id!==KEY||event.origin!==SCOPE.appOrigin||typeof data.challenge!=="string"||data.challenge.length!==36)return;APPLY(PORT_POST,PORT,[{type:"confirmed",challenge:data.challenge}]);});return function(event){if(!event.isTrusted||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||!navigator.userActivation?.isActive)return false;var path=APPLY(PATH,event,[]);var link=null;for(var i=0;i<path.length;i+=1){var node=path[i];if(!(node instanceof Element))continue;if(APPLY(MATCHES,node,['[inert],[disabled],[aria-disabled="true"]']))return false;if(link===null&&APPLY(MATCHES,node,["a,area"]))link=node;}if(link===null||APPLY(HAS,link,["download"]))return false;var target=APPLY(GET,link,["target"]);if(target===null){var base=document.querySelector("base[target]");target=base?APPLY(GET,base,["target"]):"";}if(!["","_self","_top","_parent","_blank"].includes((target||"").toLowerCase()))return false;var href=APPLY(GET,link,["href"])??APPLY(GET,link,["xlink:href"]);var relative=SCOPE.allowRelative&&location.pathname===ROOT_PATH;var hrefBase=document.querySelector("base[href]");if(hrefBase){try{var baseUrl=new URL_CTOR(APPLY(GET,hrefBase,["href"]),location.href);relative=relative&&!baseUrl.search&&!baseUrl.hash&&((baseUrl.origin===SCOPE.sourceOrigin&&baseUrl.pathname===ROOT_PATH)||(baseUrl.origin===SCOPE.appOrigin&&baseUrl.pathname==="/spaces/v2/"+SCOPE.sourceSlug+"/"));}catch{relative=false;}}if(typeof href!=="string")return false;var destination=RESOLVE(href,{...SCOPE,allowRelative:relative});if(destination===null||(destination.kind==="share"&&(KEY!==null||(target||"").toLowerCase()==="_blank")))return false;APPLY(PREVENT,event,[]);POST({type:"hatch:space:open",protocol:1,href:href},"*");return true;};})();var guardClick=function(clickEvent){if(OPEN_SPACE_LINK(clickEvent))return;if(clickEvent.defaultPrevented||clickEvent.button!==0||clickEvent.metaKey||clickEvent.ctrlKey||clickEvent.shiftKey||clickEvent.altKey)return;var path=clickEvent.composedPath();var link=null;for(var pathIndex=0;pathIndex<path.length&&link===null;pathIndex+=1){var node=path[pathIndex];if(node&&typeof node.matches==="function"&&node.matches("a,area"))link=node;}if(link===null||!(link.hasAttribute("href")||link.hasAttribute("xlink:href"))||link.hasAttribute("download")||!targetsThisFrame(link.getAttribute("target")))return;var href=link.href;if(typeof href!=="string")href=href&&href.baseVal;var destination=parseUrl(href);if(destination!==null&&destination.protocol==="javascript:")return;APPLY(PREVENT,clickEvent,[]);if(destination!==null&&destination.href.indexOf("#")!==-1&&withoutFragment(destination.href)===withoutFragment(LOCATION.href))scrollToFragment(destination.hash.slice(1));};ADD("click",function(event){if(!event.isTrusted)guardClick(event);});(function(){var ADD=EventTarget.prototype.addEventListener;var REMOVE=EventTarget.prototype.removeEventListener;var APPLY=Reflect.apply;var PATH=Event.prototype.composedPath;var STOPPED=Object.getOwnPropertyDescriptor(Event.prototype,"cancelBubble").get;var PENDING=null;var TARGETS=[];var clear=function(){PENDING=null;var targets=TARGETS;TARGETS=[];for(var i=0;i<targets.length;i+=1)APPLY(REMOVE,targets[i],["click",finish]);};var finish=function(event){if(event!==PENDING)return;if(this!==window&&!APPLY(STOPPED,event,[]))return;clear();guardClick(event);};APPLY(ADD,window,["pagehide",clear,true]);APPLY(ADD,window,["click",function(event){if(!event.isTrusted)return;clear();var path=APPLY(PATH,event,[]);PENDING=event;TARGETS=path;try{for(var i=0;i<path.length;i+=1)APPLY(ADD,path[i],["click",finish]);}catch(error){clear();throw error;}},true]);})();ADD("submit",function(submitEvent){var form=submitEvent.target;var submitter=submitEvent.submitter;if(submitEvent.defaultPrevented||!form||form.nodeName!=="FORM")return;var formValue=function(submitterName,formName){return submitter&&submitter.hasAttribute(submitterName)?submitter.getAttribute(submitterName):form.getAttribute(formName);};if(STRING(formValue("formmethod","method")||"").trim().toLowerCase()==="dialog"||!targetsThisFrame(formValue("formtarget","target")))return;var destination=parseUrl(formValue("formaction","action")||LOCATION.href);if(destination!==null&&destination.protocol==="javascript:")return;APPLY(PREVENT,submitEvent,[]);});var WAIT_HOSTS={"ajax.googleapis.com":"google_libraries","cdn.jsdelivr.net":"jsdelivr","cdn.tailwindcss.com":"tailwind","cdnjs.cloudflare.com":"cdnjs","code.jquery.com":"jquery","esm.sh":"esm_sh","fastly.jsdelivr.net":"jsdelivr","fonts.googleapis.com":"google_fonts","fonts.gstatic.com":"google_fonts","kit.fontawesome.com":"fontawesome","unpkg.com":"unpkg","use.fontawesome.com":"fontawesome"};var HAS_OWN=Object.prototype.hasOwnProperty;var WAITING=[];var WAIT_STATE="";var WAIT_REPORTS=0;var MUTATION_OBSERVER=window.MutationObserver;var waitHost=function(element){var url=parseUrl(element.getAttribute("src")||element.getAttribute("href"));return url!==null&&APPLY(HAS_OWN,WAIT_HOSTS,[url.hostname])?WAIT_HOSTS[url.hostname]:"other";};var blocksParse=function(node){if(!node||node.nodeType!==1)return false;if(node.nodeName==="SCRIPT"){var scriptType=STRING(node.type).trim().toLowerCase();return node.hasAttribute("src")&&!node.async&&!node.defer&&(scriptType===""||scriptType.indexOf("javascript")!==-1||scriptType.indexOf("ecmascript")!==-1);}var rel=STRING(node.rel).toLowerCase().split(/\s+/);return node.nodeName==="LINK"&&node.hasAttribute("href")&&rel.includes("stylesheet")&&!rel.includes("alternate");};var postWaiting=function(){if(POST===null||WAIT_REPORTS>=64)return;WAIT_REPORTS+=1;POST({type:"cvm-bridge:document-waiting",bridgeToken:TOKEN,waiting:WAIT_STATE});};var reportWaiting=function(){var waiting=null;for(var waitIndex=0;waitIndex<WAITING.length&&waiting===null;waitIndex+=1)if(WAITING[waitIndex].nodeName==="SCRIPT")waiting=WAITING[waitIndex];if(waiting===null&&WAITING.length>0)waiting=WAITING[0];var state=waiting===null?"none":(waiting.nodeName==="SCRIPT"?"script":"stylesheet")+":"+waitHost(waiting);if(state===WAIT_STATE)return;WAIT_STATE=state;postWaiting();};var settleWaiting=function(settleEvent){var settled=WAITING.indexOf(settleEvent.target);if(settled===-1)return;WAITING.splice(settled,1);reportWaiting();};var DOCUMENT_ADD=document.addEventListener.bind(document);DOCUMENT_ADD("load",settleWaiting,true);DOCUMENT_ADD("error",settleWaiting,true);if(typeof MUTATION_OBSERVER==="function"){var WAIT_OBSERVER=new MUTATION_OBSERVER(function(records){if(document.readyState!=="loading")return;for(var recordIndex=0;recordIndex<records.length;recordIndex+=1){var added=records[recordIndex].addedNodes;for(var addedIndex=0;addedIndex<added.length;addedIndex+=1)if(blocksParse(added[addedIndex]))WAITING.push(added[addedIndex]);}reportWaiting();});WAIT_OBSERVER.observe(document,{childList:true,subtree:true});ADD("DOMContentLoaded",function(){WAIT_OBSERVER.disconnect();WAITING.length=0;reportWaiting();},{once:true});}ADD("message",function(messageEvent){var data=messageEvent.data;if(messageEvent.source!==parent||!data||typeof data!=="object"||data.bridgeToken!==TOKEN)return;if(data.type==="cvm-inner:install-bridge"&&PORT===null){APPLY(STOP,messageEvent,[]);var bridgePort=messageEvent.ports&&messageEvent.ports[0];if(!bridgePort)return;PORT=bridgePort;POST=PORT.postMessage.bind(PORT);CLOSE=PORT.close;for(var pendingIndex=0;pendingIndex<PENDING.length;pendingIndex+=1)POST(PENDING[pendingIndex]);PENDING.length=0;if(WAIT_STATE!=="")postWaiting();PORT.onmessage=function(portEvent){var portData=portEvent.data;if(!portData||typeof portData!=="object"||portData.bridgeToken!==TOKEN)return;if(portData.type!=="cvm-bridge:init-port"||typeof portData.id!=="string")return;var tunnel=portEvent.ports&&portEvent.ports[0];if(!tunnel){reply({type:"cvm-bridge:tunnel-failed",id:portData.id,message:"Missing tunnel port"});return;}var consumed=false;var receiverEvent=new MESSAGE_EVENT("message",{data:{type:"bundle:init-port"},source:null});DEFINE(receiverEvent,"ports",{get:function(){consumed=true;DELIVERY_CONSUMED=true;APPLY(STOP,receiverEvent,[]);return [tunnel];}});try{DELIVERY_EVENT=receiverEvent;DELIVERY_CONSUMED=false;DELIVERY_FAILED=false;DELIVERY_ERROR=undefined;DISPATCH(receiverEvent);DELIVERY_EVENT=null;if(DELIVERY_FAILED)throw DELIVERY_ERROR;if(!consumed)throw new ERROR("Missing bundle tunnel receiver");reply({type:"cvm-bridge:tunnel-ready",id:portData.id});}catch(err){DELIVERY_EVENT=null;try{APPLY(CLOSE,tunnel,[]);}catch{}var errorMessage;try{errorMessage=err&&typeof err==="object"&&typeof err.message==="string"?err.message:STRING(err);}catch{errorMessage="Bundle tunnel receiver failed";}reply({type:"cvm-bridge:tunnel-failed",id:portData.id,message:errorMessage});}};PORT.start();if(document.readyState==="loading")ADD("DOMContentLoaded",reportParsed,{once:true});else reportParsed();if(document.readyState==="complete")reportLoaded();else ADD("load",reportLoaded,{once:true});return;}if(data.type!=="cvm-bridge:confirm-document"||PORT===null||typeof data.id!=="string")return;reply({type:"cvm-bridge:document-confirmed",id:data.id});});ADD("error",function(errorEvent){if(DELIVERY_EVENT===null||!DELIVERY_CONSUMED)return;DELIVERY_FAILED=true;DELIVERY_ERROR=errorEvent.error||new ERROR(errorEvent.message||"Bundle tunnel receiver failed");APPLY(PREVENT,errorEvent,[]);},{capture:true});parent.postMessage({type:"cvm-inner:document-ready",bridgeToken:TOKEN},"*");})();</script><style>html img,html video,html canvas{height:revert-layer}@layer base{:where(button,[role=button],[role=tab],[role=menuitem],[role=option],[role=switch],[role=checkbox],[role=radio],a[href],summary,select,input:is([type=checkbox],[type=radio],[type=file],[type=range],[type=color],[type=submit],[type=button],[type=reset])){cursor:pointer}:where(:disabled,[aria-disabled=true]){cursor:not-allowed}@media (hover:hover){:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:hover:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent),color-mix(in srgb,currentColor 9%,transparent))}}:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:active:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 16%,transparent),color-mix(in srgb,currentColor 16%,transparent))}:where(:focus-visible){outline:2px solid var(--space-accent,var(--accent,Highlight));outline-offset:2px}:where(body){overflow-wrap:break-word}}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -74,6 +74,27 @@
   .menu-row input{flex:1 1 110px;min-width:0;border:2px solid var(--line);border-radius:8px;padding:8px 10px;font-size:15px;background:var(--surface);color:var(--ink);min-height:44px}
   .menu-row input.m-en{flex:0 1 110px}
   .menu-row .icon-btn{min-width:40px;min-height:40px}
+  .menu-row.is-hidden-menu{background:var(--surface2);opacity:.75}
+  .menu-row.is-hidden-menu input{color:var(--muted)}
+  .menu-row .m-state{font-size:11.5px;font-weight:900;color:var(--muted);white-space:nowrap}
+  /* メニュー統一の確認ダイアログ */
+  .menu-sync-overlay{position:fixed;inset:0;z-index:300;background:rgba(2,6,18,.82);overflow-y:auto;padding:18px 10px calc(18px + max(env(safe-area-inset-bottom, 0px), 0px))}
+  .menu-sync-paper{background:var(--surface);color:var(--ink);max-width:720px;margin:0 auto;padding:20px;border-radius:12px}
+  .menu-sync-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+  .menu-sync-head b{font-size:17px;flex:1 1 220px}
+  .menu-sync-note{font-size:13.5px;color:var(--muted);margin:0 0 10px;line-height:1.65}
+  .menu-sync-paper h4{font-size:14.5px;margin:16px 0 8px}
+  .menu-sync-list{display:grid;gap:6px;margin-bottom:6px}
+  .menu-sync-row{display:flex;gap:8px;align-items:center;background:var(--surface2);border-radius:8px;padding:8px 10px;font-size:14px;flex-wrap:wrap}
+  .menu-sync-row .no{font-weight:900;color:var(--muted);min-width:24px;text-align:center}
+  .menu-sync-row .nm{font-weight:900}
+  .menu-sync-row .fl{font-size:12.5px;color:var(--muted)}
+  .menu-sync-row .tag{font-size:11px;font-weight:900;background:var(--amber);color:#000;padding:1px 8px;border-radius:999px}
+  .menu-sync-row label{display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;min-height:32px}
+  .menu-sync-row input[type="checkbox"]{width:20px;height:20px;flex:0 0 auto}
+  .menu-sync-current{font-size:13.5px;background:var(--surface2);border-radius:8px;padding:10px 12px;line-height:1.7;word-break:break-all}
+  .menu-sync-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .menu-sync-actions .primary{background:var(--navy);color:#fff;border-color:var(--navy)}
 
   /* palette */
   .pal-cat{margin-bottom:16px}
@@ -697,6 +718,20 @@
   .fp .cf-fb{margin-top:14px;text-align:left;background:rgba(0,0,0,.35);padding:12px}
   .fp .cf-fb-note{font-size:13.5px;color:#ffe9b0;font-weight:700;line-height:1.65;margin:0 0 8px}
   .fp .cf-fb textarea{width:100%;border:2px solid var(--cyan);border-radius:10px;background:#fff;color:#14213d;padding:10px 12px;font-size:13.5px;line-height:1.6}
+  /* 道順案内（現在地から）（プレビュー） */
+  .fp .route-nav{background:rgba(0,0,0,.3);border:2px solid rgba(62,198,255,.35);padding:16px 14px;margin-bottom:16px}
+  .fp .rn-intro{font-size:14.5px;color:#e6eefc;line-height:1.7;margin:0 0 10px}
+  .fp .rn-dest{font-size:15px;font-weight:900;color:#fff;margin:0 0 12px}
+  .fp .rn-modes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .fp .rn-mode{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 16px;border:2px solid var(--cyan);border-radius:999px;background:#000;color:#bfe3ff;font-weight:900;font-size:14px;cursor:pointer}
+  .fp .rn-mode:has(input:checked){background:var(--navy);border-color:var(--pink);color:#fff}
+  .fp .rn-mode input{width:18px;height:18px;accent-color:var(--pink);margin:0}
+  .fp .rn-btn-row{display:flex;gap:8px;flex-wrap:wrap}
+  .fp .rn-btn{display:inline-block;min-height:48px;padding:12px 24px;border-radius:999px;border:2px solid var(--pink);background:var(--pink);color:#fff;font-weight:900;font-size:16px;cursor:pointer}
+  .fp .rn-btn.sub{background:#000;border-color:var(--cyan);color:#bfe3ff}
+  .fp .rn-status{font-size:13.5px;color:#ffe9b0;font-weight:700;margin:10px 0 0;line-height:1.6}
+  .fp .rn-note{font-size:12.5px;color:#8fb8d8;line-height:1.7;margin:10px 0 0}
+  .fp .rn-preview-note{background:rgba(255,180,0,.12);border:2px solid rgba(255,180,0,.55);color:#ffe9b0;font-size:13px;line-height:1.7;padding:9px 12px;margin:12px 0 0}
   /* 実行委員専用ページ（プレビュー） */
   .fp .staff-gate{background:rgba(0,0,0,.3);border:2px solid var(--amber);padding:16px 14px;margin-bottom:16px}
   .fp .sg-text{font-size:14.5px;color:#e6eefc;line-height:1.7;margin:0 0 12px}
@@ -750,6 +785,7 @@
   .fp .sf-person{font-weight:900;font-size:16px;color:#fff}
   .fp .sf-place{display:inline-block;background:var(--navy);outline:2px solid var(--cyan);color:#fff;font-size:11px;font-weight:900;padding:1px 9px;white-space:nowrap}
   .fp .sf-deptchip{display:inline-block;background:rgba(255,255,255,.14);color:#c9d8f2;font-size:11px;font-weight:700;padding:1px 8px;white-space:nowrap}
+  .fp .sf-proj{display:inline-block;background:var(--pink);color:#fff;font-size:11px;font-weight:900;padding:1px 9px;white-space:nowrap}
   .fp .sf-task{font-size:14px;color:#e6eefc;margin-top:3px;line-height:1.6}
   .fp .sf-note{font-size:12.5px;color:#c9d8f2;margin-top:2px;line-height:1.6}
   .fp .sf-empty{color:#bfe3ff;font-size:14px}
@@ -987,7 +1023,7 @@
     </div>
     <p class="proj-note">作業は自動で保存されます。ページを閉じても、次に開いたときに前回の続きから始められます。担当が交代するときは「JSONで書き出す」でファイルを受け渡してください（相手は「JSONを読み込む」で復元できます）。</p>
     <div class="toolbar" style="margin-bottom:14px">
-      <button type="button" class="sub-btn" id="undoBtn" disabled="">← 元に戻す</button>
+      <button type="button" class="sub-btn" id="undoBtn">← 元に戻す</button>
       <button type="button" class="sub-btn" id="redoBtn" disabled="">やり直す →</button>
       <button type="button" class="sub-btn" id="exportJsonBtn">JSONで書き出す（引き継ぎ用）</button>
       <label class="import-label">JSONを読み込む<input type="file" id="importJsonInput" accept=".json,application/json" style="display:none"></label>
@@ -1017,7 +1053,12 @@
     </div>
 
     <h3 style="margin:16px 0 6px;font-size:15.5px">メニュー一元管理 ― 全メニュー共通・1つだけ</h3>
-    <p class="proj-note">ここでメニュー名・英語名・リンク先・順番を変えると、ヘッダーのメニュー／ポータルボタングリッド／ユニフォーム型メニューの3つすべてに自動で反映されます（各ブロック側では「何件まで出すか」と見た目だけを個別に設定します）。ユニフォームの番号と色は順番から自動で付きます。</p>
+    <p class="proj-note">ここでメニュー名・英語名・リンク先・順番を変えると、ヘッダーのメニュー／ポータルボタングリッド／ユニフォーム型メニューの3つすべてに自動で反映されます（各ブロック側では「何件まで出すか」と見た目だけを個別に設定します）。ユニフォームの番号と色は順番から自動で付きます。各項目の「隠す／表示する」で、その項目だけを3つのメニューすべてから隠すこともできます（項目自体は残ります）。</p>
+    <div class="toolbar" style="margin:10px 0 6px">
+      <button type="button" class="sub-btn" id="menuSyncPagesBtn" style="background:var(--navy);color:#fff;border-color:var(--navy)">ページ一覧と統一する</button>
+      <span class="hint" id="menuSyncStatus" style="align-self:center" role="status">ページ管理：16ページ ／ 現在のメニュー：16件（表示中 16件） ― ページ一覧と統一できています</span>
+    </div>
+    <p class="proj-note">「ページ一覧と統一する」を押すと、確認画面が出たあと、ページ管理にある全ページ（表示順そのまま・ページ名・リンク先ファイル名）でメニュー項目を作り直し、ヘッダー／ポータル／ユニフォームの3つすべてが同じ項目になります。統一はこのボタンを押したときだけ行われます。あとからページを増やしたり減らしたりしたときは、もう一度押してください。統一したあとも、名前変更・並べ替え・表示／非表示はここで従来どおり編集できます（ページ管理側のページ・ブロックには影響しません）。メニューに出したくないページは、確認画面でチェックを外すか、統一後に各項目の「隠す」で隠せます。</p>
     <div class="menu-list" id="menuList"></div>
     <div class="field"><label for="newMenuName">メニューを追加</label>
       <div class="color-pair"><input type="text" id="newMenuName" placeholder="メニュー名（例：タイムテーブル）"><input type="text" id="newMenuEn" placeholder="英語名（例：TIMETABLE）"><input type="text" id="newMenuHref" placeholder="リンク先（例：timetable.html）"><button type="button" class="sub-btn" id="menuAddBtn">追加</button></div>
@@ -1219,7 +1260,7 @@
   </section>
 
   <h2 class="sec-title">① ブロックを選ぶ（押す／ドラッグで追加）</h2>
-  <p class="lead" style="margin-bottom:10px">完成イメージ対応ブロック（白バーのヘッダー／白ドットLED＋赤カウントダウンのメイン掲示板／独立したお知らせ帯／黒板＋白枠の開催情報テーブル／野球ユニフォーム型SVGのユニフォームメニュー（背面デザイン・テンプレート5種、背番号と背ネームは別々に編集可）／黄色いALL-FANSバナー）に、イベント別ステータス（7イベント初期入り・状態を色分け）とミニ実演会専用ブロック（当日券・予約ボタンつき）を追加し、全56種類になりました。今回、横浜DeNAベイスターズの施設サイト「THE LIVE」のデザインパターン（ロゴ・写真そのものは複写せず、見せ方の型だけ）を混ぜて6ブロックが増え、全62種類になりました。共通設定で「デザインテーマ」を「THE LIVE風（暗紺×黒＋オレンジ）」に切り替えられます（生成コードの :root と全体の色使いが変わります）。新ブロックは「ポスターカルーセル・ヒーロー」（会場写真の上にポスター3枚・自動送り・LEDマーキー帯つき）、「巨大アウトライン見出し」（輪郭だけの大きな文字）、「本日＋日程 横スクロール」（企画データ連動）、「お知らせ行リスト」「ニュース3列カード」、「協賛帯（白背景ロゴ帯）」です。あわせて、ページごとに右下固定のフローティングボタンを出せるようになり、ヘッダーにはスティッキー（上部固定）と☰ボタンのドロップダウンメニュー（プレビューでも実際に開閉します）が入りました。第5弾で「企画管理」（上のプロジェクト欄）が加わり、企画データはイベント別ステータス／ミニ実演会／企画カード系／新しい「企画一覧（検索・絞り込み）」ブロックと連動します。企画一覧は公開ページでも検索・カテゴリー絞り込みが実際に動きます。第6弾では「校内マップ（ピン連動）」ブロックが加わりました。公式マップ画像の上にピンを置いて（タップで追加・ドラッグで移動）企画データや施設と連動でき、公開ページではピンを押すと企画の詳細ポップアップが出て、カテゴリー別の表示切替と拡大・縮小も実際に動きます。ピンはブロックごとに独立して保存されるので、健志台用・世田谷用など複数のマップが置けます。第8弾で「ビジュアル編集」モードが加わりました。上のプレビューで「ビジュアル編集」に切り替えると、プレビュー上の要素をクリックして選び、そのまま並べ替え・複製・ロック・非表示・前面／背面への移動ができ、ページ背景もキャンバスから色・画像を変更できます。新しい「自由配置エリア」ブロックでは、テキスト・画像・図形・ボタンを絶対配置で自由に置けて、ドラッグ移動・リサイズ・回転・数値指定ができます（生成コードは relative コンテナ内の absolute 配置で出ます）。「ページ全体」のプリセットで「HOME（完成イメージ）」を選ぶと、この並びと初期値で一括生成できます（背景は日体大ブルー #003893）。テキストは「タイトル／大見出し／小見出し／テキスト（本文）」の階層名で分かれていて、それぞれ個別にカスタムできます。フォントは一覧リストで各フォント自体の字形で表示され、先頭に「LED・電光掲示板」カテゴリーが常設されています。画像はファイルを選ぶとその場でプレビューに出ます。今回、「ワードハント」ブロック（全63種類）とプロジェクト欄の「ワードハント設定」（キーワード・スポット・グッズ名・QRコード印刷シート）、HOME向けの「バックスクリーン（一体化）」設定（ページ管理内）が加わりました。ワードハントは、スポットのQRコードを読み取ると文字が来場者のブラウザに記録され、全部集めると完成画面が出ます。今回、「実行委員募集フォーム」ブロック（全64種類）が加わりました。氏名／学部学科／学年（1〜4年）／希望部門／意気込みが必須、メールアドレスと第2希望部門が任意で、必須チェック→確認画面→完了画面までHP内で完結します。ブロック設定で希望部門の選択肢・送信先URL・受付完了の文言が変えられ、送信先URLが未設定のときは応募内容のコピー／メール送信の案内が出ます。新規プロジェクトでは募集ページ（recruit.html）に見出し＋募集フォームが最初から入っています。今回、「実行委員専用ページ」向けの4ブロック（全68種類）が加わりました。「委員専用ゲート」（合言葉を入れると下の内容が表示される簡易ゲート。本物のログインではありません）／「委員スケジュール」（日付順に自動で並ぶ予定一覧）／「部門マニュアル」（部門別の資料リンク集。PDFの埋め込み表示も選べます）／「インスタ投稿」（投稿URLのリンクカード集＋公式アカウントボタン）です。新規プロジェクトには専用ページ（staff.html）にゲート＋スケジュール＋マニュアル＋インスタ投稿＋全体連絡（テキスト）が最初から入り、既存プロジェクトにも読み込み時に staff ページが無ければ自動で追加されます。どのページに置いても使えます。今回、「当日シフト表」ブロック（全69種類）が加わりました。部門ごとに見出しを分けて、行ごとに日（1日目・2日目）・時間帯（開始〜終了）・担当者名・配置場所・業務内容・備考を入力でき、表示は部門の切り替えタブつきで、時間帯の早い順に自動で並びます。専用ページ（staff.html）では委員スケジュールの次に最初から入り、既存プロジェクトの専用ページにも読み込み時に自動で追加されます。今回、部門の標準セットを「本部／メイン／自主／スポーツ／PR」の5部門に統一しました。実行委員募集フォームの希望部門の初期選択肢と、当日シフト表・部門マニュアル・部門紹介カードの初期値がこの5部門になり、既存プロジェクトでもまだ初期値のまま編集していない項目は読み込み時に自動で新しい5部門に置き換わります（編集済みの部門リストや入力済みの行はそのまま残ります）。今回、当日シフト表のまとめ単位を部門から「企画」に変更しました。入力行は「企画名|日|開始|終了|担当者名|配置場所|業務内容|備考」が基本で、企画名を見出しにまとめて表示し、企画が2つ以上あるときは「全企画＋企画ごと」の切り替えタブが出ます（企画内は1日目→2日目・開始時刻の早い順）。設定欄には「企画データの企画名と同じ名前で入れると分かりやすい」と案内を付け、行の最後には部門を任意の補足項目として付け足せます。旧形式（先頭が部門名）の行もそのまま見出しとして表示できるので、入力済みのシフトは壊れません（未編集の初期値だけ企画ベースの初期値に自動で置き換わります）。公開前チェックの文言も企画単位に合わせました。今回、「委員スケジュール」にカレンダー追加機能が付きました。各予定に「Googleカレンダーに追加」リンク（タイトル・日時・場所・詳細入り）と「.icsをダウンロード」ボタン（Appleカレンダー等用）が付き、行の後ろに終了時刻（任意・未入力なら開始から1時間）と詳細を足せて、開始時刻に「終日」と書けば終日予定にもできます。予定一覧の下には「全予定を.icsでダウンロード」ボタンも出ます。TimeTreeには公式の予定追加リンクがないため直接追加はできませんが、GoogleカレンダーやAppleカレンダーに追加してTimeTreeと連携していれば、TimeTree側にも予定が表示されます。通知はこのサイト自体からは送れないため、カレンダーアプリ側のリマインダーに任せる設計で、.icsには30分前のリマインダーを入れてあります。</p>
+  <p class="lead" style="margin-bottom:10px">完成イメージ対応ブロック（白バーのヘッダー／白ドットLED＋赤カウントダウンのメイン掲示板／独立したお知らせ帯／黒板＋白枠の開催情報テーブル／野球ユニフォーム型SVGのユニフォームメニュー（背面デザイン・テンプレート5種、背番号と背ネームは別々に編集可）／黄色いALL-FANSバナー）に、イベント別ステータス（7イベント初期入り・状態を色分け）とミニ実演会専用ブロック（当日券・予約ボタンつき）を追加し、全56種類になりました。今回、横浜DeNAベイスターズの施設サイト「THE LIVE」のデザインパターン（ロゴ・写真そのものは複写せず、見せ方の型だけ）を混ぜて6ブロックが増え、全62種類になりました。共通設定で「デザインテーマ」を「THE LIVE風（暗紺×黒＋オレンジ）」に切り替えられます（生成コードの :root と全体の色使いが変わります）。新ブロックは「ポスターカルーセル・ヒーロー」（会場写真の上にポスター3枚・自動送り・LEDマーキー帯つき）、「巨大アウトライン見出し」（輪郭だけの大きな文字）、「本日＋日程 横スクロール」（企画データ連動）、「お知らせ行リスト」「ニュース3列カード」、「協賛帯（白背景ロゴ帯）」です。あわせて、ページごとに右下固定のフローティングボタンを出せるようになり、ヘッダーにはスティッキー（上部固定）と☰ボタンのドロップダウンメニュー（プレビューでも実際に開閉します）が入りました。第5弾で「企画管理」（上のプロジェクト欄）が加わり、企画データはイベント別ステータス／ミニ実演会／企画カード系／新しい「企画一覧（検索・絞り込み）」ブロックと連動します。企画一覧は公開ページでも検索・カテゴリー絞り込みが実際に動きます。第6弾では「校内マップ（ピン連動）」ブロックが加わりました。公式マップ画像の上にピンを置いて（タップで追加・ドラッグで移動）企画データや施設と連動でき、公開ページではピンを押すと企画の詳細ポップアップが出て、カテゴリー別の表示切替と拡大・縮小も実際に動きます。ピンはブロックごとに独立して保存されるので、健志台用・世田谷用など複数のマップが置けます。第8弾で「ビジュアル編集」モードが加わりました。上のプレビューで「ビジュアル編集」に切り替えると、プレビュー上の要素をクリックして選び、そのまま並べ替え・複製・ロック・非表示・前面／背面への移動ができ、ページ背景もキャンバスから色・画像を変更できます。新しい「自由配置エリア」ブロックでは、テキスト・画像・図形・ボタンを絶対配置で自由に置けて、ドラッグ移動・リサイズ・回転・数値指定ができます（生成コードは relative コンテナ内の absolute 配置で出ます）。「ページ全体」のプリセットで「HOME（完成イメージ）」を選ぶと、この並びと初期値で一括生成できます（背景は日体大ブルー #003893）。テキストは「タイトル／大見出し／小見出し／テキスト（本文）」の階層名で分かれていて、それぞれ個別にカスタムできます。フォントは一覧リストで各フォント自体の字形で表示され、先頭に「LED・電光掲示板」カテゴリーが常設されています。画像はファイルを選ぶとその場でプレビューに出ます。今回、「ワードハント」ブロック（全63種類）とプロジェクト欄の「ワードハント設定」（キーワード・スポット・グッズ名・QRコード印刷シート）、HOME向けの「バックスクリーン（一体化）」設定（ページ管理内）が加わりました。ワードハントは、スポットのQRコードを読み取ると文字が来場者のブラウザに記録され、全部集めると完成画面が出ます。今回、「実行委員募集フォーム」ブロック（全64種類）が加わりました。氏名／学部学科／学年（1〜4年）／希望部門／意気込みが必須、メールアドレスと第2希望部門が任意で、必須チェック→確認画面→完了画面までHP内で完結します。ブロック設定で希望部門の選択肢・送信先URL・受付完了の文言が変えられ、送信先URLが未設定のときは応募内容のコピー／メール送信の案内が出ます。新規プロジェクトでは募集ページ（recruit.html）に見出し＋募集フォームが最初から入っています。今回、「実行委員専用ページ」向けの4ブロック（全68種類）が加わりました。「委員専用ゲート」（合言葉を入れると下の内容が表示される簡易ゲート。本物のログインではありません）／「委員スケジュール」（日付順に自動で並ぶ予定一覧）／「部門マニュアル」（部門別の資料リンク集。PDFの埋め込み表示も選べます）／「インスタ投稿」（投稿URLのリンクカード集＋公式アカウントボタン）です。新規プロジェクトには専用ページ（staff.html）にゲート＋スケジュール＋マニュアル＋インスタ投稿＋全体連絡（テキスト）が最初から入り、既存プロジェクトにも読み込み時に staff ページが無ければ自動で追加されます。どのページに置いても使えます。今回、「当日シフト表」ブロック（全69種類）が加わりました。部門ごとに見出しを分けて、行ごとに日（1日目・2日目）・時間帯（開始〜終了）・担当者名・配置場所・業務内容・備考を入力でき、表示は部門の切り替えタブつきで、時間帯の早い順に自動で並びます。専用ページ（staff.html）では委員スケジュールの次に最初から入り、既存プロジェクトの専用ページにも読み込み時に自動で追加されます。今回、部門の標準セットを「本部／メイン／自主／スポーツ／PR」の5部門に統一しました。実行委員募集フォームの希望部門の初期選択肢と、当日シフト表・部門マニュアル・部門紹介カードの初期値がこの5部門になり、既存プロジェクトでもまだ初期値のまま編集していない項目は読み込み時に自動で新しい5部門に置き換わります（編集済みの部門リストや入力済みの行はそのまま残ります）。今回、当日シフト表のまとめ単位を企画から「部門」に戻しました。入力行は「部門名|企画名|日|開始|終了|担当者名|配置場所|業務内容|備考」が基本で、部門名（本部／メイン／自主／スポーツ／PR）を見出しにまとめて表示し、部門が2つ以上あるときは「全部門＋部門ごと」の切り替えタブが出ます（部門内は企画ごと・1日目→2日目・開始時刻の早い順に並び、企画名は各行の中にも表示されます）。旧形式（先頭が企画名）の行もそのまま企画名を見出しとして表示できるので、入力済みのシフトは壊れません（未編集の初期値だけ部門ベースの初期値に自動で置き換わります）。公開前チェックの文言も部門単位に合わせました。今回、「委員スケジュール」にカレンダー追加機能が付きました。各予定に「Googleカレンダーに追加」リンク（タイトル・日時・場所・詳細入り）と「.icsをダウンロード」ボタン（Appleカレンダー等用）が付き、行の後ろに終了時刻（任意・未入力なら開始から1時間）と詳細を足せて、開始時刻に「終日」と書けば終日予定にもできます。予定一覧の下には「全予定を.icsでダウンロード」ボタンも出ます。TimeTreeには公式の予定追加リンクがないため直接追加はできませんが、GoogleカレンダーやAppleカレンダーに追加してTimeTreeと連携していれば、TimeTree側にも予定が表示されます。通知はこのサイト自体からは送れないため、カレンダーアプリ側のリマインダーに任せる設計で、.icsには30分前のリマインダーを入れてあります。今回、メニュー一元管理に「ページ一覧と統一する」が加わりました。押すと確認画面が出て、ページ管理にある全ページ（表示順そのまま・ページ名・リンク先ファイル名）でメニュー項目を作り直すので、ヘッダー／ポータルボタングリッド／ユニフォーム型メニューの3つすべてがページ一覧と同じ項目になります。確認画面ではメニューに入れるページをチェックで選べます（実行委員専用などは外せます）。あわせて、各メニュー項目に「隠す／表示する」が付きました。統一はボタンを押したときだけで、統一後も名前変更・並べ替え・表示／非表示は従来どおり編集できます。メニューの横には「ページ管理：○ページ／現在のメニュー：○件」と一致しているかどうかが表示され、公開前チェックでも不一致が分かります。</p>
   <div id="palette"></div>
 
   <div class="cols">
@@ -1356,6 +1397,26 @@
         <p class="paste-note"><b>中身だけ</b>のとき：貼りたいページの <b>&lt;div class="sec"&gt; の中</b>に貼ってください。<br><b>ページ全体</b>のとき：VS Codeで新しい <b>.html</b> ファイルを作って、丸ごと貼ってください。</p>
         </div>
       </div>
+    </div>
+  </div>
+</div>
+
+<div class="menu-sync-overlay" id="menuSyncOverlay" role="dialog" aria-modal="true" aria-labelledby="menuSyncTitle" hidden="">
+  <div class="menu-sync-paper">
+    <div class="menu-sync-head">
+      <b id="menuSyncTitle">メニューをページ一覧に統一しますか？</b>
+      <button type="button" class="sub-btn" id="menuSyncCloseBtn">閉じる</button>
+    </div>
+    <p class="menu-sync-note" id="menuSyncSummary">ページ管理の全16ページでメニューを作り直します。現在のメニュー 8件（表示中 8件）は置き換わります。</p>
+    <p class="menu-sync-note">現在のメニュー項目は、下で選んだページの一覧で置き換わります。ページ自体・ページの並び順・各ページのブロックは変わりません。間違えたときは、上の「← 元に戻す」でも戻せます。</p>
+    <h4>統一後のメニュー（ページ管理の表示順）</h4>
+    <p class="menu-sync-note">メニューに入れたくないページはチェックを外してください（あとから各項目の「隠す」でも隠せます）。「実行委員専用」など来場者向けメニューに出したくないページは、外すか統一後に隠すのがおすすめです。</p>
+    <div class="menu-sync-list" id="menuSyncList"><div class="menu-sync-row"><label><input type="checkbox" data-ms-page="pg-home" aria-label="HOME をメニューに入れる">メニューに入れる</label><span class="no">1</span><span class="nm">HOME</span><span class="fl">index.html ／ HOME</span></div><div class="menu-sync-row"><label><input type="checkbox" data-ms-page="pg-about" aria-label="開催概要 をメニューに入れる">メニューに入れる</label><span class="no">2</span><span class="nm">開催概要</span><span class="fl">about.html ／ ABOUT</span></div><div class="menu-sync-row"><label><input type="checkbox" data-ms-page="pg-projects" aria-label="企画紹介 をメニューに入れる">メニューに入れる</label><span class="no">3</span><span class="nm">企画紹介</span><span class="fl">projects.html ／ PROJECTS</span></div><div class="menu-sync-row"><label><input type="checkbox" data-ms-page="pg-stage" aria-label="ステージ企画 をメニューに入れる">メニューに入れる</label><span class="no">4</span><span class="nm">ステージ企画</span><span class="fl">stage.html ／ STAGE</span></div><div class="menu-sync-row"><label><input type="checkbox" data-ms-page="pg-experience" aria-label="公開練習・体験教室 をメニューに入れる">メニューに入れる</label><span class="no">5</span><span class="nm">公開練習・体験教室</span><span class="fl">experience.html ／ EXPERIENCE</span></div><div class="menu-sync-row"><label><input type="checkbox" data-ms-page="pg-news" aria-label="お知らせ をメニューに入れる">メニューに入れる</label><span class="no">6</span><span class="nm">お知らせ</span><span class="fl">news.html ／ NEWS</span></div><div class="menu-sync-row"><label><input type="checkbox" data-ms-page="pg-contact" aria-label="お問い合わせ をメニューに入れる">メニューに入れる</label><span class="no">7</span><span class="nm">お問い合わせ</span><span class="fl">contact.html ／ CONTACT</span></div><div class="menu-sync-row"><label><input type="checkbox" data-ms-page="pg-recruit" aria-label="実行委員募集 をメニューに入れる">メニューに入れる</label><span class="no">8</span><span class="nm">実行委員募集</span><span class="fl">recruit.html ／ RECRUIT</span></div><div class="menu-sync-row"><label><input type="checkbox" data-ms-page="pg-faq" aria-label="FAQ をメニューに入れる">メニューに入れる</label><span class="no">9</span><span class="nm">FAQ</span><span class="fl">faq.html ／ FAQ</span></div><div class="menu-sync-row"><label><input type="checkbox" data-ms-page="pg-guide" aria-label="ご来場の方へ をメニューに入れる">メニューに入れる</label><span class="no">10</span><span class="nm">ご来場の方へ</span><span class="fl">guide.html ／ GUIDE</span></div><div class="menu-sync-row"><label><input type="checkbox" data-ms-page="pg-map" aria-label="校内マップ をメニューに入れる">メニューに入れる</label><span class="no">11</span><span class="nm">校内マップ</span><span class="fl">map.html ／ MAP</span></div><div class="menu-sync-row"><label><input type="checkbox" data-ms-page="pg-access" aria-label="アクセス をメニューに入れる">メニューに入れる</label><span class="no">12</span><span class="nm">アクセス</span><span class="fl">access.html ／ ACCESS</span></div><div class="menu-sync-row"><label><input type="checkbox" data-ms-page="pg-pamphlet" aria-label="パンフレット をメニューに入れる">メニューに入れる</label><span class="no">13</span><span class="nm">パンフレット</span><span class="fl">pamphlet.html ／ PAMPHLET</span></div><div class="menu-sync-row"><label><input type="checkbox" data-ms-page="pg-questionnaire" aria-label="アンケート をメニューに入れる">メニューに入れる</label><span class="no">14</span><span class="nm">アンケート</span><span class="fl">questionnaire.html ／ SURVEY</span></div><div class="menu-sync-row"><label><input type="checkbox" data-ms-page="pg-wordhunt" aria-label="ワードハント をメニューに入れる">メニューに入れる</label><span class="no">15</span><span class="nm">ワードハント</span><span class="fl">wordhunt.html ／ WORD HUNT</span></div><div class="menu-sync-row"><label><input type="checkbox" data-ms-page="pg-staff" aria-label="実行委員専用 をメニューに入れる">メニューに入れる</label><span class="no">16</span><span class="nm">実行委員専用</span><span class="fl">staff.html ／ STAFF</span><span class="tag">実行委員専用</span></div></div>
+    <h4>現在のメニュー（置き換わります）</h4>
+    <div class="menu-sync-current" id="menuSyncCurrent">1. 開催概要（about.html）　2. 企画紹介（projects.html）　3. ステージ企画（stage.html）　4. タイムテーブル（timetable.html）　5. 校内マップ（map.html）　6. ご来場の方へ（guide.html）　7. お知らせ（news.html）　8. アクセス（access.html）</div>
+    <div class="menu-sync-actions">
+      <button type="button" class="sub-btn" id="menuSyncCancelBtn">キャンセル</button>
+      <button type="button" class="sub-btn primary" id="menuSyncExecBtn">選択した 16 件で統一する</button>
     </div>
   </div>
 </div>
@@ -2987,6 +3048,7 @@ ${v}`;
     wordhunt: "#e08a00",
     recruitform: "#b0307a",
     contactform: "#2f6fd0",
+    routenav: "#0e7d8a",
     staffgate: "#b8860b",
     staffschedule: "#0a7a42",
     staffmanual: "#0e7d8a",
@@ -3047,7 +3109,7 @@ ${v}`;
     id: "content",
     label: "コンテンツ",
     color: "#fd1fa9",
-    types: ["news", "newsimp", "newslist", "newsgrid", "card", "carddetail", "experience", "match", "infobox", "faq", "overview", "access", "mapguide", "campusmap", "pamphlet", "clock", "timeline", "deptcard", "eventstatus", "minijitsuen", "kikakulist", "timetable", "myplan", "globalsearch", "faqset", "todayrail", "wordhunt", "recruitform", "contactform"]
+    types: ["news", "newsimp", "newslist", "newsgrid", "card", "carddetail", "experience", "match", "infobox", "faq", "overview", "access", "mapguide", "campusmap", "pamphlet", "clock", "timeline", "deptcard", "eventstatus", "minijitsuen", "kikakulist", "timetable", "myplan", "globalsearch", "faqset", "todayrail", "wordhunt", "recruitform", "contactform", "routenav"]
   }, {
     id: "ops",
     label: "運営・その他",
@@ -4786,6 +4848,49 @@ ${v}`;
         area: true
       }]
     },
+    routenav: {
+      name: "道順案内（現在地から）",
+      ex: "アクセスページ用：来場者が「現在地から道順を開く」を押すと位置情報の許可を求め、許可されれば現在地を出発点にキャンパスまでの道順を地図アプリ（Googleマップ／Appleマップ）で開く。許可されなくても目的地だけの道順が開くフォールバックつき。移動手段（車／電車・バス／徒歩）は来場者がボタン側で選べる",
+      fields: [{
+        k: "title",
+        label: "見出し",
+        ph: "現在地からの道順案内",
+        def: "現在地からの道順案内"
+      }, {
+        k: "dest",
+        label: "目的地",
+        type: "select",
+        options: ["東京・世田谷キャンパス", "横浜・健志台キャンパス", "カスタム（住所・施設名を入力）"],
+        def: "東京・世田谷キャンパス",
+        hint: "世田谷キャンパス＝東京都世田谷区深沢7-1-1／健志台キャンパス＝神奈川県横浜市青葉区鴨志田町1221-1。カスタムを選ぶと、下の欄に入れた住所・施設名が目的地になります。"
+      }, {
+        k: "customDest",
+        label: "カスタム目的地（住所または施設名）",
+        ph: "例：東京都世田谷区深沢7-1-1",
+        def: "",
+        hint: "上の「目的地」でカスタムを選んだときだけ使われます。"
+      }, {
+        k: "intro",
+        label: "説明文（改行できます）",
+        ph: "道順案内の説明",
+        def: "「現在地から道順を開く」ボタンを押すと、位置情報の許可を求められます。許可すると、現在地からキャンパスまでの道順が地図アプリで開きます。",
+        area: true
+      }, {
+        k: "defMode",
+        label: "最初に選ばれている移動手段",
+        type: "select",
+        options: ["電車・バス", "車", "徒歩"],
+        def: "電車・バス",
+        hint: "来場者はボタンの上の選択肢で、いつでも移動手段を変えられます。"
+      }, {
+        k: "appleBtn",
+        label: "Appleマップのボタン（iPhone向け）",
+        type: "select",
+        options: ["表示する", "表示しない"],
+        def: "表示する",
+        hint: "「表示する」にすると、Googleマップのボタンの横に「Appleマップで開く」ボタンも出ます。"
+      }]
+    },
     staffgate: {
       name: "委員専用ゲート",
       ex: "合言葉を入れると、このブロックより下の内容が表示される簡易ゲート。開いている間（同じタブで開いている間）は再入力不要。これは本物のログインではありません（合言葉を知っている人は誰でも開けます）。この説明はツール内だけのもので、公開ページには出ません",
@@ -4895,7 +5000,7 @@ ${v}`;
     },
     staffshift: {
       name: "当日シフト表",
-      ex: "当日の企画別シフト表。企画名を見出しに、行ごとに日（1日目・2日目）・時間帯（開始〜終了）・担当者名・配置場所・業務内容・備考を入力でき、企画の切り替えタブつきで、時間帯の早い順に並べて表示する",
+      ex: "当日の部門別シフト表。部門名を見出しに、部門の中で企画ごとにまとめ、行ごとに企画名・日（1日目・2日目）・時間帯（開始〜終了）・担当者名・配置場所・業務内容・備考を入力でき、部門の切り替えタブつきで、企画ごと・日ごと・時間帯の早い順に並べて表示する",
       fields: [{
         k: "title",
         label: "見出し",
@@ -4903,18 +5008,18 @@ ${v}`;
         def: "当日シフト表"
       }, {
         k: "tabs",
-        label: "企画の切り替えタブ",
+        label: "部門の切り替えタブ",
         type: "select",
         options: ["表示する", "表示しない"],
         def: "表示する",
-        hint: "「表示する」にすると、企画ごとに表示を切り替えるタブが出ます（企画が1つだけのときはタブは出ません）。当日は自分の担当企画のタブを開けば、その企画のシフトだけが見られます。"
+        hint: "「表示する」にすると、部門ごとに表示を切り替えるタブが出ます（部門が1つだけのときはタブは出ません）。当日は自分の部門のタブを開けば、その部門のシフトだけが見られます。"
       }, {
         k: "rows",
-        label: "シフト一覧（1行に1件：企画名|日|開始|終了|担当者名|配置場所|業務内容|備考|部門（任意））",
-        ph: "ミニ実演会|1日目|10:30|12:00|山田|メインステージ|進行補助・受付|",
-        def: "ミニ実演会|1日目|10:30|12:00|山田|メインステージ|進行補助・受付|\nミニ実演会|2日目|10:30|12:00|佐藤|メインステージ|進行補助・受付|\n受付|1日目|8:30|12:00|鈴木|総合案内所|受付・案内|12時に交代\n受付|1日目|12:00|16:00|高橋|総合案内所|受付・案内|\n模擬店|2日目|9:00|13:00|田中|北門付近|出店団体サポート|雨天時は場所変更あり",
+        label: "シフト一覧（1行に1件：部門名|企画名|日|開始|終了|担当者名|配置場所|業務内容|備考）",
+        ph: "本部|受付|1日目|8:30|12:00|鈴木|総合案内所|受付・案内|12時に交代",
+        def: "本部|受付|1日目|8:30|12:00|鈴木|総合案内所|受付・案内|12時に交代\n本部|受付|1日目|12:00|16:00|高橋|総合案内所|受付・案内|\n本部|受付|2日目|8:30|12:00|山田|総合案内所|受付・案内|\nメイン|ミニ実演会|1日目|10:30|12:00|佐藤|メインステージ|進行補助・受付|\nメイン|ミニ実演会|2日目|10:30|12:00|田中|メインステージ|進行補助・受付|\nスポーツ|模擬店サポート|2日目|9:00|13:00|田中|北門付近|出店団体サポート|雨天時は場所変更あり",
         area: true,
-        hint: "企画名は、企画データの企画名と同じ名前で入れると分かりやすいです（手入力でもOKです）。同じ企画名を書くと、その企画の見出しの下にまとまります。日は「1日目」「2日目」「両日」のように書いてください（Day1／Day2でも判定できます）。表示は企画ごと・日ごとに、開始時刻の早い順に自動で並び替わります。行の最後の「部門」は任意の補足項目で、書くと担当者名の横に小さく出ます（本部／メイン／自主／スポーツ／PRなど）。担当者名・配置場所・業務内容・備考は空欄でもOKです。行を追加すればシフト追加、行を消せば削除になります。※旧形式（先頭が部門名の行）も、そのまま見出しとして表示できます。"
+        hint: "部門名は標準セットの「本部／メイン／自主／スポーツ／PR」で統一してください。同じ部門名を書くと、その部門の見出しの下にまとまります。部門の中では企画ごとにまとまり、企画名は各行にも表示されます。日は「1日目」「2日目」「両日」のように書いてください（Day1／Day2でも判定できます）。表示は部門ごと・企画ごと・日ごとに、開始時刻の早い順に自動で並び替わります。企画名・担当者名・配置場所・業務内容・備考は空欄でもOKです。行を追加すればシフト追加、行を消せば削除になります。※旧形式（先頭が企画名の行）も、そのまま企画名を見出しとして表示できます。"
       }]
     },
     campusmap: {
@@ -5170,11 +5275,12 @@ ${v}`;
   EXTRA_CSS.wordhunt = ".wordhunt{background:rgba(0,0,0,.3);border:2px solid rgba(62,198,255,.35);padding:16px 14px;margin-bottom:16px}\n.wh-intro{font-size:14.5px;color:#e6eefc;line-height:1.7;margin:0 0 12px}\n.wh-new{background:#ffb400;color:#000;font-weight:900;font-size:15px;padding:10px 14px;margin-bottom:12px}\n.wh-slots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}\n.wh-slot{width:44px;height:52px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#5b7292;background:#000;border:2px dashed rgba(62,198,255,.5)}\n.wh-slot.got{color:#fff;background:#003893;border:2px solid #fd1fa9}\n.wh-count{font-family:\"DotGothic16\",monospace;color:#ffb400;font-size:15px;margin:0 0 12px}\n.wh-spots{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}\n.wh-spots li{display:flex;gap:10px;align-items:baseline;background:rgba(0,0,0,.3);padding:8px 12px;font-size:13.5px;color:#e6eefc}\n.wh-spots .wh-mark{font-weight:900;color:#ffb400;white-space:nowrap}\n.wh-spots li.got .wh-mark{color:#35d07f}\n.wh-spots .wh-place{color:#8fb8d8;font-size:12.5px}\n.wh-done{background:#003893;border:3px solid #fd1fa9;padding:18px 14px;text-align:center;margin-bottom:12px}\n.wh-done .wh-done-label{font-size:13px;font-weight:900;color:#ffb400;letter-spacing:.2em}\n.wh-done .wh-keyword{font-size:38px;font-weight:900;color:#fff;line-height:1.3;word-break:break-all}\n.wh-done p{font-size:14.5px;color:#e6eefc;margin:6px 0 0}\n.wh-done .wh-goods{font-weight:900;color:#ffb400}\n.wh-reset{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid #8a93a5;background:transparent;color:#c8cfdb;font-weight:900;font-size:13.5px;cursor:pointer}\n.wh-empty{color:#bfe3ff;font-size:14px}";
   EXTRA_CSS.recruitform = ".recruit-form{background:rgba(0,0,0,.3);border:2px solid rgba(62,198,255,.35);padding:16px 14px;margin-bottom:18px}\n.rf-intro{font-size:14.5px;color:#e6eefc;line-height:1.7;margin:0 0 12px}\n.rf-warn{background:#ffb400;color:#000;font-weight:700;font-size:13.5px;padding:9px 12px;margin-bottom:12px}\n.rf-field{margin-bottom:12px}\n.rf-field label{display:block;font-weight:900;font-size:14px;color:#fff;margin-bottom:5px}\n.rf-req{display:inline-block;background:#ff2a2a;color:#fff;font-size:11px;font-weight:900;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}\n.rf-opt{display:inline-block;background:#5a6b8a;color:#fff;font-size:11px;font-weight:900;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}\n.rf-field input,.rf-field select,.rf-field textarea{width:100%;min-height:44px;border:2px solid #3ec6ff;border-radius:10px;background:#fff;color:#14213d;padding:10px 12px;font-size:16px;box-sizing:border-box}\n.rf-field textarea{line-height:1.6;resize:vertical}\n.rf-field.rf-invalid input,.rf-field.rf-invalid select,.rf-field.rf-invalid textarea{border-color:#ff2a2a;background:#fff1f1}\n.rf-errors{background:rgba(255,42,42,.16);border:2px solid #ff2a2a;color:#ffd7d7;font-size:14px;font-weight:700;padding:10px 13px;margin-bottom:12px;line-height:1.6}\n.rf-btn{display:inline-block;min-height:44px;padding:10px 22px;border-radius:999px;border:2px solid #fd1fa9;background:#fd1fa9;color:#fff;font-weight:900;font-size:15px;cursor:pointer;text-decoration:none}\n.rf-btn:disabled{opacity:.5;cursor:wait}\n.rf-btn.sub{background:#000;border-color:#3ec6ff;color:#bfe3ff}\n.rf-btn.ghost{background:transparent;border-color:#8a93a5;color:#c8cfdb}\n.rf-btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}\n.rf-summary{display:grid;gap:8px;margin:0 0 6px}\n.rf-sum-row{display:flex;gap:12px;background:rgba(0,0,0,.3);padding:9px 13px;font-size:14.5px}\n.rf-sum-row dt{flex:0 0 108px;font-weight:900;color:#ffb400}\n.rf-sum-row dd{margin:0;color:#eef3ff;word-break:break-all}\n.rf-note{font-size:13px;color:#ffe9b0;margin:10px 0 0;line-height:1.6}\n.rf-done-box{background:#003893;border:3px solid #fd1fa9;padding:18px 14px;text-align:center}\n.rf-done-text{font-size:16.5px;font-weight:900;color:#fff;line-height:1.7;margin:0}\n.rf-fb{margin-top:14px;text-align:left;background:rgba(0,0,0,.35);padding:12px}\n.rf-fb-note{font-size:13.5px;color:#ffe9b0;font-weight:700;line-height:1.65;margin:0 0 8px}\n.rf-fb textarea{width:100%;border:2px solid #3ec6ff;border-radius:10px;background:#fff;color:#14213d;padding:10px 12px;font-size:13.5px;line-height:1.6;box-sizing:border-box}";
   EXTRA_CSS.contactform = ".contact-form{background:rgba(0,0,0,.3);border:2px solid rgba(62,198,255,.35);padding:16px 14px;margin-bottom:18px}\n.cf-intro{font-size:14.5px;color:#e6eefc;line-height:1.7;margin:0 0 12px}\n.cf-warn{background:#ffb400;color:#000;font-weight:700;font-size:13.5px;padding:9px 12px;margin-bottom:12px}\n.cf-steps{display:flex;gap:6px;list-style:none;margin:0 0 14px;padding:0}\n.cf-step{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;background:rgba(0,0,0,.45);border:2px solid rgba(62,198,255,.35);color:#8fb8d8;font-weight:900;font-size:13.5px;padding:8px 4px;text-align:center}\n.cf-step .cf-step-no{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:#5a6b8a;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center}\n.cf-step.active{border-color:#fd1fa9;color:#fff;background:#003893}\n.cf-step.active .cf-step-no{background:#fd1fa9}\n.cf-step.done{color:#8ff5bb;border-color:#35d07f}\n.cf-step.done .cf-step-no{background:#35d07f;color:#062b18}\n.cf-reqnote{font-size:13px;color:#ffe9b0;margin:0 0 10px}\n.cf-reqnote .cf-req{color:#ff6b6b;font-weight:900}\n.cf-field{margin-bottom:12px}\n.cf-field label{display:block;font-weight:900;font-size:14px;color:#fff;margin-bottom:5px}\n.cf-req{color:#ff6b6b;font-weight:900;margin-left:2px}\n.cf-opt{font-size:12px;font-weight:700;color:#8fb8d8;margin-left:6px}\n.cf-field input,.cf-field select,.cf-field textarea{width:100%;min-height:44px;border:2px solid #3ec6ff;border-radius:10px;background:#fff;color:#14213d;padding:10px 12px;font-size:16px;box-sizing:border-box}\n.cf-field textarea{line-height:1.6;resize:vertical}\n.cf-field.cf-invalid input,.cf-field.cf-invalid select,.cf-field.cf-invalid textarea{border-color:#ff2a2a;background:#fff1f1}\n.cf-errors{background:rgba(255,42,42,.16);border:2px solid #ff2a2a;color:#ffd7d7;font-size:14px;font-weight:700;padding:10px 13px;margin-bottom:12px;line-height:1.6}\n.cf-note{background:rgba(255,180,0,.12);border:2px solid rgba(255,180,0,.55);color:#ffe9b0;font-size:13.5px;line-height:1.7;padding:10px 13px;margin:14px 0 4px}\n.cf-btn{display:inline-block;min-height:44px;padding:10px 22px;border-radius:999px;border:2px solid #fd1fa9;background:#fd1fa9;color:#fff;font-weight:900;font-size:15px;cursor:pointer;text-decoration:none}\n.cf-btn:disabled{opacity:.5;cursor:wait}\n.cf-btn.sub{background:#000;border-color:#3ec6ff;color:#bfe3ff}\n.cf-btn.ghost{background:transparent;border-color:#8a93a5;color:#c8cfdb}\n.cf-btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}\n.cf-summary{display:grid;gap:8px;margin:0 0 6px}\n.cf-sum-row{display:flex;gap:12px;background:rgba(0,0,0,.3);padding:9px 13px;font-size:14.5px}\n.cf-sum-row dt{flex:0 0 132px;font-weight:900;color:#ffb400}\n.cf-sum-row dd{margin:0;color:#eef3ff;word-break:break-all}\n.cf-done-box{background:#003893;border:3px solid #fd1fa9;padding:18px 14px;text-align:center}\n.cf-done-text{font-size:16.5px;font-weight:900;color:#fff;line-height:1.7;margin:0}\n.cf-sent-note{font-size:13px;color:#ffe9b0;margin:10px 0 0;line-height:1.6}\n.cf-fb{margin-top:14px;text-align:left;background:rgba(0,0,0,.35);padding:12px}\n.cf-fb-note{font-size:13.5px;color:#ffe9b0;font-weight:700;line-height:1.65;margin:0 0 8px}\n.cf-fb textarea{width:100%;border:2px solid #3ec6ff;border-radius:10px;background:#fff;color:#14213d;padding:10px 12px;font-size:13.5px;line-height:1.6;box-sizing:border-box}";
+  EXTRA_CSS.routenav = ".route-nav{background:rgba(0,0,0,.3);border:2px solid rgba(62,198,255,.35);padding:16px 14px;margin-bottom:18px}\n.rn-intro{font-size:14.5px;color:#e6eefc;line-height:1.7;margin:0 0 10px}\n.rn-dest{font-size:15px;font-weight:900;color:#fff;margin:0 0 12px}\n.rn-modes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}\n.rn-mode{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 16px;border:2px solid #3ec6ff;border-radius:999px;background:#000;color:#bfe3ff;font-weight:900;font-size:14px;cursor:pointer}\n.rn-mode:has(input:checked){background:#003893;border-color:#fd1fa9;color:#fff}\n.rn-mode input{width:18px;height:18px;accent-color:#fd1fa9;margin:0}\n.rn-btn-row{display:flex;gap:8px;flex-wrap:wrap}\n.rn-btn{display:inline-block;min-height:48px;padding:12px 24px;border-radius:999px;border:2px solid #fd1fa9;background:#fd1fa9;color:#fff;font-weight:900;font-size:16px;cursor:pointer}\n.rn-btn.sub{background:#000;border-color:#3ec6ff;color:#bfe3ff}\n.rn-status{font-size:13.5px;color:#ffe9b0;font-weight:700;margin:10px 0 0;line-height:1.6}\n.rn-note{font-size:12.5px;color:#8fb8d8;line-height:1.7;margin:10px 0 0}\n.rn-preview-note{background:rgba(255,180,0,.12);border:2px solid rgba(255,180,0,.55);color:#ffe9b0;font-size:13px;line-height:1.7;padding:9px 12px;margin:12px 0 0}";
   EXTRA_CSS.staffgate = ".staff-gate{background:rgba(0,0,0,.3);border:2px solid #ffb400;padding:18px 16px;margin-bottom:18px}\n.sg-text{font-size:14.5px;color:#e6eefc;line-height:1.7;margin:0 0 12px}\n.sg-row{display:flex;gap:8px;flex-wrap:wrap}\n.sg-row input{flex:1 1 180px;min-height:44px;border:2px solid #3ec6ff;border-radius:10px;background:#fff;color:#14213d;padding:10px 12px;font-size:16px;box-sizing:border-box}\n.sg-btn{min-height:44px;padding:10px 26px;border-radius:999px;border:2px solid #fd1fa9;background:#fd1fa9;color:#fff;font-weight:900;font-size:15px;cursor:pointer}\n.sg-errors{background:rgba(255,42,42,.16);border:2px solid #ff2a2a;color:#ffd7d7;font-size:14px;font-weight:700;padding:9px 12px;margin-bottom:10px}\n.sg-note{font-size:12.5px;color:#8fb8d8;margin:8px 0 0}\n.sg-open-note{font-size:14px;font-weight:700;color:#8ff5bb;margin:0}";
   EXTRA_CSS.staffschedule = ".staff-schedule{margin-bottom:18px}\n.ss-list{display:grid;gap:8px}\n.ss-row{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;background:rgba(0,0,0,.3);padding:10px 14px;border-left:5px solid #ffb400}\n.ss-date{font-family:\"DotGothic16\",monospace;color:#ffb400;font-size:15px;white-space:nowrap}\n.ss-time{font-family:\"DotGothic16\",monospace;color:#bfe3ff;font-size:13.5px;white-space:nowrap}\n.ss-title{font-weight:900;font-size:15.5px;color:#fff}\n.ss-meta{font-size:12.5px;color:#c9d8f2}\n.ss-dept{display:inline-block;background:#003893;outline:2px solid #3ec6ff;color:#fff;font-size:11px;font-weight:900;padding:1px 9px;white-space:nowrap}\n.ss-empty{color:#bfe3ff;font-size:14.5px}\n.ss-cal{display:flex;gap:6px;flex-wrap:wrap;flex-basis:100%;margin-top:2px}\n.ss-cal-btn{display:inline-flex;align-items:center;min-height:38px;padding:5px 13px;border-radius:999px;border:2px solid #3ec6ff;background:#000;color:#bfe3ff;font-weight:900;font-size:12.5px;text-decoration:none;cursor:pointer;font-family:inherit}\n.ss-cal-btn.gcal{border-color:#ffb400;color:#ffe9b0}\n.ss-allcal{margin-top:10px}\n.ss-allcal .ss-cal-btn{min-height:44px;font-size:13.5px}";
   EXTRA_CSS.staffmanual = ".staff-manual{margin-bottom:18px}\n.sm-dept{font-family:\"Anton\",sans-serif;font-style:italic;font-size:18px;color:#3ec6ff;margin:16px 0 8px;transform:skewX(-6deg)}\n.sm-item{background:rgba(0,0,0,.3);padding:10px 14px;margin-bottom:8px;border-left:5px solid #fd1fa9}\n.sm-link{color:#fff;font-weight:900;font-size:15px;text-decoration:none}\na.sm-link:hover{text-decoration:underline}\n.sm-desc{font-size:13px;color:#c9d8f2;margin:3px 0 0;line-height:1.6}\n.sm-frame{width:100%;height:420px;border:2px solid rgba(62,198,255,.4);background:#fff;margin:8px 0}";
   EXTRA_CSS.staffinsta = ".staff-insta{margin-bottom:18px}\n.si-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}\n@media(max-width:600px){.si-grid{grid-template-columns:1fr}}\n.si-card{display:block;background:#0a1430;color:#fff;text-decoration:none;padding-bottom:12px}\n.si-bar{height:8px;background:linear-gradient(90deg,#ffb400,#fd1fa9,#7a3ec9)}\n.si-body{padding:10px 14px 0}\n.si-brand{font-size:11px;font-weight:900;letter-spacing:.14em;color:#ffb400}\n.si-cap{font-weight:700;font-size:14.5px;line-height:1.55;margin-top:3px}\n.si-more{font-family:\"DotGothic16\",monospace;color:#3ec6ff;font-size:13px;margin-top:6px}\n.si-empty{color:#bfe3ff;font-size:14.5px}";
-  EXTRA_CSS.staffshift = ".staff-shift{margin-bottom:18px}\n.sf-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}\n.sf-tab{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid #3ec6ff;background:#000;color:#bfe3ff;font-weight:900;font-size:14px;cursor:pointer}\n.sf-tab.active{background:#fd1fa9;border-color:#fd1fa9;color:#fff}\n.sf-dept{font-family:\"Anton\",sans-serif;font-style:italic;font-size:18px;color:#3ec6ff;margin:16px 0 8px;transform:skewX(-6deg)}\n.sf-day{font-weight:900;font-size:13.5px;color:#ffb400;margin:10px 0 6px}\n.sf-card{background:rgba(0,0,0,.3);padding:10px 14px;margin-bottom:8px;border-left:5px solid #ffb400}\n.sf-top{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}\n.sf-time{font-family:\"DotGothic16\",monospace;color:#ffb400;font-size:16px;white-space:nowrap}\n.sf-person{font-weight:900;font-size:16px;color:#fff}\n.sf-place{display:inline-block;background:#003893;outline:2px solid #3ec6ff;color:#fff;font-size:11px;font-weight:900;padding:1px 9px;white-space:nowrap}\n.sf-deptchip{display:inline-block;background:rgba(255,255,255,.14);color:#c9d8f2;font-size:11px;font-weight:700;padding:1px 8px;white-space:nowrap}\n.sf-task{font-size:14px;color:#e6eefc;margin-top:3px;line-height:1.6}\n.sf-note{font-size:12.5px;color:#c9d8f2;margin-top:2px;line-height:1.6}\n.sf-empty{color:#bfe3ff;font-size:14.5px}";
+  EXTRA_CSS.staffshift = ".staff-shift{margin-bottom:18px}\n.sf-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}\n.sf-tab{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid #3ec6ff;background:#000;color:#bfe3ff;font-weight:900;font-size:14px;cursor:pointer}\n.sf-tab.active{background:#fd1fa9;border-color:#fd1fa9;color:#fff}\n.sf-dept{font-family:\"Anton\",sans-serif;font-style:italic;font-size:18px;color:#3ec6ff;margin:16px 0 8px;transform:skewX(-6deg)}\n.sf-day{font-weight:900;font-size:13.5px;color:#ffb400;margin:10px 0 6px}\n.sf-card{background:rgba(0,0,0,.3);padding:10px 14px;margin-bottom:8px;border-left:5px solid #ffb400}\n.sf-top{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}\n.sf-time{font-family:\"DotGothic16\",monospace;color:#ffb400;font-size:16px;white-space:nowrap}\n.sf-person{font-weight:900;font-size:16px;color:#fff}\n.sf-place{display:inline-block;background:#003893;outline:2px solid #3ec6ff;color:#fff;font-size:11px;font-weight:900;padding:1px 9px;white-space:nowrap}\n.sf-deptchip{display:inline-block;background:rgba(255,255,255,.14);color:#c9d8f2;font-size:11px;font-weight:700;padding:1px 8px;white-space:nowrap}\n.sf-proj{display:inline-block;background:#fd1fa9;color:#fff;font-size:11px;font-weight:900;padding:1px 9px;white-space:nowrap}\n.sf-task{font-size:14px;color:#e6eefc;margin-top:3px;line-height:1.6}\n.sf-note{font-size:12.5px;color:#c9d8f2;margin-top:2px;line-height:1.6}\n.sf-empty{color:#bfe3ff;font-size:14.5px}";
   function extraCssComment() {
     var seen = {},
       lines = [];
@@ -7452,6 +7558,122 @@ ${v}`;
     if (typeof previewSec === "undefined" || !previewSec) return;
     if (previewSec.querySelector("[data-contactform]")) cfSiteImpl(true);
   }
+  var RN_SEQ = 0;
+  function rnDestInfo(d) {
+    if (d.dest === "横浜・健志台キャンパス") return {
+      name: "横浜・健志台キャンパス",
+      addr: "神奈川県横浜市青葉区鴨志田町1221-1",
+      query: "日本体育大学 横浜・健志台キャンパス 神奈川県横浜市青葉区鴨志田町1221-1"
+    };
+    if (d.dest === "カスタム（住所・施設名を入力）") {
+      var c = String(d.customDest || "").trim();
+      if (c) return {
+        name: c,
+        addr: "",
+        query: c
+      };
+    }
+    return {
+      name: "東京・世田谷キャンパス",
+      addr: "東京都世田谷区深沢7-1-1",
+      query: "日本体育大学 東京・世田谷キャンパス 東京都世田谷区深沢7-1-1"
+    };
+  }
+  function routeNavHTML(d, preview) {
+    var info = rnDestInfo(d);
+    var gname = "rn-mode-" + ++RN_SEQ;
+    var defVal = d.defMode === "車" ? "driving" : d.defMode === "徒歩" ? "walking" : "transit";
+    var modes = [["driving", "車"], ["transit", "電車・バス"], ["walking", "徒歩"]];
+    var h = '<div class="route-nav" data-routenav data-dest="' + esc(info.query) + '">';
+    if (d.title && String(d.title).trim()) h += '<h3 class="sub-heading">' + esc(d.title) + '</h3>';
+    if (d.intro && String(d.intro).trim()) h += '<p class="rn-intro">' + esc(d.intro).replace(/\n/g, "<br>") + '</p>';
+    h += '<p class="rn-dest">目的地：' + esc(info.name) + (info.addr ? '（' + esc(info.addr) + '）' : '') + '</p>';
+    h += '<div class="rn-modes" role="radiogroup" aria-label="移動手段">' + modes.map(function (m) {
+      return '<label class="rn-mode"><input type="radio" name="' + gname + '" value="' + m[0] + '"' + (m[0] === defVal ? ' checked' : '') + '> ' + m[1] + '</label>';
+    }).join("") + '</div>';
+    h += '<div class="rn-btn-row"><button type="button" class="rn-btn" data-rn-google>現在地から道順を開く</button>';
+    if (d.appleBtn !== "表示しない") h += '<button type="button" class="rn-btn sub" data-rn-apple>Appleマップで開く</button>';
+    h += '</div>';
+    h += '<p class="rn-status" data-rn-status hidden></p>';
+    h += '<p class="rn-note">ボタンを押すと位置情報の許可を求められます。許可すると現在地が出発点になります。許可しなかった場合でも、目的地までの道順が開きます（地図アプリ側が現在地を自動で使います）。</p>';
+    if (preview) h += '<p class="rn-preview-note">※ツール内プレビューでは位置情報は使いません（ボタンを押しても何も起きません）。公開ページでは、位置情報を許可すると現在地からの道順が地図アプリで開きます。</p>';
+    return h + '</div>';
+  }
+  function rnSiteImpl() {
+    document.querySelectorAll("[data-routenav]").forEach(function (w) {
+      if (w.getAttribute("data-rn-bound")) return;
+      __tunnel.setAttr(w, "data-rn-bound", "1");
+      var dest = w.getAttribute("data-dest") || "";
+      var status = w.querySelector("[data-rn-status]");
+      function setStatus(msg) {
+        if (status) {
+          status.hidden = !msg;
+          status.textContent = msg || "";
+        }
+      }
+      function modeVal() {
+        var r = w.querySelector('input[type="radio"]:checked');
+        return r ? r.value : "transit";
+      }
+      function openMap(origin, apple) {
+        var m = modeVal();
+        var url;
+        if (apple) {
+          var flg = m === "driving" ? "d" : m === "walking" ? "w" : "r";
+          url = "https://maps.apple.com/?daddr=" + encodeURIComponent(dest) + "&dirflg=" + flg;
+          if (origin) url += "&saddr=" + encodeURIComponent(origin);
+        } else {
+          url = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(dest) + "&travelmode=" + m;
+          if (origin) url += "&origin=" + encodeURIComponent(origin);
+        }
+        var win = window.open(url, "_blank");
+        if (!win && status) {
+          status.hidden = false;
+          status.textContent = "";
+          var a = document.createElement("a");
+          __tunnel.setUrlProp(a, "href", url);
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = "ポップアップがブロックされました。こちらをタップして道順を開く";
+          __tunnel.setStyle(a, "cssText", "color:#ffb400;font-weight:900;text-decoration:underline");
+          status.appendChild(a);
+        }
+      }
+      function go(apple) {
+        if (!navigator.geolocation) {
+          openMap(null, apple);
+          return;
+        }
+        setStatus("現在地を取得しています…位置情報の許可ダイアログが出たら「許可」を押してください。");
+        var settled = false;
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          if (settled) return;
+          settled = true;
+          setStatus("");
+          openMap(pos.coords.latitude + "," + pos.coords.longitude, apple);
+        }, function () {
+          if (settled) return;
+          settled = true;
+          setStatus("位置情報を取得できませんでした。目的地だけを指定して道順を開きます。");
+          openMap(null, apple);
+        }, {
+          timeout: 10000,
+          maximumAge: 60000
+        });
+      }
+      var g = w.querySelector("[data-rn-google]");
+      if (g) g.addEventListener("click", function () {
+        go(false);
+      });
+      var a = w.querySelector("[data-rn-apple]");
+      if (a) a.addEventListener("click", function () {
+        go(true);
+      });
+    });
+  }
+  function routeNavScriptTag() {
+    return '<script>\n    (' + rnSiteImpl.toString() + ')();\n    <\/script>';
+  }
   function staffGateHTML(d, preview) {
     var h = '<div class="staff-gate" data-staffgate data-pass="' + esc(d.pass || "") + '" data-sg-err="' + esc(d.errText || "合言葉が違います。") + '">';
     if (d.title && String(d.title).trim()) h += '<h3 class="sub-heading">' + esc(d.title) + '</h3>';
@@ -7841,46 +8063,79 @@ ${v}`;
     if (!m) return 9999;
     return parseInt(m[1], 10) * 60 + (m[2] ? parseInt(m[2], 10) : 0);
   }
-  function staffShiftHTML(d) {
-    var rows = parseStaffRows(d.rows, 9).map(function (p, i) {
+  function staffShiftIsDay(v) {
+    var s = String(v || "").trim();
+    return /^(1日目|2日目|両日|1日|2日)$/.test(s) || /^day\s*[12]$/i.test(s) || /^両/.test(s);
+  }
+  function staffShiftIsTime(v) {
+    return /(\d{1,2})[:：](\d{2})/.test(String(v || ""));
+  }
+  function staffShiftParseRow(p, i) {
+    if (!staffShiftIsDay(p[1]) && (staffShiftIsDay(p[2]) || !String(p[2] || "").trim() && staffShiftIsTime(p[3]))) {
       return {
-        proj: p[0] || "その他",
-        day: staffShiftDayInfo(p[1]),
-        start: p[2],
-        end: p[3],
-        person: p[4],
-        place: p[5],
-        task: p[6],
-        note: p[7],
-        dept: p[8],
+        dept: p[0] || "その他",
+        proj: p[1] || "",
+        day: staffShiftDayInfo(p[2]),
+        start: p[3],
+        end: p[4],
+        person: p[5],
+        place: p[6],
+        task: p[7],
+        note: p[8],
+        deptChip: "",
+        legacy: false,
         ord: i
       };
+    }
+    return {
+      dept: p[0] || "その他",
+      proj: "",
+      day: staffShiftDayInfo(p[1]),
+      start: p[2],
+      end: p[3],
+      person: p[4],
+      place: p[5],
+      task: p[6],
+      note: p[7],
+      deptChip: p[8] || "",
+      legacy: true,
+      ord: i
+    };
+  }
+  function staffShiftHTML(d) {
+    var rows = parseStaffRows(d.rows, 9).map(function (p, i) {
+      return staffShiftParseRow(p, i);
     });
     var h = '<div class="staff-shift" data-staffshift>';
     if (d.title && String(d.title).trim()) h += '<h3 class="sub-heading">' + esc(d.title) + '</h3>';
     if (!rows.length) {
-      h += '<p class="sf-empty">シフトがまだ登録されていません。ブロック設定の「シフト一覧」に、企画名・日・開始・終了・担当者名・配置場所・業務内容・備考を1行に1件ずつ入力してください。</p>';
+      h += '<p class="sf-empty">シフトがまだ登録されていません。ブロック設定の「シフト一覧」に、部門名・企画名・日・開始・終了・担当者名・配置場所・業務内容・備考を1行に1件ずつ入力してください。</p>';
       return h + '</div>';
     }
-    var projs = [],
-      pmap = {};
+    var depts = [],
+      dmap = {};
     rows.forEach(function (r) {
-      if (!pmap[r.proj]) {
-        pmap[r.proj] = [];
-        projs.push({
-          name: r.proj,
-          items: pmap[r.proj]
+      if (!dmap[r.dept]) {
+        dmap[r.dept] = [];
+        depts.push({
+          name: r.dept,
+          items: dmap[r.dept]
         });
       }
-      pmap[r.proj].push(r);
+      dmap[r.dept].push(r);
     });
-    if (d.tabs !== "表示しない" && projs.length > 1) {
-      h += '<div class="sf-tabs"><button type="button" class="sf-tab active" data-sf-tab="all">全企画</button>' + projs.map(function (g, gi) {
+    if (d.tabs !== "表示しない" && depts.length > 1) {
+      h += '<div class="sf-tabs"><button type="button" class="sf-tab active" data-sf-tab="all">全部門</button>' + depts.map(function (g, gi) {
         return '<button type="button" class="sf-tab" data-sf-tab="' + gi + '">' + esc(g.name) + '</button>';
       }).join("") + '</div>';
     }
-    projs.forEach(function (g, gi) {
+    depts.forEach(function (g, gi) {
+      var projOrd = {};
+      g.items.forEach(function (r) {
+        if (!(r.proj in projOrd)) projOrd[r.proj] = Object.keys(projOrd).length;
+      });
       var items = g.items.slice().sort(function (a, b) {
+        if (projOrd[a.proj] !== projOrd[b.proj]) return projOrd[a.proj] - projOrd[b.proj];
         if (a.day.ord !== b.day.ord) return a.day.ord - b.day.ord;
         var ma = staffShiftMin(a.start),
           mb = staffShiftMin(b.start);
@@ -7889,14 +8144,15 @@ ${v}`;
       });
       h += '<div class="sf-panel" data-sf-panel="' + gi + '">';
       h += '<div class="sf-dept">' + esc(g.name) + '</div>';
-      var curDay = null;
+      var curKey = null;
       items.forEach(function (r) {
-        if (r.day.key !== curDay) {
-          curDay = r.day.key;
-          h += '<div class="sf-day">' + esc(r.day.label) + '</div>';
+        var key = r.proj + "|" + r.day.key;
+        if (key !== curKey) {
+          curKey = key;
+          h += '<div class="sf-day">' + esc(r.proj ? r.proj + " ・ " + r.day.label : r.day.label) + '</div>';
         }
         var time = [r.start, r.end].filter(Boolean).join("〜");
-        h += '<div class="sf-card"><div class="sf-top">' + (time ? '<span class="sf-time">' + esc(time) + '</span>' : '') + (r.person ? '<span class="sf-person">' + esc(r.person) + '</span>' : '') + (r.place ? '<span class="sf-place">' + esc(r.place) + '</span>' : '') + (r.dept ? '<span class="sf-deptchip">' + esc(r.dept) + '</span>' : '') + '</div>' + (r.task ? '<div class="sf-task">' + esc(r.task) + '</div>' : '') + (r.note ? '<div class="sf-note">' + esc(r.note) + '</div>' : '') + '</div>';
+        h += '<div class="sf-card"><div class="sf-top">' + (time ? '<span class="sf-time">' + esc(time) + '</span>' : '') + (r.proj ? '<span class="sf-proj">' + esc(r.proj) + '</span>' : '') + (r.person ? '<span class="sf-person">' + esc(r.person) + '</span>' : '') + (r.place ? '<span class="sf-place">' + esc(r.place) + '</span>' : '') + (r.deptChip ? '<span class="sf-deptchip">' + esc(r.deptChip) + '</span>' : '') + '</div>' + (r.task ? '<div class="sf-task">' + esc(r.task) + '</div>' : '') + (r.note ? '<div class="sf-note">' + esc(r.note) + '</div>' : '') + '</div>';
       });
       h += '</div>';
     });
@@ -8199,7 +8455,9 @@ ${v}`;
         return it.id;
       }),
       venues: nfVenues(),
-      menu: menuData,
+      menu: (menuData || []).filter(function (m) {
+        return m && !m.hidden && String(m.name || "").trim();
+      }),
       docs: nfDocsData()
     }).replace(/</g, "\\u003c");
     return '<script>\n    var NF_DATA=' + data + ';\n    (' + nfSiteImpl.toString() + ')();\n    <\/script>';
@@ -8981,7 +9239,7 @@ ${v}`;
   }
   function menuItemsFor(limitVal) {
     var items = (menuData || []).filter(function (m) {
-      return m && String(m.name || "").trim();
+      return m && !m.hidden && String(m.name || "").trim();
     });
     if (!limitVal || limitVal === "すべて") return items.slice();
     var m = String(limitVal).match(/(\d+)/);
@@ -9310,6 +9568,7 @@ ${v}`;
   function renderPageTabs() {
     var wrapEl = document.getElementById("pageTabs");
     if (!wrapEl || !project) return;
+    if (typeof updateMenuSyncStatus === "function") updateMenuSyncStatus();
     __tunnel.setInnerHTML(wrapEl, "", "innerHTML");
     project.pages.forEach(function (p) {
       var btn = document.createElement("button");
@@ -9616,6 +9875,7 @@ ${v}`;
             var OLD_SHIFT_ROWS = "総務部門|1日目|8:30|12:00|山田|総合案内所|受付・案内|12時に交代\n総務部門|1日目|12:00|16:00|佐藤|総合案内所|受付・案内|\n総務部門|2日目|8:30|12:00|鈴木|総合案内所|受付・案内|\nステージ部門|1日目|9:00|13:00|田中|メインステージ|進行補助・機材確認|雨天時は体育館に変更\nステージ部門|2日目|13:00|17:00|高橋|メインステージ|撤収補助|";
             var NEW_SHIFT_ROWS = "本部|1日目|8:30|12:00|山田|総合案内所|受付・案内|12時に交代\n本部|1日目|12:00|16:00|佐藤|総合案内所|受付・案内|\n本部|2日目|8:30|12:00|鈴木|総合案内所|受付・案内|\nメイン|1日目|9:00|13:00|田中|メインステージ|進行補助・機材確認|雨天時は体育館に変更\nメイン|2日目|13:00|17:00|高橋|メインステージ|撤収補助|";
             var KIKAKU_SHIFT_ROWS = "ミニ実演会|1日目|10:30|12:00|山田|メインステージ|進行補助・受付|\nミニ実演会|2日目|10:30|12:00|佐藤|メインステージ|進行補助・受付|\n受付|1日目|8:30|12:00|鈴木|総合案内所|受付・案内|12時に交代\n受付|1日目|12:00|16:00|高橋|総合案内所|受付・案内|\n模擬店|2日目|9:00|13:00|田中|北門付近|出店団体サポート|雨天時は場所変更あり";
+            var DEPT_SHIFT_ROWS = "本部|受付|1日目|8:30|12:00|鈴木|総合案内所|受付・案内|12時に交代\n本部|受付|1日目|12:00|16:00|高橋|総合案内所|受付・案内|\n本部|受付|2日目|8:30|12:00|山田|総合案内所|受付・案内|\nメイン|ミニ実演会|1日目|10:30|12:00|佐藤|メインステージ|進行補助・受付|\nメイン|ミニ実演会|2日目|10:30|12:00|田中|メインステージ|進行補助・受付|\nスポーツ|模擬店サポート|2日目|9:00|13:00|田中|北門付近|出店団体サポート|雨天時は場所変更あり";
             project.pages.forEach(function (pg) {
               pg.blocks.forEach(function (b) {
                 if (!b || !b.data) return;
@@ -9623,6 +9883,7 @@ ${v}`;
                 if (b.type === "staffmanual" && b.data.rows === OLD_MANUAL_ROWS) b.data.rows = NEW_MANUAL_ROWS;
                 if (b.type === "staffshift" && b.data.rows === OLD_SHIFT_ROWS) b.data.rows = NEW_SHIFT_ROWS;
                 if (b.type === "staffshift" && b.data.rows === NEW_SHIFT_ROWS) b.data.rows = KIKAKU_SHIFT_ROWS;
+                if (b.type === "staffshift" && b.data.rows === KIKAKU_SHIFT_ROWS) b.data.rows = DEPT_SHIFT_ROWS;
                 if (b.type === "deptcard" && b.data.name === "企画部門") {
                   b.data.name = "本部";
                   if (b.data.desc === "フェスティバルの企画を考える部門です。") b.data.desc = "実行委員会全体の運営をまとめる部門です。";
@@ -10624,6 +10885,8 @@ ${v}`;
         return recruitFormHTML(d, false) + "\n    " + recruitFormScriptTag();
       case "contactform":
         return contactFormHTML(d, false) + "\n    " + contactFormScriptTag();
+      case "routenav":
+        return routeNavHTML(d, false) + "\n    " + routeNavScriptTag();
       case "staffgate":
         return "\x3C!-- \u59D4\u54E1\u5C02\u7528\u30B2\u30FC\u30C8\uFF08\u7C21\u6613\u7248\uFF09\uFF1A\u5408\u8A00\u8449\u306F\u3053\u306EHTML\u30BD\u30FC\u30B9\u306E\u4E2D\u306B\u3082\u542B\u307E\u308C\u3001\u30BD\u30FC\u30B9\u3092\u898B\u308C\u3070\u8AAD\u3081\u307E\u3059\u3002\u500B\u4EBA\u60C5\u5831\u306A\u3069\u3001\u77E5\u3089\u308C\u3066\u56F0\u308B\u5185\u5BB9\u306F\u3053\u306E\u30B2\u30FC\u30C8\u306E\u4E0B\u306B\u7F6E\u304B\u306A\u3044\u3067\u304F\u3060\u3055\u3044 -->\n    " + staffGateHTML(d, false) + "\n    " + staffGateScriptTag();
       case "staffschedule":
@@ -10882,6 +11145,8 @@ ${v}`;
         return recruitFormHTML(d, true);
       case "contactform":
         return contactFormHTML(d, true);
+      case "routenav":
+        return routeNavHTML(d, true);
       case "staffgate":
         return staffGateHTML(d, true);
       case "staffschedule":
@@ -13705,20 +13970,47 @@ ${v}`;
       e.textContent = t;
     });
   }, 1000);
+  function menuMatchesPages() {
+    if (!project || !project.pages) return false;
+    if (menuData.length !== project.pages.length) return false;
+    for (var i = 0; i < project.pages.length; i++) {
+      var p = project.pages[i],
+        m = menuData[i];
+      if (!m || m.hidden) return false;
+      if (String(m.name || "") !== String(p.name || "")) return false;
+      if (String(m.href || "") !== String(p.file || "")) return false;
+    }
+    return true;
+  }
+  function updateMenuSyncStatus() {
+    var el = document.getElementById("menuSyncStatus");
+    if (!el) return;
+    if (!project || !project.pages) {
+      el.textContent = "";
+      return;
+    }
+    var vis = menuData.filter(function (m) {
+      return m && !m.hidden && String(m.name || "").trim();
+    }).length;
+    var txt = "ページ管理：" + project.pages.length + "ページ ／ 現在のメニュー：" + menuData.length + "件（表示中 " + vis + "件）";
+    txt += menuMatchesPages() ? " ― ページ一覧と統一できています" : " ― ページ一覧と一致していません";
+    el.textContent = txt;
+  }
   function renderMenuEditor() {
     var wrapEl = document.getElementById("menuList");
     if (!wrapEl) return;
+    updateMenuSyncStatus();
     __tunnel.setInnerHTML(wrapEl, "", "innerHTML");
     if (!menuData.length) {
       var emp = document.createElement("div");
       emp.className = "fixed-note";
-      emp.textContent = "メニューがありません。下の欄から追加してください。";
+      emp.textContent = "メニューがありません。下の欄から追加するか、「ページ一覧と統一する」でページ管理のページから作り直してください。";
       wrapEl.appendChild(emp);
       return;
     }
     menuData.forEach(function (m, i) {
       var row = document.createElement("div");
-      row.className = "menu-row";
+      row.className = "menu-row" + (m.hidden ? " is-hidden-menu" : "");
       var no = document.createElement("span");
       no.className = "m-no";
       no.textContent = String(i + 1);
@@ -13733,6 +14025,7 @@ ${v}`;
         inp.addEventListener("input", function () {
           menuData[i][key] = inp.value;
           renderPreviewAndCode();
+          updateMenuSyncStatus();
         });
         return inp;
       }
@@ -13750,6 +14043,18 @@ ${v}`;
         b.addEventListener("click", fn);
         return b;
       }
+      if (m.hidden) {
+        var st = document.createElement("span");
+        st.className = "m-state";
+        st.textContent = "非表示中";
+        row.appendChild(st);
+      }
+      row.appendChild(mkOp(m.hidden ? "表示する" : "隠す", m.hidden ? "このメニュー項目を表示に戻す（ヘッダー／ポータル／ユニフォームすべて）" : "このメニュー項目を隠す（ヘッダー／ポータル／ユニフォームすべてに出なくなります。項目自体は残ります）", function () {
+        menuData[i].hidden = !menuData[i].hidden;
+        renderMenuEditor();
+        render();
+        toast(menuData[i].hidden ? "メニュー「" + (menuData[i].name || "") + "」を隠しました（全メニューに反映済み）" : "メニュー「" + (menuData[i].name || "") + "」を表示に戻しました（全メニューに反映済み）");
+      }));
       row.appendChild(mkOp("↑", "上へ", function () {
         if (i <= 0) return;
         var t = menuData[i - 1];
@@ -13783,6 +14088,104 @@ ${v}`;
       row.appendChild(del);
       wrapEl.appendChild(row);
     });
+  }
+  function menuItemFromPage(p) {
+    var en = String(p.en || "");
+    if (en === "PAGE") en = "";
+    return {
+      name: String(p.name || p.jp || "ページ"),
+      en: en,
+      href: String(p.file || "page.html"),
+      hidden: false
+    };
+  }
+  function openMenuSyncDialog() {
+    if (!project || !project.pages || !project.pages.length) {
+      toast("ページ管理にページがありません");
+      return;
+    }
+    var ov = document.getElementById("menuSyncOverlay");
+    if (!ov) return;
+    var sum = document.getElementById("menuSyncSummary");
+    var vis = menuData.filter(function (m) {
+      return m && !m.hidden && String(m.name || "").trim();
+    }).length;
+    if (sum) sum.textContent = "ページ管理の全" + project.pages.length + "ページでメニューを作り直します。現在のメニュー " + menuData.length + "件（表示中 " + vis + "件）は置き換わります。";
+    var list = document.getElementById("menuSyncList");
+    __tunnel.setInnerHTML(list, "", "innerHTML");
+    project.pages.forEach(function (p, i) {
+      var row = document.createElement("div");
+      row.className = "menu-sync-row";
+      var lab = document.createElement("label");
+      var chk = document.createElement("input");
+      chk.type = "checkbox";
+      chk.checked = true;
+      __tunnel.setAttr(chk, "data-ms-page", p.id);
+      __tunnel.setAttr(chk, "aria-label", (p.name || "ページ") + " をメニューに入れる");
+      lab.appendChild(chk);
+      lab.appendChild(document.createTextNode("メニューに入れる"));
+      row.appendChild(lab);
+      var no = document.createElement("span");
+      no.className = "no";
+      no.textContent = String(i + 1);
+      row.appendChild(no);
+      var nm = document.createElement("span");
+      nm.className = "nm";
+      nm.textContent = p.name || "ページ";
+      row.appendChild(nm);
+      var fl = document.createElement("span");
+      fl.className = "fl";
+      fl.textContent = (p.file || "") + (p.en && p.en !== "PAGE" ? " ／ " + p.en : "");
+      row.appendChild(fl);
+      if (p.key === "staff") {
+        var tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = "実行委員専用";
+        row.appendChild(tag);
+      }
+      chk.addEventListener("change", updateMenuSyncExecLabel);
+      list.appendChild(row);
+    });
+    var cur = document.getElementById("menuSyncCurrent");
+    if (cur) {
+      cur.textContent = menuData.length ? menuData.map(function (m, i) {
+        return i + 1 + ". " + (m.name || "（名称未設定）") + "（" + (m.href || "") + "）" + (m.hidden ? "［非表示中］" : "");
+      }).join("　") : "メニューは空です。";
+    }
+    updateMenuSyncExecLabel();
+    ov.hidden = false;
+  }
+  function updateMenuSyncExecLabel() {
+    var btn = document.getElementById("menuSyncExecBtn");
+    if (!btn) return;
+    var n = document.querySelectorAll("#menuSyncList input[type='checkbox']:checked").length;
+    btn.textContent = "選択した " + n + " 件で統一する";
+    btn.disabled = n === 0;
+  }
+  function closeMenuSyncDialog() {
+    var ov = document.getElementById("menuSyncOverlay");
+    if (ov) ov.hidden = true;
+  }
+  function execMenuSyncFromPages() {
+    if (!project || !project.pages) return;
+    var checks = document.querySelectorAll("#menuSyncList input[type='checkbox']");
+    var selected = [];
+    checks.forEach(function (chk) {
+      if (!chk.checked) return;
+      var pid = chk.getAttribute("data-ms-page");
+      project.pages.forEach(function (p) {
+        if (p.id === pid) selected.push(p);
+      });
+    });
+    if (!selected.length) {
+      toast("メニューに入れるページを1つ以上選んでください");
+      return;
+    }
+    menuData = selected.map(menuItemFromPage);
+    closeMenuSyncDialog();
+    renderMenuEditor();
+    render();
+    toast("メニューをページ一覧（" + selected.length + "件）に統一しました。ヘッダー／ポータル／ユニフォームすべてに反映済みです");
   }
   function setupKikakuPreview() {
     if (!previewSec) return;
@@ -14177,6 +14580,7 @@ ${v}`;
           }
         });
         menuData.forEach(function (mn) {
+          if (mn.hidden) return;
           if ((mn.name || "").toLowerCase().indexOf(q) >= 0 || (mn.en || "").toLowerCase() === q) out.push('<div class="gs-row"><span class="gs-kind page">ページ</span><span class="gs-name">' + esc(mn.name) + '</span><span class="gs-meta">' + esc(mn.href || "") + '</span></div>');
         });
         nfDocsData().forEach(function (dc) {
@@ -15077,7 +15481,8 @@ ${v}`;
     menuData.push({
       name: name,
       en: en,
-      href: href
+      href: href,
+      hidden: false
     });
     document.getElementById("newMenuName").value = "";
     document.getElementById("newMenuEn").value = "";
@@ -15085,6 +15490,13 @@ ${v}`;
     renderMenuEditor();
     render();
     toast("メニュー「" + name + "」を追加しました（全メニューに反映済み）");
+  });
+  document.getElementById("menuSyncPagesBtn").addEventListener("click", openMenuSyncDialog);
+  document.getElementById("menuSyncExecBtn").addEventListener("click", execMenuSyncFromPages);
+  document.getElementById("menuSyncCancelBtn").addEventListener("click", closeMenuSyncDialog);
+  document.getElementById("menuSyncCloseBtn").addEventListener("click", closeMenuSyncDialog);
+  document.getElementById("menuSyncOverlay").addEventListener("click", function (e) {
+    if (e.target === this) closeMenuSyncDialog();
   });
   document.getElementById("undoBtn").addEventListener("click", doUndo);
   document.getElementById("redoBtn").addEventListener("click", doRedo);
@@ -16134,8 +16546,16 @@ ${v}`;
     });
     if (!menuData.length) add("error", "menu", "メニューが1件もありません（ヘッダー／ポータル／ユニフォームに何も出ません）", "メニュー一元管理", {
       kind: "menu"
+    });else if (!menuData.some(function (m) {
+      return m && !m.hidden && String(m.name || "").trim();
+    })) add("error", "menu", "表示中のメニューが1件もありません（全部の項目が非表示になっています）", "メニュー一元管理", {
+      kind: "menu"
+    });
+    if (project && project.pages && project.pages.length && !menuMatchesPages()) add("warning", "menu", "メニューがページ管理のページ一覧と一致していません（ページ " + project.pages.length + "件／メニュー " + menuData.length + "件）。そろえるときは「ページ一覧と統一する」を押してください", "メニュー一元管理", {
+      kind: "menu"
     });
     menuData.forEach(function (m, i) {
+      if (m.hidden) return;
       var loc = "メニュー一元管理 ／ " + (i + 1) + "件目";
       if (!String(m.name || "").trim()) add("error", "menu", "メニュー名が空です", loc, {
         kind: "menu"
@@ -16251,6 +16671,9 @@ ${v}`;
             if (!cfCategories(d).length) addB("error", "お問い合わせフォームのお問合せ種別の選択肢が未設定です（ブロック設定で種別を1行に1つずつ入力してください）");
             if (!String(d.submitUrl || "").trim()) addB("warning", "お問い合わせフォームの送信先URLが未設定です。このままでもお問い合わせ内容のコピー／メール送信フォールバックで動作しますが、自動で受け取りたい場合はGoogleフォーム等の送信先URLを設定してください");
             break;
+          case "routenav":
+            if (d.dest === "カスタム（住所・施設名を入力）" && !String(d.customDest || "").trim()) addB("error", "道順案内（現在地から）のカスタム目的地が未入力です（ブロック設定で住所または施設名を入力してください。このままだと世田谷キャンパスが目的地になります）");
+            break;
           case "access":
             if (isBadLink(d.mapurl)) addB("error", "アクセス情報のGoogleマップURLが未設定です");else if (String(d.mapurl).trim() === "https://maps.google.com/") addB("warning", "GoogleマップURLが初期値のままです（実際の場所のURLに変えてください）");
             break;
@@ -16344,7 +16767,7 @@ ${v}`;
           case "staffshift":
             if (!parseStaffRows(d.rows, 9).length) addB("error", "当日シフト表にシフトが1件もありません（ブロック設定でシフトを入力してください）");else if (parseStaffRows(d.rows, 9).some(function (p) {
               return !p[0];
-            })) addB("warning", "当日シフト表に企画名が未入力のシフトがあります（「その他」にまとめられます）");
+            })) addB("warning", "当日シフト表に部門名が未入力のシフトがあります（「その他」にまとめられます）");
             break;
         }
       });
