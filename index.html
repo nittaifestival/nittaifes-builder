@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja" data-hatch-color-scheme="dark" data-hatch-accent="blue"><head><script data-hatch-cvm-opaque-url-compat="" nonce="">(function(){var WINDOW=window;var HREF=WINDOW.location&&WINDOW.location.href;if(typeof HREF!=="string"||HREF.indexOf("blob:null/")!==0)return;var NATIVE_URL=WINDOW.URL;var NATIVE_REFLECT=WINDOW.Reflect;var SYNTHETIC_ORIGIN="https://hatch-cvm.invalid";WINDOW.URL=new Proxy(NATIVE_URL,{construct:function(target,args){if(args.length>1){var base=args[1];var baseValue=typeof base==="string"?base:base&&typeof base.href==="string"?base.href:String(base);if(baseValue.indexOf("null/")===0){var syntheticBase=new NATIVE_URL(SYNTHETIC_ORIGIN+"/"+baseValue.slice(5));var resolved=new NATIVE_URL(args[0],syntheticBase);return {href:"null"+resolved.pathname+resolved.search+resolved.hash};}}return NATIVE_REFLECT.construct(target,args);}});})();</script><script data-hatch-cvm-storage="" nonce="">try{(function(){var APPLY=Reflect.apply;var GET=Reflect.get;var HAS=Object.prototype.hasOwnProperty;var ERROR=window.DOMException;var PROTO=window.Storage?window.Storage.prototype:Object.prototype;var make=function(){var data=new Map();var used=0;var write=function(key,value){key=String(key);value=String(value);var next=used+key.length+value.length-(data.has(key)?key.length+data.get(key).length:0);if(next>5000000)throw new ERROR("The quota has been exceeded.","QuotaExceededError");data.set(key,value);used=next;};var erase=function(key){key=String(key);if(!data.has(key))return;used-=key.length+data.get(key).length;data.delete(key);};var api={getItem:function(key){key=String(key);return data.has(key)?data.get(key):null;},setItem:function(key,value){write(key,value);},removeItem:function(key){erase(key);},clear:function(){data.clear();used=0;},key:function(index){var keys=Array.from(data.keys());index=Number(index);return index>=0&&index<keys.length?keys[index]:null;}};var target=Object.create(PROTO);var member=function(name){return name==="length"||APPLY(HAS,api,[name])||name in target;};return new Proxy(target,{get:function(_,name){if(name==="length")return data.size;if(typeof name==="string"&&APPLY(HAS,api,[name]))return api[name];if(typeof name!=="string"||name in target)return GET(target,name);return data.has(name)?data.get(name):undefined;},set:function(_,name,value){if(typeof name==="string"&&!member(name))write(name,value);return true;},has:function(_,name){return member(name)||(typeof name==="string"&&data.has(name));},deleteProperty:function(_,name){if(typeof name==="string")erase(name);return true;},ownKeys:function(){return Array.from(data.keys());},getOwnPropertyDescriptor:function(_,name){return typeof name==="string"&&data.has(name)?{value:data.get(name),writable:true,enumerable:true,configurable:true}:undefined;}});};var install=function(name){try{void window[name];return;}catch{}var storage=make();Object.defineProperty(window,name,{configurable:true,enumerable:true,get:function(){return storage;}});};install("localStorage");install("sessionStorage");})();}catch{}</script><script data-hatch-cvm-bridge="" nonce="">(function(){var TOKEN="1a6cca91-aa58-4ecf-ac4a-62a17e8fa45d";var PORT=null;var POST=null;var CLOSE=null;var RECEIVERS=new WeakMap();var ADD=window.addEventListener.bind(window);var REMOVE=window.removeEventListener.bind(window);var DISPATCH=window.dispatchEvent.bind(window);var APPLY=Reflect.apply;var WEAK_GET=WeakMap.prototype.get;var WEAK_SET=WeakMap.prototype.set;var STOP=window.Event.prototype.stopImmediatePropagation;var PREVENT=window.Event.prototype.preventDefault;var ASSIGN=Object.assign;var DEFINE=Object.defineProperty;var ERROR=Error;var STRING=String;var MESSAGE_EVENT=window.MessageEvent;var SIGNALS=Object.create(null);var SIGNAL_COUNT=0;var CONSOLE_ROWS=0;var CONSOLE_COUNTS=Object.create(null);var PENDING=[];var DELIVERY_EVENT=null;var DELIVERY_CONSUMED=false;var DELIVERY_FAILED=false;var DELIVERY_ERROR;var receiver=function(listener){var wrapped=APPLY(WEAK_GET,RECEIVERS,[listener]);if(wrapped)return wrapped;wrapped=function(event){try{if(typeof listener==="function")return APPLY(listener,window,[event]);if(listener&&typeof listener.handleEvent==="function")return listener.handleEvent(event);}catch(listenerError){if(event!==DELIVERY_EVENT)throw listenerError;if(DELIVERY_CONSUMED){DELIVERY_FAILED=true;DELIVERY_ERROR=listenerError;}}};APPLY(WEAK_SET,RECEIVERS,[listener,wrapped]);return wrapped;};window.addEventListener=function(type,listener,options){if(type!=="message"||listener==null)return ADD(type,listener,options);return ADD(type,receiver(listener),options);};window.removeEventListener=function(type,listener,options){if(type!=="message"||listener==null)return REMOVE(type,listener,options);var wrapped=APPLY(WEAK_GET,RECEIVERS,[listener]);return REMOVE(type,wrapped||listener,options);};var reply=function(data){var message=ASSIGN({bridgeToken:TOKEN},data);if(POST!==null){POST(message);return;}if(PENDING.length<14)PENDING.push(message);};var reportSignal=function(signal,resourceKind,consoleErrorKind,consoleErrorCount){var key=signal==="console_error"?signal+":"+consoleErrorKind+":"+consoleErrorCount:signal;if(SIGNAL_COUNT>=12||SIGNALS[key]||(signal==="console_error"&&CONSOLE_ROWS>=8))return;SIGNALS[key]=true;SIGNAL_COUNT+=1;if(signal==="console_error")CONSOLE_ROWS+=1;var message={type:"cvm-bridge:runtime-signal",protocol:1,signal:signal};if(resourceKind)message.resourceKind=resourceKind;if(consoleErrorKind){message.consoleErrorKind=consoleErrorKind;message.consoleErrorCount=consoleErrorCount;}reply(message);};var consoleKind=function(args){if(args.length===0)return "no_arguments";var kind=typeof args[0];if(kind==="string"||kind==="object"||kind==="function")return kind;if(kind==="number"||kind==="boolean"||kind==="bigint"||kind==="symbol"||kind==="undefined")return "primitive";return "other";};var CONSOLE=window.console;var CONSOLE_ERROR=CONSOLE&&CONSOLE.error;if(typeof CONSOLE_ERROR==="function"){try{CONSOLE.error=function(){try{var kind=consoleKind(arguments);var count=(CONSOLE_COUNTS[kind]||0)+1;CONSOLE_COUNTS[kind]=count;if(count===1||count===2||count===4||count===8||count===16||count===32)reportSignal("console_error",null,kind,count);}catch{}return APPLY(CONSOLE_ERROR,CONSOLE,arguments);};}catch{}}var resourceKind=function(target){var tag=target&&target.nodeName;if(tag==="SCRIPT")return "script";if(tag==="LINK")return target.rel&&STRING(target.rel).toLowerCase().split(/\s+/).includes("stylesheet")?"stylesheet":"other";if(tag==="IMG")return "image";if(tag==="AUDIO"||tag==="VIDEO"||tag==="SOURCE"||tag==="TRACK")return "media";if(tag==="IFRAME"||tag==="FRAME")return "frame";return "other";};var reportParsed=function(){reply({type:"cvm-bridge:document-loaded"});};var reportLoaded=function(){reportSignal("document_loaded");};ADD("pagehide",function(){reply({type:"cvm-bridge:document-unloading"});},{capture:true,once:true});ADD("error",function(runtimeErrorEvent){var target=runtimeErrorEvent.target;if(target&&target!==window&&target!==document)reportSignal("resource_load_error",resourceKind(target));else reportSignal("uncaught_exception");},true);ADD("unhandledrejection",function(){reportSignal("unhandled_rejection");});var SHD_POST=(function(){var send=parent.postMessage.bind(parent);return function(m){send(m,"*");};})();var SHD_ROWS=0;var SHD_SEEN=Object.create(null);var SHD_TYPES=["AbortError","AggregateError","DataCloneError","Error","EvalError","HierarchyRequestError","IndexSizeError","InvalidAccessError","InvalidCharacterError","InvalidStateError","NetworkError","NotAllowedError","NotFoundError","NotReadableError","NotSupportedError","QuotaExceededError","RangeError","ReferenceError","SecurityError","SyntaxError","TimeoutError","TypeError","URIError"];var SHD_ERROR=Error;var shdType=function(value){try{var name=value&&typeof value==="object"?value.name:undefined;if(typeof name==="string"&&SHD_TYPES.indexOf(name)!==-1)return name;return value instanceof SHD_ERROR?"CustomError":"NonError";}catch(typeError){return "NonError";}};var shdReport=function(kind,value){var errorType=shdType(value);var key=kind+":"+errorType;if(SHD_ROWS>=20||SHD_SEEN[key])return;SHD_SEEN[key]=true;SHD_ROWS+=1;SHD_POST({type:"hatch:space:html-error",protocol:1,errorCode:"internal_error",errorType:errorType});};ADD("error",function(errorEvent){var target=errorEvent.target;if(target&&target.nodeType===1)return;shdReport("uncaught",errorEvent.error);},true);ADD("unhandledrejection",function(rejectionEvent){shdReport("rejection",rejectionEvent.reason);});ADD("message",function(checkEvent){var data=checkEvent.data;if(checkEvent.source!==parent||!data||typeof data!=="object"||data.type!=="hatch:space:blank-check"||data.protocol!==1||typeof data.nonce!=="string"||data.nonce.length!==36)return;var blank;try{blank=(() => { const b = document.body; if (!b) return true; if ((b.innerText || '').trim().length > 0) return false; for (const el of b.querySelectorAll('img,svg,canvas,video,iframe,input,button')) { const r = el.getBoundingClientRect(); if (r.width * r.height > 0) return false; } return true; })();}catch(blankError){return;}SHD_POST({type:"hatch:space:blank-result",protocol:1,nonce:data.nonce,blank:blank===true});},true);SHD_POST({type:"hatch:space:document-start",protocol:1});try{(function(ADD){var APPLY=Reflect.apply;var CONSTRUCT=Reflect.construct;var LISTEN=EventTarget.prototype.addEventListener;var ABORT=window.DOMException;var ELEMENT=window.HTMLMediaElement;var MEDIA=ELEMENT&&ELEMENT.prototype;var PLAY=MEDIA&&MEDIA.play;var PAUSE=MEDIA&&MEDIA.pause;var CONTEXT=window.AudioContext||window.webkitAudioContext;var RESUME=CONTEXT&&CONTEXT.prototype.resume;var SUSPEND=CONTEXT&&CONTEXT.prototype.suspend;var HELD=false;var PLAYING=new Set();var CONTEXTS=new Set();var RESTART=new Set();var WAITING=[];var quiet=function(result){if(result&&typeof result.catch==="function")result.catch(function(){});};var wait=function(target,start){return new Promise(function(resolve,reject){WAITING.push({target:target,start:start,resolve:resolve,reject:reject});});};var cancel=function(target){RESTART.delete(target);for(var i=WAITING.length-1;i>=0;i-=1)if(WAITING[i].target===target){var waiting=WAITING.splice(i,1)[0];waiting.reject(new ABORT("The request was interrupted.","AbortError"));}};var pauseMedia=function(media){if(media.paused||media.ended)return;RESTART.add(media);APPLY(PAUSE,media,[]);};var suspendContext=function(context){if(context.state==="closed")return;RESTART.add(context);quiet(APPLY(SUSPEND,context,[]));};if(typeof PLAY==="function"&&typeof PAUSE==="function"){var onStop=function(){if(this.paused||this.ended)PLAYING.delete(this);};var onEmptied=function(){PLAYING.delete(this);RESTART.delete(this);};var watch=function(media){APPLY(LISTEN,media,["play",onPlay]);APPLY(LISTEN,media,["pause",onStop]);APPLY(LISTEN,media,["ended",onStop]);APPLY(LISTEN,media,["emptied",onEmptied]);};var onPlay=function(playEvent){var media=playEvent.target;if(!(media instanceof ELEMENT))return;watch(media);PLAYING.add(media);if(HELD)pauseMedia(media);};ADD("play",onPlay,true);MEDIA.play=function(){var media=this;if(media instanceof ELEMENT){watch(media);if(HELD)return wait(media,function(){return APPLY(PLAY,media,[]);});}return APPLY(PLAY,media,arguments);};MEDIA.pause=function(){cancel(this);return APPLY(PAUSE,this,arguments);};}if(typeof CONTEXT==="function"&&typeof RESUME==="function"&&typeof SUSPEND==="function"){var onState=function(){if(this.state==="closed"){CONTEXTS.delete(this);RESTART.delete(this);}else if(HELD&&this.state==="running")suspendContext(this);};var TRACKED=new Proxy(CONTEXT,{construct:function(target,args,newTarget){var context=CONSTRUCT(target,args,newTarget);CONTEXTS.add(context);APPLY(LISTEN,context,["statechange",onState]);if(HELD)suspendContext(context);return context;}});if(window.AudioContext===CONTEXT)window.AudioContext=TRACKED;if(window.webkitAudioContext===CONTEXT)window.webkitAudioContext=TRACKED;CONTEXT.prototype.resume=function(){var context=this;if(HELD&&CONTEXTS.has(context))return wait(context,function(){return APPLY(RESUME,context,[]);});return APPLY(RESUME,context,arguments);};CONTEXT.prototype.suspend=function(){cancel(this);return APPLY(SUSPEND,this,arguments);};}var hold=function(){if(HELD)return;HELD=true;PLAYING.forEach(function(media){try{pauseMedia(media);}catch{}});PLAYING.clear();CONTEXTS.forEach(function(context){try{if(context.state==="running")suspendContext(context);}catch{}});};var release=function(){if(!HELD)return;HELD=false;var restart=RESTART;RESTART=new Set();var waiting=WAITING;WAITING=[];restart.forEach(function(target){try{if(CONTEXTS.has(target))quiet(APPLY(RESUME,target,[]));else if(target.paused&&!target.ended)quiet(APPLY(PLAY,target,[]));}catch{}});for(var i=0;i<waiting.length;i+=1){var entry=waiting[i];try{entry.resolve(entry.start());}catch(startError){entry.reject(startError);}}};ADD("message",function(audioEvent){var data=audioEvent.data;if(audioEvent.source!==parent||!data||typeof data!=="object"||data.type!=="hatch:space:audio"||data.protocol!==1||typeof data.audible!=="boolean")return;if(data.audible)release();else hold();},true);})(ADD);}catch{}var LOCATION=window.location;var URL_CONSTRUCTOR=window.URL;var GET_ELEMENT_BY_ID=window.Document.prototype.getElementById;var GET_ELEMENTS_BY_TAG_NAME=window.Document.prototype.getElementsByTagName;var scrollToFragment=function(fragment){if(!fragment)return;var decoded=fragment;try{decoded=decodeURIComponent(fragment);}catch{}var target=APPLY(GET_ELEMENT_BY_ID,document,[fragment])||APPLY(GET_ELEMENT_BY_ID,document,[decoded]);if(!target){var anchors=APPLY(GET_ELEMENTS_BY_TAG_NAME,document,["a"]);for(var anchorIndex=0;anchorIndex<anchors.length&&!target;anchorIndex+=1){var anchorName=anchors[anchorIndex].getAttribute("name");if(anchorName===fragment||anchorName===decoded)target=anchors[anchorIndex];}}if(target){if(typeof target.scrollIntoView==="function")target.scrollIntoView();}else if(decoded.toLowerCase()==="top")window.scrollTo(0,0);};var parseUrl=function(value){if(typeof value!=="string")return null;try{return new URL_CONSTRUCTOR(value,document.baseURI);}catch{return null;}};var withoutFragment=function(href){var hashIndex=href.indexOf("#");return hashIndex===-1?href:href.slice(0,hashIndex);};var targetsThisFrame=function(target){if(target===null){var base=document.querySelector("base[target]");target=base?base.getAttribute("target"):"";}target=STRING(target).trim().toLowerCase();return target===""||target==="_self";};var OPEN_SPACE_LINK=(function(){var SCOPE={"sourceSlug":"burotukuzu-mili-teturu","sourceOrigin":"https://muse.ai","appOrigin":"https://muse.ai","allowRelative":true};var RESOLVE=function r(e,t){if(0===e.length||e.length>2048||/[\s\\\u0000-\u001f\u007f]/.test(e)||e.startsWith("#"))return null;let r=e;if(/^https?:\/\//i.test(e)){let n=/^[Hh][Tt][Tt][Pp][Ss]:\/\/[^/?#@]+\/s\/([a-z0-9-]{1,200})\/([A-Za-z0-9_-]{43})$/.exec(e);if(null!=n&&null!=n[1]&&null!=n[2])return{kind:"share",shortcode:n[1],shareKey:n[2]};let a=/^(https?:\/\/[^/?#]+)(\/[^#]*)?(#.*)?$/i.exec(e);if(null==a||null==a[1])return null;try{let e=new URL(a[1]);if(""!==e.username||""!==e.password||e.origin!==t.sourceOrigin&&e.origin!==t.appOrigin)return null}catch{return null}r=(a[2]??"/")+(a[3]??"")}else t.allowRelative&&/^\.\.\/[A-Za-z0-9]/.test(e)&&(r=`/spaces/v2/${e.slice(3)}`);let n=/^\/(?:spaces\/v2|space|library\/artifacts)\/([A-Za-z0-9][A-Za-z0-9_-]{0,127})\/?([?#].*)?$/.exec(r);return null==n||null==n[1]||n[1]===t.sourceSlug?null:null!=n[2]?{kind:"unsupported"}:{kind:"space",slug:n[1]}};var POST=parent.postMessage.bind(parent);var PREVENT=Event.prototype.preventDefault;var ADD=window.addEventListener.bind(window);var APPLY=Reflect.apply;var GET=Element.prototype.getAttribute;var HAS=Element.prototype.hasAttribute;var PATH=Event.prototype.composedPath;var MATCHES=Element.prototype.matches;var ROOT_PATH=location.pathname;var URL_CTOR=URL;var CHANNEL=MessageChannel;var PORT_POST=MessagePort.prototype.postMessage;var PORT_CLOSE=MessagePort.prototype.close;var PORT_START=MessagePort.prototype.start;var LISTEN=EventTarget.prototype.addEventListener;var KEY=null;var PORT=null;var close=function(){if(PORT!==null){APPLY(PORT_POST,PORT,[{type:"closed"}]);APPLY(PORT_CLOSE,PORT,[]);PORT=null;}};ADD("pagehide",close,true);if(KEY!==null){var channel=new CHANNEL();PORT=channel.port1;APPLY(LISTEN,PORT,["message",function(event){if(event.data?.type==="finished")close();}]);APPLY(PORT_START,PORT,[]);POST({type:"hatch:space:link-bootstrap",protocol:1,k:KEY},"*",[channel.port2]);var cleanUrl=new URL_CTOR(location.href);cleanUrl.searchParams.delete("__hatch_space_link_key");history.replaceState(history.state,"",cleanUrl.href);}if(!SCOPE.sourceOrigin)SCOPE.sourceOrigin=location.origin;ADD("message",function(event){if(!event.isTrusted||event.source!==parent)return;var data=event.data;if(!data||data.protocol!==1)return;if(KEY!==null&&data.type==="hatch:space:link-host-ready"){SCOPE.appOrigin=event.origin;return;}if(data.type!=="hatch:space:confirm-open"||PORT===null||data.id!==KEY||event.origin!==SCOPE.appOrigin||typeof data.challenge!=="string"||data.challenge.length!==36)return;APPLY(PORT_POST,PORT,[{type:"confirmed",challenge:data.challenge}]);});return function(event){if(!event.isTrusted||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||!navigator.userActivation?.isActive)return false;var path=APPLY(PATH,event,[]);var link=null;for(var i=0;i<path.length;i+=1){var node=path[i];if(!(node instanceof Element))continue;if(APPLY(MATCHES,node,['[inert],[disabled],[aria-disabled="true"]']))return false;if(link===null&&APPLY(MATCHES,node,["a,area"]))link=node;}if(link===null||APPLY(HAS,link,["download"]))return false;var target=APPLY(GET,link,["target"]);if(target===null){var base=document.querySelector("base[target]");target=base?APPLY(GET,base,["target"]):"";}if(!["","_self","_top","_parent","_blank"].includes((target||"").toLowerCase()))return false;var href=APPLY(GET,link,["href"])??APPLY(GET,link,["xlink:href"]);var relative=SCOPE.allowRelative&&location.pathname===ROOT_PATH;var hrefBase=document.querySelector("base[href]");if(hrefBase){try{var baseUrl=new URL_CTOR(APPLY(GET,hrefBase,["href"]),location.href);relative=relative&&!baseUrl.search&&!baseUrl.hash&&((baseUrl.origin===SCOPE.sourceOrigin&&baseUrl.pathname===ROOT_PATH)||(baseUrl.origin===SCOPE.appOrigin&&baseUrl.pathname==="/spaces/v2/"+SCOPE.sourceSlug+"/"));}catch{relative=false;}}if(typeof href!=="string")return false;var destination=RESOLVE(href,{...SCOPE,allowRelative:relative});if(destination===null||(destination.kind==="share"&&(KEY!==null||(target||"").toLowerCase()==="_blank")))return false;APPLY(PREVENT,event,[]);POST({type:"hatch:space:open",protocol:1,href:href},"*");return true;};})();var guardClick=function(clickEvent){if(OPEN_SPACE_LINK(clickEvent))return;if(clickEvent.defaultPrevented||clickEvent.button!==0||clickEvent.metaKey||clickEvent.ctrlKey||clickEvent.shiftKey||clickEvent.altKey)return;var path=clickEvent.composedPath();var link=null;for(var pathIndex=0;pathIndex<path.length&&link===null;pathIndex+=1){var node=path[pathIndex];if(node&&typeof node.matches==="function"&&node.matches("a,area"))link=node;}if(link===null||!(link.hasAttribute("href")||link.hasAttribute("xlink:href"))||link.hasAttribute("download")||!targetsThisFrame(link.getAttribute("target")))return;var href=link.href;if(typeof href!=="string")href=href&&href.baseVal;var destination=parseUrl(href);if(destination!==null&&destination.protocol==="javascript:")return;APPLY(PREVENT,clickEvent,[]);if(destination!==null&&destination.href.indexOf("#")!==-1&&withoutFragment(destination.href)===withoutFragment(LOCATION.href))scrollToFragment(destination.hash.slice(1));};ADD("click",function(event){if(!event.isTrusted)guardClick(event);});(function(){var ADD=EventTarget.prototype.addEventListener;var REMOVE=EventTarget.prototype.removeEventListener;var APPLY=Reflect.apply;var PATH=Event.prototype.composedPath;var STOPPED=Object.getOwnPropertyDescriptor(Event.prototype,"cancelBubble").get;var PENDING=null;var TARGETS=[];var clear=function(){PENDING=null;var targets=TARGETS;TARGETS=[];for(var i=0;i<targets.length;i+=1)APPLY(REMOVE,targets[i],["click",finish]);};var finish=function(event){if(event!==PENDING)return;if(this!==window&&!APPLY(STOPPED,event,[]))return;clear();guardClick(event);};APPLY(ADD,window,["pagehide",clear,true]);APPLY(ADD,window,["click",function(event){if(!event.isTrusted)return;clear();var path=APPLY(PATH,event,[]);PENDING=event;TARGETS=path;try{for(var i=0;i<path.length;i+=1)APPLY(ADD,path[i],["click",finish]);}catch(error){clear();throw error;}},true]);})();ADD("submit",function(submitEvent){var form=submitEvent.target;var submitter=submitEvent.submitter;if(submitEvent.defaultPrevented||!form||form.nodeName!=="FORM")return;var formValue=function(submitterName,formName){return submitter&&submitter.hasAttribute(submitterName)?submitter.getAttribute(submitterName):form.getAttribute(formName);};if(STRING(formValue("formmethod","method")||"").trim().toLowerCase()==="dialog"||!targetsThisFrame(formValue("formtarget","target")))return;var destination=parseUrl(formValue("formaction","action")||LOCATION.href);if(destination!==null&&destination.protocol==="javascript:")return;APPLY(PREVENT,submitEvent,[]);});var WAIT_HOSTS={"ajax.googleapis.com":"google_libraries","cdn.jsdelivr.net":"jsdelivr","cdn.tailwindcss.com":"tailwind","cdnjs.cloudflare.com":"cdnjs","code.jquery.com":"jquery","esm.sh":"esm_sh","fastly.jsdelivr.net":"jsdelivr","fonts.googleapis.com":"google_fonts","fonts.gstatic.com":"google_fonts","kit.fontawesome.com":"fontawesome","unpkg.com":"unpkg","use.fontawesome.com":"fontawesome"};var HAS_OWN=Object.prototype.hasOwnProperty;var WAITING=[];var WAIT_STATE="";var WAIT_REPORTS=0;var MUTATION_OBSERVER=window.MutationObserver;var waitHost=function(element){var url=parseUrl(element.getAttribute("src")||element.getAttribute("href"));return url!==null&&APPLY(HAS_OWN,WAIT_HOSTS,[url.hostname])?WAIT_HOSTS[url.hostname]:"other";};var blocksParse=function(node){if(!node||node.nodeType!==1)return false;if(node.nodeName==="SCRIPT"){var scriptType=STRING(node.type).trim().toLowerCase();return node.hasAttribute("src")&&!node.async&&!node.defer&&(scriptType===""||scriptType.indexOf("javascript")!==-1||scriptType.indexOf("ecmascript")!==-1);}var rel=STRING(node.rel).toLowerCase().split(/\s+/);return node.nodeName==="LINK"&&node.hasAttribute("href")&&rel.includes("stylesheet")&&!rel.includes("alternate");};var postWaiting=function(){if(POST===null||WAIT_REPORTS>=64)return;WAIT_REPORTS+=1;POST({type:"cvm-bridge:document-waiting",bridgeToken:TOKEN,waiting:WAIT_STATE});};var reportWaiting=function(){var waiting=null;for(var waitIndex=0;waitIndex<WAITING.length&&waiting===null;waitIndex+=1)if(WAITING[waitIndex].nodeName==="SCRIPT")waiting=WAITING[waitIndex];if(waiting===null&&WAITING.length>0)waiting=WAITING[0];var state=waiting===null?"none":(waiting.nodeName==="SCRIPT"?"script":"stylesheet")+":"+waitHost(waiting);if(state===WAIT_STATE)return;WAIT_STATE=state;postWaiting();};var settleWaiting=function(settleEvent){var settled=WAITING.indexOf(settleEvent.target);if(settled===-1)return;WAITING.splice(settled,1);reportWaiting();};var DOCUMENT_ADD=document.addEventListener.bind(document);DOCUMENT_ADD("load",settleWaiting,true);DOCUMENT_ADD("error",settleWaiting,true);if(typeof MUTATION_OBSERVER==="function"){var WAIT_OBSERVER=new MUTATION_OBSERVER(function(records){if(document.readyState!=="loading")return;for(var recordIndex=0;recordIndex<records.length;recordIndex+=1){var added=records[recordIndex].addedNodes;for(var addedIndex=0;addedIndex<added.length;addedIndex+=1)if(blocksParse(added[addedIndex]))WAITING.push(added[addedIndex]);}reportWaiting();});WAIT_OBSERVER.observe(document,{childList:true,subtree:true});ADD("DOMContentLoaded",function(){WAIT_OBSERVER.disconnect();WAITING.length=0;reportWaiting();},{once:true});}ADD("message",function(messageEvent){var data=messageEvent.data;if(messageEvent.source!==parent||!data||typeof data!=="object"||data.bridgeToken!==TOKEN)return;if(data.type==="cvm-inner:install-bridge"&&PORT===null){APPLY(STOP,messageEvent,[]);var bridgePort=messageEvent.ports&&messageEvent.ports[0];if(!bridgePort)return;PORT=bridgePort;POST=PORT.postMessage.bind(PORT);CLOSE=PORT.close;for(var pendingIndex=0;pendingIndex<PENDING.length;pendingIndex+=1)POST(PENDING[pendingIndex]);PENDING.length=0;if(WAIT_STATE!=="")postWaiting();PORT.onmessage=function(portEvent){var portData=portEvent.data;if(!portData||typeof portData!=="object"||portData.bridgeToken!==TOKEN)return;if(portData.type!=="cvm-bridge:init-port"||typeof portData.id!=="string")return;var tunnel=portEvent.ports&&portEvent.ports[0];if(!tunnel){reply({type:"cvm-bridge:tunnel-failed",id:portData.id,message:"Missing tunnel port"});return;}var consumed=false;var receiverEvent=new MESSAGE_EVENT("message",{data:{type:"bundle:init-port"},source:null});DEFINE(receiverEvent,"ports",{get:function(){consumed=true;DELIVERY_CONSUMED=true;APPLY(STOP,receiverEvent,[]);return [tunnel];}});try{DELIVERY_EVENT=receiverEvent;DELIVERY_CONSUMED=false;DELIVERY_FAILED=false;DELIVERY_ERROR=undefined;DISPATCH(receiverEvent);DELIVERY_EVENT=null;if(DELIVERY_FAILED)throw DELIVERY_ERROR;if(!consumed)throw new ERROR("Missing bundle tunnel receiver");reply({type:"cvm-bridge:tunnel-ready",id:portData.id});}catch(err){DELIVERY_EVENT=null;try{APPLY(CLOSE,tunnel,[]);}catch{}var errorMessage;try{errorMessage=err&&typeof err==="object"&&typeof err.message==="string"?err.message:STRING(err);}catch{errorMessage="Bundle tunnel receiver failed";}reply({type:"cvm-bridge:tunnel-failed",id:portData.id,message:errorMessage});}};PORT.start();if(document.readyState==="loading")ADD("DOMContentLoaded",reportParsed,{once:true});else reportParsed();if(document.readyState==="complete")reportLoaded();else ADD("load",reportLoaded,{once:true});return;}if(data.type!=="cvm-bridge:confirm-document"||PORT===null||typeof data.id!=="string")return;reply({type:"cvm-bridge:document-confirmed",id:data.id});});ADD("error",function(errorEvent){if(DELIVERY_EVENT===null||!DELIVERY_CONSUMED)return;DELIVERY_FAILED=true;DELIVERY_ERROR=errorEvent.error||new ERROR(errorEvent.message||"Bundle tunnel receiver failed");APPLY(PREVENT,errorEvent,[]);},{capture:true});parent.postMessage({type:"cvm-inner:document-ready",bridgeToken:TOKEN},"*");})();</script><style>html img,html video,html canvas{height:revert-layer}@layer base{:where(button,[role=button],[role=tab],[role=menuitem],[role=option],[role=switch],[role=checkbox],[role=radio],a[href],summary,select,input:is([type=checkbox],[type=radio],[type=file],[type=range],[type=color],[type=submit],[type=button],[type=reset])){cursor:pointer}:where(:disabled,[aria-disabled=true]){cursor:not-allowed}@media (hover:hover){:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:hover:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent),color-mix(in srgb,currentColor 9%,transparent))}}:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:active:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 16%,transparent),color-mix(in srgb,currentColor 16%,transparent))}:where(:focus-visible){outline:2px solid var(--space-accent,var(--accent,Highlight));outline-offset:2px}:where(body){overflow-wrap:break-word}}</style>
+<html lang="ja" data-hatch-color-scheme="dark" data-hatch-accent="blue"><head><script data-hatch-cvm-opaque-url-compat="" nonce="">(function(){var WINDOW=window;var HREF=WINDOW.location&&WINDOW.location.href;if(typeof HREF!=="string"||HREF.indexOf("blob:null/")!==0)return;var NATIVE_URL=WINDOW.URL;var NATIVE_REFLECT=WINDOW.Reflect;var SYNTHETIC_ORIGIN="https://hatch-cvm.invalid";WINDOW.URL=new Proxy(NATIVE_URL,{construct:function(target,args){if(args.length>1){var base=args[1];var baseValue=typeof base==="string"?base:base&&typeof base.href==="string"?base.href:String(base);if(baseValue.indexOf("null/")===0){var syntheticBase=new NATIVE_URL(SYNTHETIC_ORIGIN+"/"+baseValue.slice(5));var resolved=new NATIVE_URL(args[0],syntheticBase);return {href:"null"+resolved.pathname+resolved.search+resolved.hash};}}return NATIVE_REFLECT.construct(target,args);}});})();</script><script data-hatch-cvm-storage="" nonce="">try{(function(){var APPLY=Reflect.apply;var GET=Reflect.get;var HAS=Object.prototype.hasOwnProperty;var ERROR=window.DOMException;var PROTO=window.Storage?window.Storage.prototype:Object.prototype;var make=function(){var data=new Map();var used=0;var write=function(key,value){key=String(key);value=String(value);var next=used+key.length+value.length-(data.has(key)?key.length+data.get(key).length:0);if(next>5000000)throw new ERROR("The quota has been exceeded.","QuotaExceededError");data.set(key,value);used=next;};var erase=function(key){key=String(key);if(!data.has(key))return;used-=key.length+data.get(key).length;data.delete(key);};var api={getItem:function(key){key=String(key);return data.has(key)?data.get(key):null;},setItem:function(key,value){write(key,value);},removeItem:function(key){erase(key);},clear:function(){data.clear();used=0;},key:function(index){var keys=Array.from(data.keys());index=Number(index);return index>=0&&index<keys.length?keys[index]:null;}};var target=Object.create(PROTO);var member=function(name){return name==="length"||APPLY(HAS,api,[name])||name in target;};return new Proxy(target,{get:function(_,name){if(name==="length")return data.size;if(typeof name==="string"&&APPLY(HAS,api,[name]))return api[name];if(typeof name!=="string"||name in target)return GET(target,name);return data.has(name)?data.get(name):undefined;},set:function(_,name,value){if(typeof name==="string"&&!member(name))write(name,value);return true;},has:function(_,name){return member(name)||(typeof name==="string"&&data.has(name));},deleteProperty:function(_,name){if(typeof name==="string")erase(name);return true;},ownKeys:function(){return Array.from(data.keys());},getOwnPropertyDescriptor:function(_,name){return typeof name==="string"&&data.has(name)?{value:data.get(name),writable:true,enumerable:true,configurable:true}:undefined;}});};var install=function(name){try{void window[name];return;}catch{}var storage=make();Object.defineProperty(window,name,{configurable:true,enumerable:true,get:function(){return storage;}});};install("localStorage");install("sessionStorage");})();}catch{}</script><script data-hatch-cvm-bridge="" nonce="">(function(){var TOKEN="796f3ad4-59fa-4fd5-8302-1a492d3fc408";var PORT=null;var POST=null;var CLOSE=null;var RECEIVERS=new WeakMap();var ADD=window.addEventListener.bind(window);var REMOVE=window.removeEventListener.bind(window);var DISPATCH=window.dispatchEvent.bind(window);var APPLY=Reflect.apply;var WEAK_GET=WeakMap.prototype.get;var WEAK_SET=WeakMap.prototype.set;var STOP=window.Event.prototype.stopImmediatePropagation;var PREVENT=window.Event.prototype.preventDefault;var ASSIGN=Object.assign;var DEFINE=Object.defineProperty;var ERROR=Error;var STRING=String;var MESSAGE_EVENT=window.MessageEvent;var SIGNALS=Object.create(null);var SIGNAL_COUNT=0;var CONSOLE_ROWS=0;var CONSOLE_COUNTS=Object.create(null);var PENDING=[];var DELIVERY_EVENT=null;var DELIVERY_CONSUMED=false;var DELIVERY_FAILED=false;var DELIVERY_ERROR;var receiver=function(listener){var wrapped=APPLY(WEAK_GET,RECEIVERS,[listener]);if(wrapped)return wrapped;wrapped=function(event){try{if(typeof listener==="function")return APPLY(listener,window,[event]);if(listener&&typeof listener.handleEvent==="function")return listener.handleEvent(event);}catch(listenerError){if(event!==DELIVERY_EVENT)throw listenerError;if(DELIVERY_CONSUMED){DELIVERY_FAILED=true;DELIVERY_ERROR=listenerError;}}};APPLY(WEAK_SET,RECEIVERS,[listener,wrapped]);return wrapped;};window.addEventListener=function(type,listener,options){if(type!=="message"||listener==null)return ADD(type,listener,options);return ADD(type,receiver(listener),options);};window.removeEventListener=function(type,listener,options){if(type!=="message"||listener==null)return REMOVE(type,listener,options);var wrapped=APPLY(WEAK_GET,RECEIVERS,[listener]);return REMOVE(type,wrapped||listener,options);};var reply=function(data){var message=ASSIGN({bridgeToken:TOKEN},data);if(POST!==null){POST(message);return;}if(PENDING.length<14)PENDING.push(message);};var reportSignal=function(signal,resourceKind,consoleErrorKind,consoleErrorCount){var key=signal==="console_error"?signal+":"+consoleErrorKind+":"+consoleErrorCount:signal;if(SIGNAL_COUNT>=12||SIGNALS[key]||(signal==="console_error"&&CONSOLE_ROWS>=8))return;SIGNALS[key]=true;SIGNAL_COUNT+=1;if(signal==="console_error")CONSOLE_ROWS+=1;var message={type:"cvm-bridge:runtime-signal",protocol:1,signal:signal};if(resourceKind)message.resourceKind=resourceKind;if(consoleErrorKind){message.consoleErrorKind=consoleErrorKind;message.consoleErrorCount=consoleErrorCount;}reply(message);};var consoleKind=function(args){if(args.length===0)return "no_arguments";var kind=typeof args[0];if(kind==="string"||kind==="object"||kind==="function")return kind;if(kind==="number"||kind==="boolean"||kind==="bigint"||kind==="symbol"||kind==="undefined")return "primitive";return "other";};var CONSOLE=window.console;var CONSOLE_ERROR=CONSOLE&&CONSOLE.error;if(typeof CONSOLE_ERROR==="function"){try{CONSOLE.error=function(){try{var kind=consoleKind(arguments);var count=(CONSOLE_COUNTS[kind]||0)+1;CONSOLE_COUNTS[kind]=count;if(count===1||count===2||count===4||count===8||count===16||count===32)reportSignal("console_error",null,kind,count);}catch{}return APPLY(CONSOLE_ERROR,CONSOLE,arguments);};}catch{}}var resourceKind=function(target){var tag=target&&target.nodeName;if(tag==="SCRIPT")return "script";if(tag==="LINK")return target.rel&&STRING(target.rel).toLowerCase().split(/\s+/).includes("stylesheet")?"stylesheet":"other";if(tag==="IMG")return "image";if(tag==="AUDIO"||tag==="VIDEO"||tag==="SOURCE"||tag==="TRACK")return "media";if(tag==="IFRAME"||tag==="FRAME")return "frame";return "other";};var reportParsed=function(){reply({type:"cvm-bridge:document-loaded"});};var reportLoaded=function(){reportSignal("document_loaded");};ADD("pagehide",function(){reply({type:"cvm-bridge:document-unloading"});},{capture:true,once:true});ADD("error",function(runtimeErrorEvent){var target=runtimeErrorEvent.target;if(target&&target!==window&&target!==document)reportSignal("resource_load_error",resourceKind(target));else reportSignal("uncaught_exception");},true);ADD("unhandledrejection",function(){reportSignal("unhandled_rejection");});var SHD_POST=(function(){var send=parent.postMessage.bind(parent);return function(m){send(m,"*");};})();var SHD_ROWS=0;var SHD_SEEN=Object.create(null);var SHD_TYPES=["AbortError","AggregateError","DataCloneError","Error","EvalError","HierarchyRequestError","IndexSizeError","InvalidAccessError","InvalidCharacterError","InvalidStateError","NetworkError","NotAllowedError","NotFoundError","NotReadableError","NotSupportedError","QuotaExceededError","RangeError","ReferenceError","SecurityError","SyntaxError","TimeoutError","TypeError","URIError"];var SHD_ERROR=Error;var shdType=function(value){try{var name=value&&typeof value==="object"?value.name:undefined;if(typeof name==="string"&&SHD_TYPES.indexOf(name)!==-1)return name;return value instanceof SHD_ERROR?"CustomError":"NonError";}catch(typeError){return "NonError";}};var shdReport=function(kind,value){var errorType=shdType(value);var key=kind+":"+errorType;if(SHD_ROWS>=20||SHD_SEEN[key])return;SHD_SEEN[key]=true;SHD_ROWS+=1;SHD_POST({type:"hatch:space:html-error",protocol:1,errorCode:"internal_error",errorType:errorType});};ADD("error",function(errorEvent){var target=errorEvent.target;if(target&&target.nodeType===1)return;shdReport("uncaught",errorEvent.error);},true);ADD("unhandledrejection",function(rejectionEvent){shdReport("rejection",rejectionEvent.reason);});ADD("message",function(checkEvent){var data=checkEvent.data;if(checkEvent.source!==parent||!data||typeof data!=="object"||data.type!=="hatch:space:blank-check"||data.protocol!==1||typeof data.nonce!=="string"||data.nonce.length!==36)return;var blank;try{blank=(() => { const b = document.body; if (!b) return true; if ((b.innerText || '').trim().length > 0) return false; for (const el of b.querySelectorAll('img,svg,canvas,video,iframe,input,button')) { const r = el.getBoundingClientRect(); if (r.width * r.height > 0) return false; } return true; })();}catch(blankError){return;}SHD_POST({type:"hatch:space:blank-result",protocol:1,nonce:data.nonce,blank:blank===true});},true);SHD_POST({type:"hatch:space:document-start",protocol:1});try{(function(ADD){var APPLY=Reflect.apply;var CONSTRUCT=Reflect.construct;var LISTEN=EventTarget.prototype.addEventListener;var ABORT=window.DOMException;var ELEMENT=window.HTMLMediaElement;var MEDIA=ELEMENT&&ELEMENT.prototype;var PLAY=MEDIA&&MEDIA.play;var PAUSE=MEDIA&&MEDIA.pause;var CONTEXT=window.AudioContext||window.webkitAudioContext;var RESUME=CONTEXT&&CONTEXT.prototype.resume;var SUSPEND=CONTEXT&&CONTEXT.prototype.suspend;var HELD=false;var PLAYING=new Set();var CONTEXTS=new Set();var RESTART=new Set();var WAITING=[];var quiet=function(result){if(result&&typeof result.catch==="function")result.catch(function(){});};var wait=function(target,start){return new Promise(function(resolve,reject){WAITING.push({target:target,start:start,resolve:resolve,reject:reject});});};var cancel=function(target){RESTART.delete(target);for(var i=WAITING.length-1;i>=0;i-=1)if(WAITING[i].target===target){var waiting=WAITING.splice(i,1)[0];waiting.reject(new ABORT("The request was interrupted.","AbortError"));}};var pauseMedia=function(media){if(media.paused||media.ended)return;RESTART.add(media);APPLY(PAUSE,media,[]);};var suspendContext=function(context){if(context.state==="closed")return;RESTART.add(context);quiet(APPLY(SUSPEND,context,[]));};if(typeof PLAY==="function"&&typeof PAUSE==="function"){var onStop=function(){if(this.paused||this.ended)PLAYING.delete(this);};var onEmptied=function(){PLAYING.delete(this);RESTART.delete(this);};var watch=function(media){APPLY(LISTEN,media,["play",onPlay]);APPLY(LISTEN,media,["pause",onStop]);APPLY(LISTEN,media,["ended",onStop]);APPLY(LISTEN,media,["emptied",onEmptied]);};var onPlay=function(playEvent){var media=playEvent.target;if(!(media instanceof ELEMENT))return;watch(media);PLAYING.add(media);if(HELD)pauseMedia(media);};ADD("play",onPlay,true);MEDIA.play=function(){var media=this;if(media instanceof ELEMENT){watch(media);if(HELD)return wait(media,function(){return APPLY(PLAY,media,[]);});}return APPLY(PLAY,media,arguments);};MEDIA.pause=function(){cancel(this);return APPLY(PAUSE,this,arguments);};}if(typeof CONTEXT==="function"&&typeof RESUME==="function"&&typeof SUSPEND==="function"){var onState=function(){if(this.state==="closed"){CONTEXTS.delete(this);RESTART.delete(this);}else if(HELD&&this.state==="running")suspendContext(this);};var TRACKED=new Proxy(CONTEXT,{construct:function(target,args,newTarget){var context=CONSTRUCT(target,args,newTarget);CONTEXTS.add(context);APPLY(LISTEN,context,["statechange",onState]);if(HELD)suspendContext(context);return context;}});if(window.AudioContext===CONTEXT)window.AudioContext=TRACKED;if(window.webkitAudioContext===CONTEXT)window.webkitAudioContext=TRACKED;CONTEXT.prototype.resume=function(){var context=this;if(HELD&&CONTEXTS.has(context))return wait(context,function(){return APPLY(RESUME,context,[]);});return APPLY(RESUME,context,arguments);};CONTEXT.prototype.suspend=function(){cancel(this);return APPLY(SUSPEND,this,arguments);};}var hold=function(){if(HELD)return;HELD=true;PLAYING.forEach(function(media){try{pauseMedia(media);}catch{}});PLAYING.clear();CONTEXTS.forEach(function(context){try{if(context.state==="running")suspendContext(context);}catch{}});};var release=function(){if(!HELD)return;HELD=false;var restart=RESTART;RESTART=new Set();var waiting=WAITING;WAITING=[];restart.forEach(function(target){try{if(CONTEXTS.has(target))quiet(APPLY(RESUME,target,[]));else if(target.paused&&!target.ended)quiet(APPLY(PLAY,target,[]));}catch{}});for(var i=0;i<waiting.length;i+=1){var entry=waiting[i];try{entry.resolve(entry.start());}catch(startError){entry.reject(startError);}}};ADD("message",function(audioEvent){var data=audioEvent.data;if(audioEvent.source!==parent||!data||typeof data!=="object"||data.type!=="hatch:space:audio"||data.protocol!==1||typeof data.audible!=="boolean")return;if(data.audible)release();else hold();},true);})(ADD);}catch{}var LOCATION=window.location;var URL_CONSTRUCTOR=window.URL;var GET_ELEMENT_BY_ID=window.Document.prototype.getElementById;var GET_ELEMENTS_BY_TAG_NAME=window.Document.prototype.getElementsByTagName;var scrollToFragment=function(fragment){if(!fragment)return;var decoded=fragment;try{decoded=decodeURIComponent(fragment);}catch{}var target=APPLY(GET_ELEMENT_BY_ID,document,[fragment])||APPLY(GET_ELEMENT_BY_ID,document,[decoded]);if(!target){var anchors=APPLY(GET_ELEMENTS_BY_TAG_NAME,document,["a"]);for(var anchorIndex=0;anchorIndex<anchors.length&&!target;anchorIndex+=1){var anchorName=anchors[anchorIndex].getAttribute("name");if(anchorName===fragment||anchorName===decoded)target=anchors[anchorIndex];}}if(target){if(typeof target.scrollIntoView==="function")target.scrollIntoView();}else if(decoded.toLowerCase()==="top")window.scrollTo(0,0);};var parseUrl=function(value){if(typeof value!=="string")return null;try{return new URL_CONSTRUCTOR(value,document.baseURI);}catch{return null;}};var withoutFragment=function(href){var hashIndex=href.indexOf("#");return hashIndex===-1?href:href.slice(0,hashIndex);};var targetsThisFrame=function(target){if(target===null){var base=document.querySelector("base[target]");target=base?base.getAttribute("target"):"";}target=STRING(target).trim().toLowerCase();return target===""||target==="_self";};var OPEN_SPACE_LINK=(function(){var SCOPE={"sourceSlug":"burotukuzu-mili-teturu","sourceOrigin":"https://muse.ai","appOrigin":"https://muse.ai","allowRelative":true};var RESOLVE=function r(e,t){if(0===e.length||e.length>2048||/[\s\\\u0000-\u001f\u007f]/.test(e)||e.startsWith("#"))return null;let r=e;if(/^https?:\/\//i.test(e)){let n=/^[Hh][Tt][Tt][Pp][Ss]:\/\/[^/?#@]+\/s\/([a-z0-9-]{1,200})\/([A-Za-z0-9_-]{43})$/.exec(e);if(null!=n&&null!=n[1]&&null!=n[2])return{kind:"share",shortcode:n[1],shareKey:n[2]};let a=/^(https?:\/\/[^/?#]+)(\/[^#]*)?(#.*)?$/i.exec(e);if(null==a||null==a[1])return null;try{let e=new URL(a[1]);if(""!==e.username||""!==e.password||e.origin!==t.sourceOrigin&&e.origin!==t.appOrigin)return null}catch{return null}r=(a[2]??"/")+(a[3]??"")}else t.allowRelative&&/^\.\.\/[A-Za-z0-9]/.test(e)&&(r=`/spaces/v2/${e.slice(3)}`);let n=/^\/(?:spaces\/v2|space|library\/artifacts)\/([A-Za-z0-9][A-Za-z0-9_-]{0,127})\/?([?#].*)?$/.exec(r);return null==n||null==n[1]||n[1]===t.sourceSlug?null:null!=n[2]?{kind:"unsupported"}:{kind:"space",slug:n[1]}};var POST=parent.postMessage.bind(parent);var PREVENT=Event.prototype.preventDefault;var ADD=window.addEventListener.bind(window);var APPLY=Reflect.apply;var GET=Element.prototype.getAttribute;var HAS=Element.prototype.hasAttribute;var PATH=Event.prototype.composedPath;var MATCHES=Element.prototype.matches;var ROOT_PATH=location.pathname;var URL_CTOR=URL;var CHANNEL=MessageChannel;var PORT_POST=MessagePort.prototype.postMessage;var PORT_CLOSE=MessagePort.prototype.close;var PORT_START=MessagePort.prototype.start;var LISTEN=EventTarget.prototype.addEventListener;var KEY=null;var PORT=null;var close=function(){if(PORT!==null){APPLY(PORT_POST,PORT,[{type:"closed"}]);APPLY(PORT_CLOSE,PORT,[]);PORT=null;}};ADD("pagehide",close,true);if(KEY!==null){var channel=new CHANNEL();PORT=channel.port1;APPLY(LISTEN,PORT,["message",function(event){if(event.data?.type==="finished")close();}]);APPLY(PORT_START,PORT,[]);POST({type:"hatch:space:link-bootstrap",protocol:1,k:KEY},"*",[channel.port2]);var cleanUrl=new URL_CTOR(location.href);cleanUrl.searchParams.delete("__hatch_space_link_key");history.replaceState(history.state,"",cleanUrl.href);}if(!SCOPE.sourceOrigin)SCOPE.sourceOrigin=location.origin;ADD("message",function(event){if(!event.isTrusted||event.source!==parent)return;var data=event.data;if(!data||data.protocol!==1)return;if(KEY!==null&&data.type==="hatch:space:link-host-ready"){SCOPE.appOrigin=event.origin;return;}if(data.type!=="hatch:space:confirm-open"||PORT===null||data.id!==KEY||event.origin!==SCOPE.appOrigin||typeof data.challenge!=="string"||data.challenge.length!==36)return;APPLY(PORT_POST,PORT,[{type:"confirmed",challenge:data.challenge}]);});return function(event){if(!event.isTrusted||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||!navigator.userActivation?.isActive)return false;var path=APPLY(PATH,event,[]);var link=null;for(var i=0;i<path.length;i+=1){var node=path[i];if(!(node instanceof Element))continue;if(APPLY(MATCHES,node,['[inert],[disabled],[aria-disabled="true"]']))return false;if(link===null&&APPLY(MATCHES,node,["a,area"]))link=node;}if(link===null||APPLY(HAS,link,["download"]))return false;var target=APPLY(GET,link,["target"]);if(target===null){var base=document.querySelector("base[target]");target=base?APPLY(GET,base,["target"]):"";}if(!["","_self","_top","_parent","_blank"].includes((target||"").toLowerCase()))return false;var href=APPLY(GET,link,["href"])??APPLY(GET,link,["xlink:href"]);var relative=SCOPE.allowRelative&&location.pathname===ROOT_PATH;var hrefBase=document.querySelector("base[href]");if(hrefBase){try{var baseUrl=new URL_CTOR(APPLY(GET,hrefBase,["href"]),location.href);relative=relative&&!baseUrl.search&&!baseUrl.hash&&((baseUrl.origin===SCOPE.sourceOrigin&&baseUrl.pathname===ROOT_PATH)||(baseUrl.origin===SCOPE.appOrigin&&baseUrl.pathname==="/spaces/v2/"+SCOPE.sourceSlug+"/"));}catch{relative=false;}}if(typeof href!=="string")return false;var destination=RESOLVE(href,{...SCOPE,allowRelative:relative});if(destination===null||(destination.kind==="share"&&(KEY!==null||(target||"").toLowerCase()==="_blank")))return false;APPLY(PREVENT,event,[]);POST({type:"hatch:space:open",protocol:1,href:href},"*");return true;};})();var guardClick=function(clickEvent){if(OPEN_SPACE_LINK(clickEvent))return;if(clickEvent.defaultPrevented||clickEvent.button!==0||clickEvent.metaKey||clickEvent.ctrlKey||clickEvent.shiftKey||clickEvent.altKey)return;var path=clickEvent.composedPath();var link=null;for(var pathIndex=0;pathIndex<path.length&&link===null;pathIndex+=1){var node=path[pathIndex];if(node&&typeof node.matches==="function"&&node.matches("a,area"))link=node;}if(link===null||!(link.hasAttribute("href")||link.hasAttribute("xlink:href"))||link.hasAttribute("download")||!targetsThisFrame(link.getAttribute("target")))return;var href=link.href;if(typeof href!=="string")href=href&&href.baseVal;var destination=parseUrl(href);if(destination!==null&&destination.protocol==="javascript:")return;APPLY(PREVENT,clickEvent,[]);if(destination!==null&&destination.href.indexOf("#")!==-1&&withoutFragment(destination.href)===withoutFragment(LOCATION.href))scrollToFragment(destination.hash.slice(1));};ADD("click",function(event){if(!event.isTrusted)guardClick(event);});(function(){var ADD=EventTarget.prototype.addEventListener;var REMOVE=EventTarget.prototype.removeEventListener;var APPLY=Reflect.apply;var PATH=Event.prototype.composedPath;var STOPPED=Object.getOwnPropertyDescriptor(Event.prototype,"cancelBubble").get;var PENDING=null;var TARGETS=[];var clear=function(){PENDING=null;var targets=TARGETS;TARGETS=[];for(var i=0;i<targets.length;i+=1)APPLY(REMOVE,targets[i],["click",finish]);};var finish=function(event){if(event!==PENDING)return;if(this!==window&&!APPLY(STOPPED,event,[]))return;clear();guardClick(event);};APPLY(ADD,window,["pagehide",clear,true]);APPLY(ADD,window,["click",function(event){if(!event.isTrusted)return;clear();var path=APPLY(PATH,event,[]);PENDING=event;TARGETS=path;try{for(var i=0;i<path.length;i+=1)APPLY(ADD,path[i],["click",finish]);}catch(error){clear();throw error;}},true]);})();ADD("submit",function(submitEvent){var form=submitEvent.target;var submitter=submitEvent.submitter;if(submitEvent.defaultPrevented||!form||form.nodeName!=="FORM")return;var formValue=function(submitterName,formName){return submitter&&submitter.hasAttribute(submitterName)?submitter.getAttribute(submitterName):form.getAttribute(formName);};if(STRING(formValue("formmethod","method")||"").trim().toLowerCase()==="dialog"||!targetsThisFrame(formValue("formtarget","target")))return;var destination=parseUrl(formValue("formaction","action")||LOCATION.href);if(destination!==null&&destination.protocol==="javascript:")return;APPLY(PREVENT,submitEvent,[]);});var WAIT_HOSTS={"ajax.googleapis.com":"google_libraries","cdn.jsdelivr.net":"jsdelivr","cdn.tailwindcss.com":"tailwind","cdnjs.cloudflare.com":"cdnjs","code.jquery.com":"jquery","esm.sh":"esm_sh","fastly.jsdelivr.net":"jsdelivr","fonts.googleapis.com":"google_fonts","fonts.gstatic.com":"google_fonts","kit.fontawesome.com":"fontawesome","unpkg.com":"unpkg","use.fontawesome.com":"fontawesome"};var HAS_OWN=Object.prototype.hasOwnProperty;var WAITING=[];var WAIT_STATE="";var WAIT_REPORTS=0;var MUTATION_OBSERVER=window.MutationObserver;var waitHost=function(element){var url=parseUrl(element.getAttribute("src")||element.getAttribute("href"));return url!==null&&APPLY(HAS_OWN,WAIT_HOSTS,[url.hostname])?WAIT_HOSTS[url.hostname]:"other";};var blocksParse=function(node){if(!node||node.nodeType!==1)return false;if(node.nodeName==="SCRIPT"){var scriptType=STRING(node.type).trim().toLowerCase();return node.hasAttribute("src")&&!node.async&&!node.defer&&(scriptType===""||scriptType.indexOf("javascript")!==-1||scriptType.indexOf("ecmascript")!==-1);}var rel=STRING(node.rel).toLowerCase().split(/\s+/);return node.nodeName==="LINK"&&node.hasAttribute("href")&&rel.includes("stylesheet")&&!rel.includes("alternate");};var postWaiting=function(){if(POST===null||WAIT_REPORTS>=64)return;WAIT_REPORTS+=1;POST({type:"cvm-bridge:document-waiting",bridgeToken:TOKEN,waiting:WAIT_STATE});};var reportWaiting=function(){var waiting=null;for(var waitIndex=0;waitIndex<WAITING.length&&waiting===null;waitIndex+=1)if(WAITING[waitIndex].nodeName==="SCRIPT")waiting=WAITING[waitIndex];if(waiting===null&&WAITING.length>0)waiting=WAITING[0];var state=waiting===null?"none":(waiting.nodeName==="SCRIPT"?"script":"stylesheet")+":"+waitHost(waiting);if(state===WAIT_STATE)return;WAIT_STATE=state;postWaiting();};var settleWaiting=function(settleEvent){var settled=WAITING.indexOf(settleEvent.target);if(settled===-1)return;WAITING.splice(settled,1);reportWaiting();};var DOCUMENT_ADD=document.addEventListener.bind(document);DOCUMENT_ADD("load",settleWaiting,true);DOCUMENT_ADD("error",settleWaiting,true);if(typeof MUTATION_OBSERVER==="function"){var WAIT_OBSERVER=new MUTATION_OBSERVER(function(records){if(document.readyState!=="loading")return;for(var recordIndex=0;recordIndex<records.length;recordIndex+=1){var added=records[recordIndex].addedNodes;for(var addedIndex=0;addedIndex<added.length;addedIndex+=1)if(blocksParse(added[addedIndex]))WAITING.push(added[addedIndex]);}reportWaiting();});WAIT_OBSERVER.observe(document,{childList:true,subtree:true});ADD("DOMContentLoaded",function(){WAIT_OBSERVER.disconnect();WAITING.length=0;reportWaiting();},{once:true});}ADD("message",function(messageEvent){var data=messageEvent.data;if(messageEvent.source!==parent||!data||typeof data!=="object"||data.bridgeToken!==TOKEN)return;if(data.type==="cvm-inner:install-bridge"&&PORT===null){APPLY(STOP,messageEvent,[]);var bridgePort=messageEvent.ports&&messageEvent.ports[0];if(!bridgePort)return;PORT=bridgePort;POST=PORT.postMessage.bind(PORT);CLOSE=PORT.close;for(var pendingIndex=0;pendingIndex<PENDING.length;pendingIndex+=1)POST(PENDING[pendingIndex]);PENDING.length=0;if(WAIT_STATE!=="")postWaiting();PORT.onmessage=function(portEvent){var portData=portEvent.data;if(!portData||typeof portData!=="object"||portData.bridgeToken!==TOKEN)return;if(portData.type!=="cvm-bridge:init-port"||typeof portData.id!=="string")return;var tunnel=portEvent.ports&&portEvent.ports[0];if(!tunnel){reply({type:"cvm-bridge:tunnel-failed",id:portData.id,message:"Missing tunnel port"});return;}var consumed=false;var receiverEvent=new MESSAGE_EVENT("message",{data:{type:"bundle:init-port"},source:null});DEFINE(receiverEvent,"ports",{get:function(){consumed=true;DELIVERY_CONSUMED=true;APPLY(STOP,receiverEvent,[]);return [tunnel];}});try{DELIVERY_EVENT=receiverEvent;DELIVERY_CONSUMED=false;DELIVERY_FAILED=false;DELIVERY_ERROR=undefined;DISPATCH(receiverEvent);DELIVERY_EVENT=null;if(DELIVERY_FAILED)throw DELIVERY_ERROR;if(!consumed)throw new ERROR("Missing bundle tunnel receiver");reply({type:"cvm-bridge:tunnel-ready",id:portData.id});}catch(err){DELIVERY_EVENT=null;try{APPLY(CLOSE,tunnel,[]);}catch{}var errorMessage;try{errorMessage=err&&typeof err==="object"&&typeof err.message==="string"?err.message:STRING(err);}catch{errorMessage="Bundle tunnel receiver failed";}reply({type:"cvm-bridge:tunnel-failed",id:portData.id,message:errorMessage});}};PORT.start();if(document.readyState==="loading")ADD("DOMContentLoaded",reportParsed,{once:true});else reportParsed();if(document.readyState==="complete")reportLoaded();else ADD("load",reportLoaded,{once:true});return;}if(data.type!=="cvm-bridge:confirm-document"||PORT===null||typeof data.id!=="string")return;reply({type:"cvm-bridge:document-confirmed",id:data.id});});ADD("error",function(errorEvent){if(DELIVERY_EVENT===null||!DELIVERY_CONSUMED)return;DELIVERY_FAILED=true;DELIVERY_ERROR=errorEvent.error||new ERROR(errorEvent.message||"Bundle tunnel receiver failed");APPLY(PREVENT,errorEvent,[]);},{capture:true});parent.postMessage({type:"cvm-inner:document-ready",bridgeToken:TOKEN},"*");})();</script><style>html img,html video,html canvas{height:revert-layer}@layer base{:where(button,[role=button],[role=tab],[role=menuitem],[role=option],[role=switch],[role=checkbox],[role=radio],a[href],summary,select,input:is([type=checkbox],[type=radio],[type=file],[type=range],[type=color],[type=submit],[type=button],[type=reset])){cursor:pointer}:where(:disabled,[aria-disabled=true]){cursor:not-allowed}@media (hover:hover){:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:hover:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent),color-mix(in srgb,currentColor 9%,transparent))}}:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:active:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 16%,transparent),color-mix(in srgb,currentColor 16%,transparent))}:where(:focus-visible){outline:2px solid var(--space-accent,var(--accent,Highlight));outline-offset:2px}:where(body){overflow-wrap:break-word}}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -635,6 +635,89 @@
   .fp .wh-done .wh-goods{font-weight:900;color:var(--amber)}
   .fp .wh-reset{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid #8a93a5;background:transparent;color:#c8cfdb;font-weight:900;font-size:13.5px;cursor:pointer}
   .fp .wh-empty{color:#bfe3ff;font-size:14px}
+  /* 実行委員募集フォーム（プレビュー） */
+  .fp .recruit-form{background:rgba(0,0,0,.3);border:2px solid rgba(62,198,255,.35);padding:16px 14px;margin-bottom:16px}
+  .fp .rf-intro{font-size:14.5px;color:#e6eefc;line-height:1.7;margin:0 0 12px}
+  .fp .rf-warn{background:var(--amber);color:#000;font-weight:700;font-size:13.5px;padding:9px 12px;margin-bottom:12px}
+  .fp .rf-field{margin-bottom:12px}
+  .fp .rf-field label{display:block;font-weight:900;font-size:14px;color:#fff;margin-bottom:5px}
+  .fp .rf-req{display:inline-block;background:#ff2a2a;color:#fff;font-size:11px;font-weight:900;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
+  .fp .rf-opt{display:inline-block;background:#5a6b8a;color:#fff;font-size:11px;font-weight:900;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
+  .fp .rf-field input,.fp .rf-field select,.fp .rf-field textarea{width:100%;min-height:44px;border:2px solid var(--cyan);border-radius:10px;background:#fff;color:#14213d;padding:10px 12px;font-size:16px}
+  .fp .rf-field textarea{line-height:1.6;resize:vertical}
+  .fp .rf-field.rf-invalid input,.fp .rf-field.rf-invalid select,.fp .rf-field.rf-invalid textarea{border-color:#ff2a2a;background:#fff1f1}
+  .fp .rf-errors{background:rgba(255,42,42,.16);border:2px solid #ff2a2a;color:#ffd7d7;font-size:14px;font-weight:700;padding:10px 13px;margin-bottom:12px;line-height:1.6}
+  .fp .rf-btn{display:inline-block;min-height:44px;padding:10px 22px;border-radius:999px;border:2px solid var(--pink);background:var(--pink);color:#fff;font-weight:900;font-size:15px;cursor:pointer;text-decoration:none}
+  .fp .rf-btn:disabled{opacity:.5;cursor:wait}
+  .fp .rf-btn.sub{background:#000;border-color:var(--cyan);color:#bfe3ff}
+  .fp .rf-btn.ghost{background:transparent;border-color:#8a93a5;color:#c8cfdb}
+  .fp .rf-btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .fp .rf-summary{display:grid;gap:8px;margin:0 0 6px}
+  .fp .rf-sum-row{display:flex;gap:12px;background:rgba(0,0,0,.3);padding:9px 13px;font-size:14.5px}
+  .fp .rf-sum-row dt{flex:0 0 108px;font-weight:900;color:var(--amber)}
+  .fp .rf-sum-row dd{margin:0;color:#eef3ff;word-break:break-all}
+  .fp .rf-note{font-size:13px;color:#ffe9b0;margin:10px 0 0;line-height:1.6}
+  .fp .rf-done-box{background:var(--navy);border:3px solid var(--pink);padding:18px 14px;text-align:center}
+  .fp .rf-done-text{font-size:16.5px;font-weight:900;color:#fff;line-height:1.7;margin:0}
+  .fp .rf-fb{margin-top:14px;text-align:left;background:rgba(0,0,0,.35);padding:12px}
+  .fp .rf-fb-note{font-size:13.5px;color:#ffe9b0;font-weight:700;line-height:1.65;margin:0 0 8px}
+  .fp .rf-fb textarea{width:100%;border:2px solid var(--cyan);border-radius:10px;background:#fff;color:#14213d;padding:10px 12px;font-size:13.5px;line-height:1.6}
+  /* 実行委員専用ページ（プレビュー） */
+  .fp .staff-gate{background:rgba(0,0,0,.3);border:2px solid var(--amber);padding:16px 14px;margin-bottom:16px}
+  .fp .sg-text{font-size:14.5px;color:#e6eefc;line-height:1.7;margin:0 0 12px}
+  .fp .sg-row{display:flex;gap:8px;flex-wrap:wrap}
+  .fp .sg-row input{flex:1 1 180px;min-height:44px;border:2px solid var(--cyan);border-radius:10px;background:#fff;color:#14213d;padding:10px 12px;font-size:16px}
+  .fp .sg-btn{min-height:44px;padding:10px 26px;border-radius:999px;border:2px solid var(--pink);background:var(--pink);color:#fff;font-weight:900;font-size:15px;cursor:pointer}
+  .fp .sg-errors{background:rgba(255,42,42,.16);border:2px solid #ff2a2a;color:#ffd7d7;font-size:14px;font-weight:700;padding:9px 12px;margin-bottom:10px}
+  .fp .sg-note{font-size:12.5px;color:#8fb8d8;margin:8px 0 0}
+  .fp .sg-open-note{font-size:14px;font-weight:700;color:#8ff5bb;margin:0}
+  .fp .staff-schedule{margin-bottom:16px}
+  .fp .ss-list{display:grid;gap:8px}
+  .fp .ss-row{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;background:rgba(0,0,0,.3);padding:10px 14px;border-left:5px solid var(--amber)}
+  .fp .ss-date{font-family:"DotGothic16",monospace;color:var(--amber);font-size:15px;white-space:nowrap}
+  .fp .ss-time{font-family:"DotGothic16",monospace;color:#bfe3ff;font-size:13.5px;white-space:nowrap}
+  .fp .ss-title{font-weight:900;font-size:15.5px;color:#fff}
+  .fp .ss-meta{font-size:12.5px;color:#c9d8f2}
+  .fp .ss-dept{display:inline-block;background:var(--navy);outline:2px solid var(--cyan);color:#fff;font-size:11px;font-weight:900;padding:1px 9px;white-space:nowrap}
+  .fp .ss-empty{color:#bfe3ff;font-size:14px}
+  .fp .ss-cal{display:flex;gap:6px;flex-wrap:wrap;flex-basis:100%;margin-top:2px}
+  .fp .ss-cal-btn{display:inline-flex;align-items:center;min-height:38px;padding:5px 13px;border-radius:999px;border:2px solid var(--cyan);background:#000;color:#bfe3ff;font-weight:900;font-size:12.5px;text-decoration:none;cursor:pointer;font-family:inherit}
+  .fp .ss-cal-btn.gcal{border-color:var(--amber);color:#ffe9b0}
+  .fp .ss-allcal{margin-top:10px}
+  .fp .ss-allcal .ss-cal-btn{min-height:44px;font-size:13.5px}
+  .fp .staff-manual{margin-bottom:16px}
+  .fp .sm-dept{font-family:"Anton",sans-serif;font-style:italic;font-size:17px;color:var(--cyan);margin:14px 0 8px;transform:skewX(-6deg)}
+  .fp .sm-item{background:rgba(0,0,0,.3);padding:10px 14px;margin-bottom:8px;border-left:5px solid var(--pink)}
+  .fp .sm-link{color:#fff;font-weight:900;font-size:15px;text-decoration:none}
+  .fp .sm-link:hover{text-decoration:underline}
+  .fp .sm-desc{font-size:13px;color:#c9d8f2;margin:3px 0 0;line-height:1.6}
+  .fp .sm-frame{width:100%;height:380px;border:2px solid rgba(62,198,255,.4);background:#fff;margin:8px 0}
+  .fp .sm-frame-ph{border:2px dashed rgba(62,198,255,.5);color:#bfe3ff;font-size:13px;padding:14px;margin:8px 0;text-align:center}
+  .fp .staff-insta{margin-bottom:16px}
+  .fp .si-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  @media(max-width:520px){.fp .si-grid{grid-template-columns:1fr}}
+  .fp .si-card{display:block;background:var(--board2);color:#fff;text-decoration:none;padding-bottom:12px}
+  .fp .si-bar{height:8px;background:linear-gradient(90deg,#ffb400,#fd1fa9,#7a3ec9)}
+  .fp .si-body{padding:10px 14px 0}
+  .fp .si-brand{font-size:11px;font-weight:900;letter-spacing:.14em;color:var(--amber)}
+  .fp .si-cap{font-weight:700;font-size:14.5px;line-height:1.55;margin-top:3px}
+  .fp .si-more{font-family:"DotGothic16",monospace;color:var(--cyan);font-size:13px;margin-top:6px}
+  .fp .si-empty{color:#bfe3ff;font-size:14px}
+  .fp .staff-shift{margin-bottom:16px}
+  .fp .sf-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .fp .sf-tab{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--cyan);background:#000;color:#bfe3ff;font-weight:900;font-size:14px;cursor:pointer}
+  .fp .sf-tab.active{background:var(--pink);border-color:var(--pink);color:#fff}
+  .fp .sf-dept{font-family:"Anton",sans-serif;font-style:italic;font-size:17px;color:var(--cyan);margin:14px 0 8px;transform:skewX(-6deg)}
+  .fp .sf-day{font-weight:900;font-size:13.5px;color:var(--amber);margin:10px 0 6px}
+  .fp .sf-card{background:rgba(0,0,0,.3);padding:10px 14px;margin-bottom:8px;border-left:5px solid var(--amber)}
+  .fp .sf-top{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+  .fp .sf-time{font-family:"DotGothic16",monospace;color:var(--amber);font-size:16px;white-space:nowrap}
+  .fp .sf-person{font-weight:900;font-size:16px;color:#fff}
+  .fp .sf-place{display:inline-block;background:var(--navy);outline:2px solid var(--cyan);color:#fff;font-size:11px;font-weight:900;padding:1px 9px;white-space:nowrap}
+  .fp .sf-deptchip{display:inline-block;background:rgba(255,255,255,.14);color:#c9d8f2;font-size:11px;font-weight:700;padding:1px 8px;white-space:nowrap}
+  .fp .sf-task{font-size:14px;color:#e6eefc;margin-top:3px;line-height:1.6}
+  .fp .sf-note{font-size:12.5px;color:#c9d8f2;margin-top:2px;line-height:1.6}
+  .fp .sf-empty{color:#bfe3ff;font-size:14px}
   /* ワードハント設定（ツール側エディタ） */
   .wh-spot-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px}
   .wh-spot-row input[type="text"]{border:2px solid var(--line);border-radius:8px;padding:8px 10px;font-size:15px;background:var(--surface);color:var(--ink);min-height:40px}
@@ -1101,7 +1184,7 @@
   </section>
 
   <h2 class="sec-title">① ブロックを選ぶ（押す／ドラッグで追加）</h2>
-  <p class="lead" style="margin-bottom:10px">完成イメージ対応ブロック（白バーのヘッダー／白ドットLED＋赤カウントダウンのメイン掲示板／独立したお知らせ帯／黒板＋白枠の開催情報テーブル／野球ユニフォーム型SVGのユニフォームメニュー（背面デザイン・テンプレート5種、背番号と背ネームは別々に編集可）／黄色いALL-FANSバナー）に、イベント別ステータス（7イベント初期入り・状態を色分け）とミニ実演会専用ブロック（当日券・予約ボタンつき）を追加し、全56種類になりました。今回、横浜DeNAベイスターズの施設サイト「THE LIVE」のデザインパターン（ロゴ・写真そのものは複写せず、見せ方の型だけ）を混ぜて6ブロックが増え、全62種類になりました。共通設定で「デザインテーマ」を「THE LIVE風（暗紺×黒＋オレンジ）」に切り替えられます（生成コードの :root と全体の色使いが変わります）。新ブロックは「ポスターカルーセル・ヒーロー」（会場写真の上にポスター3枚・自動送り・LEDマーキー帯つき）、「巨大アウトライン見出し」（輪郭だけの大きな文字）、「本日＋日程 横スクロール」（企画データ連動）、「お知らせ行リスト」「ニュース3列カード」、「協賛帯（白背景ロゴ帯）」です。あわせて、ページごとに右下固定のフローティングボタンを出せるようになり、ヘッダーにはスティッキー（上部固定）と☰ボタンのドロップダウンメニュー（プレビューでも実際に開閉します）が入りました。第5弾で「企画管理」（上のプロジェクト欄）が加わり、企画データはイベント別ステータス／ミニ実演会／企画カード系／新しい「企画一覧（検索・絞り込み）」ブロックと連動します。企画一覧は公開ページでも検索・カテゴリー絞り込みが実際に動きます。第6弾では「校内マップ（ピン連動）」ブロックが加わりました。公式マップ画像の上にピンを置いて（タップで追加・ドラッグで移動）企画データや施設と連動でき、公開ページではピンを押すと企画の詳細ポップアップが出て、カテゴリー別の表示切替と拡大・縮小も実際に動きます。ピンはブロックごとに独立して保存されるので、健志台用・世田谷用など複数のマップが置けます。第8弾で「ビジュアル編集」モードが加わりました。上のプレビューで「ビジュアル編集」に切り替えると、プレビュー上の要素をクリックして選び、そのまま並べ替え・複製・ロック・非表示・前面／背面への移動ができ、ページ背景もキャンバスから色・画像を変更できます。新しい「自由配置エリア」ブロックでは、テキスト・画像・図形・ボタンを絶対配置で自由に置けて、ドラッグ移動・リサイズ・回転・数値指定ができます（生成コードは relative コンテナ内の absolute 配置で出ます）。「ページ全体」のプリセットで「HOME（完成イメージ）」を選ぶと、この並びと初期値で一括生成できます（背景は日体大ブルー #003893）。テキストは「タイトル／大見出し／小見出し／テキスト（本文）」の階層名で分かれていて、それぞれ個別にカスタムできます。フォントは一覧リストで各フォント自体の字形で表示され、先頭に「LED・電光掲示板」カテゴリーが常設されています。画像はファイルを選ぶとその場でプレビューに出ます。今回、「ワードハント」ブロック（全63種類）とプロジェクト欄の「ワードハント設定」（キーワード・スポット・グッズ名・QRコード印刷シート）、HOME向けの「バックスクリーン（一体化）」設定（ページ管理内）が加わりました。ワードハントは、スポットのQRコードを読み取ると文字が来場者のブラウザに記録され、全部集めると完成画面が出ます。</p>
+  <p class="lead" style="margin-bottom:10px">完成イメージ対応ブロック（白バーのヘッダー／白ドットLED＋赤カウントダウンのメイン掲示板／独立したお知らせ帯／黒板＋白枠の開催情報テーブル／野球ユニフォーム型SVGのユニフォームメニュー（背面デザイン・テンプレート5種、背番号と背ネームは別々に編集可）／黄色いALL-FANSバナー）に、イベント別ステータス（7イベント初期入り・状態を色分け）とミニ実演会専用ブロック（当日券・予約ボタンつき）を追加し、全56種類になりました。今回、横浜DeNAベイスターズの施設サイト「THE LIVE」のデザインパターン（ロゴ・写真そのものは複写せず、見せ方の型だけ）を混ぜて6ブロックが増え、全62種類になりました。共通設定で「デザインテーマ」を「THE LIVE風（暗紺×黒＋オレンジ）」に切り替えられます（生成コードの :root と全体の色使いが変わります）。新ブロックは「ポスターカルーセル・ヒーロー」（会場写真の上にポスター3枚・自動送り・LEDマーキー帯つき）、「巨大アウトライン見出し」（輪郭だけの大きな文字）、「本日＋日程 横スクロール」（企画データ連動）、「お知らせ行リスト」「ニュース3列カード」、「協賛帯（白背景ロゴ帯）」です。あわせて、ページごとに右下固定のフローティングボタンを出せるようになり、ヘッダーにはスティッキー（上部固定）と☰ボタンのドロップダウンメニュー（プレビューでも実際に開閉します）が入りました。第5弾で「企画管理」（上のプロジェクト欄）が加わり、企画データはイベント別ステータス／ミニ実演会／企画カード系／新しい「企画一覧（検索・絞り込み）」ブロックと連動します。企画一覧は公開ページでも検索・カテゴリー絞り込みが実際に動きます。第6弾では「校内マップ（ピン連動）」ブロックが加わりました。公式マップ画像の上にピンを置いて（タップで追加・ドラッグで移動）企画データや施設と連動でき、公開ページではピンを押すと企画の詳細ポップアップが出て、カテゴリー別の表示切替と拡大・縮小も実際に動きます。ピンはブロックごとに独立して保存されるので、健志台用・世田谷用など複数のマップが置けます。第8弾で「ビジュアル編集」モードが加わりました。上のプレビューで「ビジュアル編集」に切り替えると、プレビュー上の要素をクリックして選び、そのまま並べ替え・複製・ロック・非表示・前面／背面への移動ができ、ページ背景もキャンバスから色・画像を変更できます。新しい「自由配置エリア」ブロックでは、テキスト・画像・図形・ボタンを絶対配置で自由に置けて、ドラッグ移動・リサイズ・回転・数値指定ができます（生成コードは relative コンテナ内の absolute 配置で出ます）。「ページ全体」のプリセットで「HOME（完成イメージ）」を選ぶと、この並びと初期値で一括生成できます（背景は日体大ブルー #003893）。テキストは「タイトル／大見出し／小見出し／テキスト（本文）」の階層名で分かれていて、それぞれ個別にカスタムできます。フォントは一覧リストで各フォント自体の字形で表示され、先頭に「LED・電光掲示板」カテゴリーが常設されています。画像はファイルを選ぶとその場でプレビューに出ます。今回、「ワードハント」ブロック（全63種類）とプロジェクト欄の「ワードハント設定」（キーワード・スポット・グッズ名・QRコード印刷シート）、HOME向けの「バックスクリーン（一体化）」設定（ページ管理内）が加わりました。ワードハントは、スポットのQRコードを読み取ると文字が来場者のブラウザに記録され、全部集めると完成画面が出ます。今回、「実行委員募集フォーム」ブロック（全64種類）が加わりました。氏名／学部学科／学年（1〜4年）／希望部門／意気込みが必須、メールアドレスと第2希望部門が任意で、必須チェック→確認画面→完了画面までHP内で完結します。ブロック設定で希望部門の選択肢・送信先URL・受付完了の文言が変えられ、送信先URLが未設定のときは応募内容のコピー／メール送信の案内が出ます。新規プロジェクトでは募集ページ（recruit.html）に見出し＋募集フォームが最初から入っています。今回、「実行委員専用ページ」向けの4ブロック（全68種類）が加わりました。「委員専用ゲート」（合言葉を入れると下の内容が表示される簡易ゲート。本物のログインではありません）／「委員スケジュール」（日付順に自動で並ぶ予定一覧）／「部門マニュアル」（部門別の資料リンク集。PDFの埋め込み表示も選べます）／「インスタ投稿」（投稿URLのリンクカード集＋公式アカウントボタン）です。新規プロジェクトには専用ページ（staff.html）にゲート＋スケジュール＋マニュアル＋インスタ投稿＋全体連絡（テキスト）が最初から入り、既存プロジェクトにも読み込み時に staff ページが無ければ自動で追加されます。どのページに置いても使えます。今回、「当日シフト表」ブロック（全69種類）が加わりました。部門ごとに見出しを分けて、行ごとに日（1日目・2日目）・時間帯（開始〜終了）・担当者名・配置場所・業務内容・備考を入力でき、表示は部門の切り替えタブつきで、時間帯の早い順に自動で並びます。専用ページ（staff.html）では委員スケジュールの次に最初から入り、既存プロジェクトの専用ページにも読み込み時に自動で追加されます。今回、部門の標準セットを「本部／メイン／自主／スポーツ／PR」の5部門に統一しました。実行委員募集フォームの希望部門の初期選択肢と、当日シフト表・部門マニュアル・部門紹介カードの初期値がこの5部門になり、既存プロジェクトでもまだ初期値のまま編集していない項目は読み込み時に自動で新しい5部門に置き換わります（編集済みの部門リストや入力済みの行はそのまま残ります）。今回、当日シフト表のまとめ単位を部門から「企画」に変更しました。入力行は「企画名|日|開始|終了|担当者名|配置場所|業務内容|備考」が基本で、企画名を見出しにまとめて表示し、企画が2つ以上あるときは「全企画＋企画ごと」の切り替えタブが出ます（企画内は1日目→2日目・開始時刻の早い順）。設定欄には「企画データの企画名と同じ名前で入れると分かりやすい」と案内を付け、行の最後には部門を任意の補足項目として付け足せます。旧形式（先頭が部門名）の行もそのまま見出しとして表示できるので、入力済みのシフトは壊れません（未編集の初期値だけ企画ベースの初期値に自動で置き換わります）。公開前チェックの文言も企画単位に合わせました。今回、「委員スケジュール」にカレンダー追加機能が付きました。各予定に「Googleカレンダーに追加」リンク（タイトル・日時・場所・詳細入り）と「.icsをダウンロード」ボタン（Appleカレンダー等用）が付き、行の後ろに終了時刻（任意・未入力なら開始から1時間）と詳細を足せて、開始時刻に「終日」と書けば終日予定にもできます。予定一覧の下には「全予定を.icsでダウンロード」ボタンも出ます。TimeTreeには公式の予定追加リンクがないため直接追加はできませんが、GoogleカレンダーやAppleカレンダーに追加してTimeTreeと連携していれば、TimeTree側にも予定が表示されます。通知はこのサイト自体からは送れないため、カレンダーアプリ側のリマインダーに任せる設計で、.icsには30分前のリマインダーを入れてあります。</p>
   <div id="palette"></div>
 
   <div class="cols">
@@ -1211,6 +1294,7 @@
               <option value="contact">お問い合わせ ― contact.html</option>
               <option value="recruit">実行委員募集 ― recruit.html</option>
               <option value="wordhunt">ワードハント ― wordhunt.html</option>
+              <option value="staff">実行委員専用 ― staff.html</option>
             </select>
             <div class="hint" id="pgFileHint">保存するときのファイル名の目安：news.html</div>
           </div>
@@ -2866,6 +2950,12 @@ ${v}`;
     kikakulist: "#b0307a",
     campusmap: "#1e7a46",
     wordhunt: "#e08a00",
+    recruitform: "#b0307a",
+    staffgate: "#b8860b",
+    staffschedule: "#0a7a42",
+    staffmanual: "#0e7d8a",
+    staffinsta: "#d6008f",
+    staffshift: "#7a3ec9",
     siteheader: "#003893",
     heroboard: "#ffb400",
     infotable: "#0e7d8a",
@@ -2921,12 +3011,12 @@ ${v}`;
     id: "content",
     label: "コンテンツ",
     color: "#fd1fa9",
-    types: ["news", "newsimp", "newslist", "newsgrid", "card", "carddetail", "experience", "match", "infobox", "faq", "overview", "access", "mapguide", "campusmap", "pamphlet", "clock", "timeline", "deptcard", "eventstatus", "minijitsuen", "kikakulist", "timetable", "myplan", "globalsearch", "faqset", "todayrail", "wordhunt"]
+    types: ["news", "newsimp", "newslist", "newsgrid", "card", "carddetail", "experience", "match", "infobox", "faq", "overview", "access", "mapguide", "campusmap", "pamphlet", "clock", "timeline", "deptcard", "eventstatus", "minijitsuen", "kikakulist", "timetable", "myplan", "globalsearch", "faqset", "todayrail", "wordhunt", "recruitform"]
   }, {
     id: "ops",
     label: "運営・その他",
     color: "#7a3ec9",
-    types: ["contact", "recruit", "survey", "settings", "sponsors"]
+    types: ["contact", "recruit", "survey", "settings", "sponsors", "staffgate", "staffschedule", "staffshift", "staffmanual", "staffinsta"]
   }];
   var CAT_CATS = ["メインステージ部門", "自主部門", "スポーツ部門", "PR部門", "予約企画"];
   var UNI_COLOR_NAMES = ["白", "黒", "紺", "青", "水色", "赤", "ピンク", "黄色", "黄緑", "オレンジ", "グレー", "紫"];
@@ -4599,6 +4689,190 @@ ${v}`;
         hint: "公開ページでは、来場者が集めた文字に応じて自動で切り替わります。ここはツールのプレビューで見た目を確認するための切替です。"
       }]
     },
+    recruitform: {
+      name: "実行委員募集フォーム",
+      ex: "HP内で完結する応募フォーム：氏名／学部学科／学年／希望部門／意気込み（必須）＋メール・第2希望（任意）。必須チェック→確認画面→完了画面まで動き、送信先URL設定時はそこへ送信、未設定時はコピー＋メール送信の案内が出る",
+      fields: [{
+        k: "title",
+        label: "見出し",
+        ph: "実行委員募集フォーム",
+        def: "実行委員募集フォーム"
+      }, {
+        k: "intro",
+        label: "説明文（改行できます）",
+        ph: "応募の案内文",
+        def: "日体フェスティバル実行委員を募集しています。下の項目を入力して応募してください。",
+        area: true
+      }, {
+        k: "departments",
+        label: "希望部門の選択肢（1行に1部門）",
+        ph: "本部",
+        def: "本部\nメイン\n自主\nスポーツ\nPR",
+        area: true,
+        hint: "部門の標準セットは「本部／メイン／自主／スポーツ／PR」の5部門です。行を追加すれば部門追加、行を消せば削除、行の順番を入れ替えれば並び替えになります。第1希望・第2希望の両方に使われます。"
+      }, {
+        k: "showSecond",
+        label: "第2希望部門（任意）の欄",
+        type: "select",
+        options: ["表示する", "表示しない"],
+        def: "表示する"
+      }, {
+        k: "showEmail",
+        label: "メールアドレス（任意）の欄",
+        type: "select",
+        options: ["表示する", "表示しない"],
+        def: "表示する"
+      }, {
+        k: "submitUrl",
+        label: "送信先URL（Googleフォーム等の外部フォームの送信先・任意）",
+        ph: "https://…",
+        def: "",
+        hint: "設定すると、応募内容がそのURLへ送信されます（POST）。未設定の場合は、送信後に応募内容が整形表示され、コピー／メールで送れる案内が出ます（応募内容が消えることはありません）。"
+      }, {
+        k: "mailTo",
+        label: "送信先メールアドレス（未設定URL時の「メールで送る」宛先・任意）",
+        ph: "example@example.jp",
+        def: "",
+        hint: "送信先URLが未設定のとき、「メールで送る」ボタンの宛先になります。空欄でもボタンは出ます（宛先は送る人が入力します）。"
+      }, {
+        k: "doneText",
+        label: "受付完了の文言（改行できます）",
+        ph: "応募を受け付けました",
+        def: "応募を受け付けました。ありがとうございます！\n内容を確認のうえ、担当者から連絡します。",
+        area: true
+      }]
+    },
+    staffgate: {
+      name: "委員専用ゲート",
+      ex: "合言葉を入れると、このブロックより下の内容が表示される簡易ゲート。開いている間（同じタブで開いている間）は再入力不要。これは本物のログインではありません（合言葉を知っている人は誰でも開けます）。この説明はツール内だけのもので、公開ページには出ません",
+      fields: [{
+        k: "title",
+        label: "見出し",
+        ph: "実行委員専用ページ",
+        def: "実行委員専用ページ"
+      }, {
+        k: "message",
+        label: "案内文（改行できます）",
+        ph: "合言葉の入力を促す文章",
+        def: "このページは日体フェスティバル実行委員専用です。合言葉を入力すると、委員向けのスケジュール・マニュアル・全体連絡が表示されます。",
+        area: true
+      }, {
+        k: "pass",
+        label: "合言葉（必須・初期値は空です）",
+        ph: "委員で共有する合言葉を入力",
+        def: "",
+        hint: "合言葉は初期値が空で、入力しないとゲートは開きません（公開前チェックでもエラーになります）。合言葉は生成コード（HTMLソース）の中にもそのまま入り、ソースを見れば誰でも読めます。本物のログインではないため、このゲートは「一般の来場者の目に触れにくくする」程度のものとして使い、外部に知られてはいけない情報（個人情報・住所・電話番号など）は、このゲートの下のページにも置かないでください。運用イメージ：専用ページ（staff.html）の先頭にこのブロックを置き、その下にスケジュール・マニュアル・インスタ投稿・全体連絡を並べます。"
+      }, {
+        k: "btnLabel",
+        label: "ボタンの文言",
+        ph: "入る",
+        def: "入る"
+      }, {
+        k: "errText",
+        label: "合言葉が違うときの文言",
+        ph: "合言葉が違います",
+        def: "合言葉が違います。もう一度入力してください。"
+      }]
+    },
+    staffschedule: {
+      name: "委員スケジュール",
+      ex: "委員向け予定の一覧。日付・時刻・タイトル・場所・対象部門を行ごとに編集でき、日付順（古い順）に自動で並び替えて表示する。各予定には「カレンダーに追加」ボタン（Googleカレンダー／.icsダウンロード）が付き、全予定をまとめた.icsもダウンロードできる",
+      fields: [{
+        k: "title",
+        label: "見出し",
+        ph: "委員スケジュール",
+        def: "委員スケジュール"
+      }, {
+        k: "rows",
+        label: "予定一覧（1行に1件：日付|開始時刻|タイトル|場所|対象部門|終了時刻|詳細）",
+        ph: "2026-10-03|10:00|全体会議|1402教室|全部門|11:30|資料はマニュアル参照",
+        def: "2026-10-03|10:00|全体会議|横浜・健志台キャンパス 1402教室|全部門\n2026-10-17|13:00|部門別ミーティング|各部門の活動場所|部門ごと\n2026-10-30|09:00|前日設営|グラウンド・メインステージ|全部門",
+        area: true,
+        hint: "行を追加すれば予定追加、行を消せば削除になります。表示は入力した順番ではなく日付順（日付が読めない行は最後）に並び替わります。時刻・場所・対象部門は空欄でもOKです。日付は 2026-10-03 のような形式がおすすめです。後ろの2つ（終了時刻・詳細）は任意です。終了時刻が空欄の場合は、開始から1時間の予定としてカレンダーに追加されます。終日にしたい予定は開始時刻の欄に「終日」と書いてください（時刻が空欄の予定も終日として扱います）。詳細は、カレンダーに追加したときの説明文に入ります。"
+      }, {
+        k: "calBtn",
+        label: "「カレンダーに追加」ボタン",
+        type: "select",
+        options: ["表示する", "表示しない"],
+        def: "表示する",
+        hint: "「表示する」にすると、各予定に「Googleカレンダーに追加」（タイトル・日時・場所・詳細を入れた追加画面が開きます）と「.icsをダウンロード（Appleカレンダー等）」のボタンが付き、予定一覧の下に「全予定を.icsでダウンロード」ボタンも出ます。プレビューでもボタンの表示とリンク生成が確認できます。※TimeTreeには公式の予定追加リンクがないため、このページからTimeTreeへ直接追加はできません。GoogleカレンダーやAppleカレンダーに追加して、そのカレンダーをTimeTreeと連携していれば、TimeTree側にも予定が表示されます。※通知について：このサイト（静的サイト）自体は通知を送れません。通知はカレンダーアプリ側のリマインダーに任せる設計です（.icsには30分前のリマインダーを入れてあります。Googleカレンダーの場合は、追加先アカウントの既定の通知設定が使われます）。"
+      }]
+    },
+    staffmanual: {
+      name: "部門マニュアル",
+      ex: "部門ごとの見出し＋資料リンク（URL・資料名・説明）の一覧。PDFのURLがある場合はページ内への埋め込み表示も選べる",
+      fields: [{
+        k: "title",
+        label: "見出し",
+        ph: "部門マニュアル",
+        def: "部門マニュアル"
+      }, {
+        k: "embed",
+        label: "PDFの埋め込み表示",
+        type: "select",
+        options: ["リンクのみ", "PDFを埋め込む"],
+        def: "リンクのみ",
+        hint: "「PDFを埋め込む」にすると、URLが .pdf で終わる資料はページの中でそのまま読める形で出ます（リンクも併せて出ます）。"
+      }, {
+        k: "rows",
+        label: "資料一覧（1行に1件：部門名|資料名|URL|説明）",
+        ph: "本部|全体運営マニュアル|documents/manual.pdf|当日の動きと連絡体制",
+        def: "全部門共通|当日運営マニュアル|documents/staff-manual.pdf|当日の動き・集合場所・連絡体制をまとめた資料\nPR|SNS投稿ガイドライン|documents/sns-guide.pdf|投稿の手順と写真の扱いの注意点",
+        area: true,
+        hint: "部門名は標準セットの「本部／メイン／自主／スポーツ／PR」で統一してください。同じ部門名を書くと、その部門の見出しの下にまとまります。URLは https:// から始まる外部リンクでも、documents フォルダに入れたファイル名でもOKです。行を追加すれば資料追加、行を消せば削除になります。"
+      }]
+    },
+    staffinsta: {
+      name: "インスタ投稿",
+      ex: "Instagramの投稿URLを行ごとに登録し、リンクカードとして並べる。公式アカウントへのリンクボタンも置ける",
+      fields: [{
+        k: "title",
+        label: "見出し",
+        ph: "公式Instagramの投稿",
+        def: "公式Instagramの投稿"
+      }, {
+        k: "accountUrl",
+        label: "公式アカウントのURL（任意・空欄ならボタンは出ません）",
+        ph: "https://www.instagram.com/nittai_festival/",
+        def: "https://www.instagram.com/nittai_festival/"
+      }, {
+        k: "accountLabel",
+        label: "公式アカウントボタンの文言",
+        ph: "公式アカウントを見る",
+        def: "公式アカウントを見る"
+      }, {
+        k: "rows",
+        label: "投稿一覧（1行に1件：投稿URL|キャプション）",
+        ph: "https://www.instagram.com/p/xxxxxxxxxxx/|投稿の説明",
+        def: "",
+        area: true,
+        hint: "Instagramアプリやブラウザで投稿を開いてURLをコピーし、1行に1件ずつ貼ってください。キャプションはカードに出る説明文です（空欄でもOK）。カードを押すとInstagramの投稿が開きます。行を追加すれば投稿追加、行を消せば削除になります。"
+      }]
+    },
+    staffshift: {
+      name: "当日シフト表",
+      ex: "当日の企画別シフト表。企画名を見出しに、行ごとに日（1日目・2日目）・時間帯（開始〜終了）・担当者名・配置場所・業務内容・備考を入力でき、企画の切り替えタブつきで、時間帯の早い順に並べて表示する",
+      fields: [{
+        k: "title",
+        label: "見出し",
+        ph: "当日シフト表",
+        def: "当日シフト表"
+      }, {
+        k: "tabs",
+        label: "企画の切り替えタブ",
+        type: "select",
+        options: ["表示する", "表示しない"],
+        def: "表示する",
+        hint: "「表示する」にすると、企画ごとに表示を切り替えるタブが出ます（企画が1つだけのときはタブは出ません）。当日は自分の担当企画のタブを開けば、その企画のシフトだけが見られます。"
+      }, {
+        k: "rows",
+        label: "シフト一覧（1行に1件：企画名|日|開始|終了|担当者名|配置場所|業務内容|備考|部門（任意））",
+        ph: "ミニ実演会|1日目|10:30|12:00|山田|メインステージ|進行補助・受付|",
+        def: "ミニ実演会|1日目|10:30|12:00|山田|メインステージ|進行補助・受付|\nミニ実演会|2日目|10:30|12:00|佐藤|メインステージ|進行補助・受付|\n受付|1日目|8:30|12:00|鈴木|総合案内所|受付・案内|12時に交代\n受付|1日目|12:00|16:00|高橋|総合案内所|受付・案内|\n模擬店|2日目|9:00|13:00|田中|北門付近|出店団体サポート|雨天時は場所変更あり",
+        area: true,
+        hint: "企画名は、企画データの企画名と同じ名前で入れると分かりやすいです（手入力でもOKです）。同じ企画名を書くと、その企画の見出しの下にまとまります。日は「1日目」「2日目」「両日」のように書いてください（Day1／Day2でも判定できます）。表示は企画ごと・日ごとに、開始時刻の早い順に自動で並び替わります。行の最後の「部門」は任意の補足項目で、書くと担当者名の横に小さく出ます（本部／メイン／自主／スポーツ／PRなど）。担当者名・配置場所・業務内容・備考は空欄でもOKです。行を追加すればシフト追加、行を消せば削除になります。※旧形式（先頭が部門名の行）も、そのまま見出しとして表示できます。"
+      }]
+    },
     campusmap: {
       name: "校内マップ（ピン連動）",
       ex: "地図にピンを置いて企画・施設と連動。ピンを押すと詳細ポップアップ、カテゴリー切替・拡大縮小つき",
@@ -4731,8 +5005,8 @@ ${v}`;
       }, {
         k: "name",
         label: "部門名",
-        ph: "企画部門",
-        def: "企画部門"
+        ph: "本部",
+        def: "本部"
       }, {
         k: "img",
         label: "写真のファイル名（imagesフォルダの中）",
@@ -4742,7 +5016,7 @@ ${v}`;
         k: "desc",
         label: "紹介文",
         ph: "部門の役割を書く",
-        def: "フェスティバルの企画を考える部門です。",
+        def: "実行委員会全体の運営をまとめる部門です。",
         area: true
       }, {
         k: "count",
@@ -4850,6 +5124,12 @@ ${v}`;
   EXTRA_CSS.globalsearch = NF_CSS;
   EXTRA_CSS.faqset = EXTRA_CSS.faq || "";
   EXTRA_CSS.wordhunt = ".wordhunt{background:rgba(0,0,0,.3);border:2px solid rgba(62,198,255,.35);padding:16px 14px;margin-bottom:16px}\n.wh-intro{font-size:14.5px;color:#e6eefc;line-height:1.7;margin:0 0 12px}\n.wh-new{background:#ffb400;color:#000;font-weight:900;font-size:15px;padding:10px 14px;margin-bottom:12px}\n.wh-slots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}\n.wh-slot{width:44px;height:52px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#5b7292;background:#000;border:2px dashed rgba(62,198,255,.5)}\n.wh-slot.got{color:#fff;background:#003893;border:2px solid #fd1fa9}\n.wh-count{font-family:\"DotGothic16\",monospace;color:#ffb400;font-size:15px;margin:0 0 12px}\n.wh-spots{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}\n.wh-spots li{display:flex;gap:10px;align-items:baseline;background:rgba(0,0,0,.3);padding:8px 12px;font-size:13.5px;color:#e6eefc}\n.wh-spots .wh-mark{font-weight:900;color:#ffb400;white-space:nowrap}\n.wh-spots li.got .wh-mark{color:#35d07f}\n.wh-spots .wh-place{color:#8fb8d8;font-size:12.5px}\n.wh-done{background:#003893;border:3px solid #fd1fa9;padding:18px 14px;text-align:center;margin-bottom:12px}\n.wh-done .wh-done-label{font-size:13px;font-weight:900;color:#ffb400;letter-spacing:.2em}\n.wh-done .wh-keyword{font-size:38px;font-weight:900;color:#fff;line-height:1.3;word-break:break-all}\n.wh-done p{font-size:14.5px;color:#e6eefc;margin:6px 0 0}\n.wh-done .wh-goods{font-weight:900;color:#ffb400}\n.wh-reset{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid #8a93a5;background:transparent;color:#c8cfdb;font-weight:900;font-size:13.5px;cursor:pointer}\n.wh-empty{color:#bfe3ff;font-size:14px}";
+  EXTRA_CSS.recruitform = ".recruit-form{background:rgba(0,0,0,.3);border:2px solid rgba(62,198,255,.35);padding:16px 14px;margin-bottom:18px}\n.rf-intro{font-size:14.5px;color:#e6eefc;line-height:1.7;margin:0 0 12px}\n.rf-warn{background:#ffb400;color:#000;font-weight:700;font-size:13.5px;padding:9px 12px;margin-bottom:12px}\n.rf-field{margin-bottom:12px}\n.rf-field label{display:block;font-weight:900;font-size:14px;color:#fff;margin-bottom:5px}\n.rf-req{display:inline-block;background:#ff2a2a;color:#fff;font-size:11px;font-weight:900;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}\n.rf-opt{display:inline-block;background:#5a6b8a;color:#fff;font-size:11px;font-weight:900;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}\n.rf-field input,.rf-field select,.rf-field textarea{width:100%;min-height:44px;border:2px solid #3ec6ff;border-radius:10px;background:#fff;color:#14213d;padding:10px 12px;font-size:16px;box-sizing:border-box}\n.rf-field textarea{line-height:1.6;resize:vertical}\n.rf-field.rf-invalid input,.rf-field.rf-invalid select,.rf-field.rf-invalid textarea{border-color:#ff2a2a;background:#fff1f1}\n.rf-errors{background:rgba(255,42,42,.16);border:2px solid #ff2a2a;color:#ffd7d7;font-size:14px;font-weight:700;padding:10px 13px;margin-bottom:12px;line-height:1.6}\n.rf-btn{display:inline-block;min-height:44px;padding:10px 22px;border-radius:999px;border:2px solid #fd1fa9;background:#fd1fa9;color:#fff;font-weight:900;font-size:15px;cursor:pointer;text-decoration:none}\n.rf-btn:disabled{opacity:.5;cursor:wait}\n.rf-btn.sub{background:#000;border-color:#3ec6ff;color:#bfe3ff}\n.rf-btn.ghost{background:transparent;border-color:#8a93a5;color:#c8cfdb}\n.rf-btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}\n.rf-summary{display:grid;gap:8px;margin:0 0 6px}\n.rf-sum-row{display:flex;gap:12px;background:rgba(0,0,0,.3);padding:9px 13px;font-size:14.5px}\n.rf-sum-row dt{flex:0 0 108px;font-weight:900;color:#ffb400}\n.rf-sum-row dd{margin:0;color:#eef3ff;word-break:break-all}\n.rf-note{font-size:13px;color:#ffe9b0;margin:10px 0 0;line-height:1.6}\n.rf-done-box{background:#003893;border:3px solid #fd1fa9;padding:18px 14px;text-align:center}\n.rf-done-text{font-size:16.5px;font-weight:900;color:#fff;line-height:1.7;margin:0}\n.rf-fb{margin-top:14px;text-align:left;background:rgba(0,0,0,.35);padding:12px}\n.rf-fb-note{font-size:13.5px;color:#ffe9b0;font-weight:700;line-height:1.65;margin:0 0 8px}\n.rf-fb textarea{width:100%;border:2px solid #3ec6ff;border-radius:10px;background:#fff;color:#14213d;padding:10px 12px;font-size:13.5px;line-height:1.6;box-sizing:border-box}";
+  EXTRA_CSS.staffgate = ".staff-gate{background:rgba(0,0,0,.3);border:2px solid #ffb400;padding:18px 16px;margin-bottom:18px}\n.sg-text{font-size:14.5px;color:#e6eefc;line-height:1.7;margin:0 0 12px}\n.sg-row{display:flex;gap:8px;flex-wrap:wrap}\n.sg-row input{flex:1 1 180px;min-height:44px;border:2px solid #3ec6ff;border-radius:10px;background:#fff;color:#14213d;padding:10px 12px;font-size:16px;box-sizing:border-box}\n.sg-btn{min-height:44px;padding:10px 26px;border-radius:999px;border:2px solid #fd1fa9;background:#fd1fa9;color:#fff;font-weight:900;font-size:15px;cursor:pointer}\n.sg-errors{background:rgba(255,42,42,.16);border:2px solid #ff2a2a;color:#ffd7d7;font-size:14px;font-weight:700;padding:9px 12px;margin-bottom:10px}\n.sg-note{font-size:12.5px;color:#8fb8d8;margin:8px 0 0}\n.sg-open-note{font-size:14px;font-weight:700;color:#8ff5bb;margin:0}";
+  EXTRA_CSS.staffschedule = ".staff-schedule{margin-bottom:18px}\n.ss-list{display:grid;gap:8px}\n.ss-row{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;background:rgba(0,0,0,.3);padding:10px 14px;border-left:5px solid #ffb400}\n.ss-date{font-family:\"DotGothic16\",monospace;color:#ffb400;font-size:15px;white-space:nowrap}\n.ss-time{font-family:\"DotGothic16\",monospace;color:#bfe3ff;font-size:13.5px;white-space:nowrap}\n.ss-title{font-weight:900;font-size:15.5px;color:#fff}\n.ss-meta{font-size:12.5px;color:#c9d8f2}\n.ss-dept{display:inline-block;background:#003893;outline:2px solid #3ec6ff;color:#fff;font-size:11px;font-weight:900;padding:1px 9px;white-space:nowrap}\n.ss-empty{color:#bfe3ff;font-size:14.5px}\n.ss-cal{display:flex;gap:6px;flex-wrap:wrap;flex-basis:100%;margin-top:2px}\n.ss-cal-btn{display:inline-flex;align-items:center;min-height:38px;padding:5px 13px;border-radius:999px;border:2px solid #3ec6ff;background:#000;color:#bfe3ff;font-weight:900;font-size:12.5px;text-decoration:none;cursor:pointer;font-family:inherit}\n.ss-cal-btn.gcal{border-color:#ffb400;color:#ffe9b0}\n.ss-allcal{margin-top:10px}\n.ss-allcal .ss-cal-btn{min-height:44px;font-size:13.5px}";
+  EXTRA_CSS.staffmanual = ".staff-manual{margin-bottom:18px}\n.sm-dept{font-family:\"Anton\",sans-serif;font-style:italic;font-size:18px;color:#3ec6ff;margin:16px 0 8px;transform:skewX(-6deg)}\n.sm-item{background:rgba(0,0,0,.3);padding:10px 14px;margin-bottom:8px;border-left:5px solid #fd1fa9}\n.sm-link{color:#fff;font-weight:900;font-size:15px;text-decoration:none}\na.sm-link:hover{text-decoration:underline}\n.sm-desc{font-size:13px;color:#c9d8f2;margin:3px 0 0;line-height:1.6}\n.sm-frame{width:100%;height:420px;border:2px solid rgba(62,198,255,.4);background:#fff;margin:8px 0}";
+  EXTRA_CSS.staffinsta = ".staff-insta{margin-bottom:18px}\n.si-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}\n@media(max-width:600px){.si-grid{grid-template-columns:1fr}}\n.si-card{display:block;background:#0a1430;color:#fff;text-decoration:none;padding-bottom:12px}\n.si-bar{height:8px;background:linear-gradient(90deg,#ffb400,#fd1fa9,#7a3ec9)}\n.si-body{padding:10px 14px 0}\n.si-brand{font-size:11px;font-weight:900;letter-spacing:.14em;color:#ffb400}\n.si-cap{font-weight:700;font-size:14.5px;line-height:1.55;margin-top:3px}\n.si-more{font-family:\"DotGothic16\",monospace;color:#3ec6ff;font-size:13px;margin-top:6px}\n.si-empty{color:#bfe3ff;font-size:14.5px}";
+  EXTRA_CSS.staffshift = ".staff-shift{margin-bottom:18px}\n.sf-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}\n.sf-tab{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid #3ec6ff;background:#000;color:#bfe3ff;font-weight:900;font-size:14px;cursor:pointer}\n.sf-tab.active{background:#fd1fa9;border-color:#fd1fa9;color:#fff}\n.sf-dept{font-family:\"Anton\",sans-serif;font-style:italic;font-size:18px;color:#3ec6ff;margin:16px 0 8px;transform:skewX(-6deg)}\n.sf-day{font-weight:900;font-size:13.5px;color:#ffb400;margin:10px 0 6px}\n.sf-card{background:rgba(0,0,0,.3);padding:10px 14px;margin-bottom:8px;border-left:5px solid #ffb400}\n.sf-top{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}\n.sf-time{font-family:\"DotGothic16\",monospace;color:#ffb400;font-size:16px;white-space:nowrap}\n.sf-person{font-weight:900;font-size:16px;color:#fff}\n.sf-place{display:inline-block;background:#003893;outline:2px solid #3ec6ff;color:#fff;font-size:11px;font-weight:900;padding:1px 9px;white-space:nowrap}\n.sf-deptchip{display:inline-block;background:rgba(255,255,255,.14);color:#c9d8f2;font-size:11px;font-weight:700;padding:1px 8px;white-space:nowrap}\n.sf-task{font-size:14px;color:#e6eefc;margin-top:3px;line-height:1.6}\n.sf-note{font-size:12.5px;color:#c9d8f2;margin-top:2px;line-height:1.6}\n.sf-empty{color:#bfe3ff;font-size:14.5px}";
   function extraCssComment() {
     var seen = {},
       lines = [];
@@ -4957,6 +5237,11 @@ ${v}`;
       en: "WORD HUNT",
       jp: "ワードハント",
       file: "wordhunt.html"
+    },
+    staff: {
+      en: "STAFF",
+      jp: "実行委員専用",
+      file: "staff.html"
     }
   };
   var FONT_CATEGORIES = [{
@@ -5637,6 +5922,9 @@ ${v}`;
   }, {
     key: "wordhunt",
     name: "ワードハント"
+  }, {
+    key: "staff",
+    name: "実行委員専用"
   }];
   var project = null;
   var currentPageId = null;
@@ -6699,6 +6987,685 @@ ${v}`;
       })
     }).replace(/</g, "\\u003c");
     return '<script>\n    var WH_DATA=' + data + ';\n    (' + whSiteImpl.toString() + ')();\n    <\/script>';
+  }
+  function rfDepartments(d) {
+    return String(d.departments || "").split(/\n/).map(function (s) {
+      return s.trim();
+    }).filter(Boolean);
+  }
+  function recruitFormHTML(d, preview) {
+    var depts = rfDepartments(d);
+    var showSecond = d.showSecond !== "表示しない";
+    var showEmail = d.showEmail !== "表示しない";
+    var deptOpts = '<option value="">選択してください</option>' + depts.map(function (x) {
+      return '<option value="' + esc(x) + '">' + esc(x) + '</option>';
+    }).join("");
+    function fld(key, label, req, inner) {
+      return '<div class="rf-field"><label for="rf-' + key + '">' + esc(label) + (req ? ' <span class="rf-req">必須</span>' : ' <span class="rf-opt">任意</span>') + '</label>' + inner + '</div>';
+    }
+    var h = '<div class="recruit-form" data-recruitform data-submit-url="' + esc(d.submitUrl || "") + '" data-mailto="' + esc(d.mailTo || "") + '">';
+    if (d.title && String(d.title).trim()) h += '<h3 class="sub-heading">' + esc(d.title) + '</h3>';
+    if (d.intro && String(d.intro).trim()) h += '<p class="rf-intro">' + esc(d.intro).replace(/\n/g, "<br>") + '</p>';
+    if (!depts.length) h += '<p class="rf-warn">希望部門の選択肢が未設定です。ブロック設定の「希望部門の選択肢」に部門名を1行に1つずつ入力してください。</p>';
+    h += '<div data-rf-step="input">' + '<div class="rf-errors" data-rf-errors hidden></div>' + fld("name", "氏名", true, '<input type="text" id="rf-name" data-rf-field="name" autocomplete="name" placeholder="例：山田 花子">') + fld("faculty", "学部学科", true, '<input type="text" id="rf-faculty" data-rf-field="faculty" placeholder="例：体育学部 体育学科">') + fld("grade", "学年", true, '<select id="rf-grade" data-rf-field="grade"><option value="">選択してください</option><option value="1年">1年</option><option value="2年">2年</option><option value="3年">3年</option><option value="4年">4年</option></select>') + fld("dept1", "希望部門", true, '<select id="rf-dept1" data-rf-field="dept1">' + deptOpts + '</select>') + (showSecond ? fld("dept2", "第2希望部門", false, '<select id="rf-dept2" data-rf-field="dept2">' + deptOpts + '</select>') : '') + (showEmail ? fld("email", "メールアドレス", false, '<input type="email" id="rf-email" data-rf-field="email" autocomplete="email" placeholder="例：example@example.jp">') : '') + fld("message", "意気込み", true, '<textarea id="rf-message" data-rf-field="message" rows="5" placeholder="実行委員としてやってみたいことや、意気込みを書いてください"></textarea>') + '<button type="button" class="rf-btn" data-rf-to-confirm>入力内容を確認する</button>' + '</div>';
+    h += '<div data-rf-step="confirm" hidden>' + '<p class="rf-intro">入力内容を確認してください。この内容でよければ「この内容で応募する」を押してください。</p>' + '<dl class="rf-summary" data-rf-summary></dl>' + '<div class="rf-btn-row"><button type="button" class="rf-btn sub" data-rf-back>修正する</button><button type="button" class="rf-btn" data-rf-submit>この内容で応募する</button></div>' + (String(d.submitUrl || "").trim() ? '' : '<p class="rf-note">※送信先URLが未設定のため、「この内容で応募する」を押すと、応募内容のコピー／メールで送る案内が出ます。</p>') + '</div>';
+    h += '<div data-rf-step="done" hidden><div class="rf-done-box">' + '<p class="rf-done-text">' + esc(d.doneText || "応募を受け付けました。ありがとうございます！").replace(/\n/g, "<br>") + '</p>' + '<p class="rf-note" data-rf-sent-note></p>' + '<div class="rf-fb" data-rf-fallback hidden>' + '<p class="rf-fb-note" data-rf-fb-note></p>' + '<textarea data-rf-copy-text readonly rows="9" aria-label="応募内容"></textarea>' + '<div class="rf-btn-row"><button type="button" class="rf-btn sub" data-rf-copy>応募内容をコピーする</button><a class="rf-btn" data-rf-mailto href="#">メールで送る</a></div>' + '</div>' + '<div class="rf-btn-row" style="justify-content:center"><button type="button" class="rf-btn ghost" data-rf-again>入力画面に戻る</button></div>' + '</div></div>';
+    return h + '</div>';
+  }
+  function rfSiteImpl(preview) {
+    function escS(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        }[c];
+      });
+    }
+    document.querySelectorAll("[data-recruitform]").forEach(function (w) {
+      if (w.getAttribute("data-rf-bound")) return;
+      __tunnel.setAttr(w, "data-rf-bound", "1");
+      var submitUrl = w.getAttribute("data-submit-url") || "";
+      var mailTo = w.getAttribute("data-mailto") || "";
+      var FIELDS = [["name", "氏名", true], ["faculty", "学部学科", true], ["grade", "学年", true], ["dept1", "希望部門", true], ["dept2", "第2希望部門", false], ["email", "メールアドレス", false], ["message", "意気込み", true]];
+      function q(sel) {
+        return w.querySelector(sel);
+      }
+      function step(name) {
+        Array.prototype.forEach.call(w.querySelectorAll("[data-rf-step]"), function (s) {
+          s.hidden = s.getAttribute("data-rf-step") !== name;
+        });
+        if (w.scrollIntoView) w.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }
+      function val(key) {
+        var el = w.querySelector('[data-rf-field="' + key + '"]');
+        return el ? String(el.value || "").trim() : "";
+      }
+      function collect() {
+        var o = {};
+        FIELDS.forEach(function (f) {
+          o[f[0]] = val(f[0]);
+        });
+        return o;
+      }
+      function formatText(o) {
+        var lines = ["【実行委員応募】", "氏名：" + o.name, "学部学科：" + o.faculty, "学年：" + o.grade, "希望部門：" + o.dept1];
+        if (o.dept2) lines.push("第2希望部門：" + o.dept2);
+        if (o.email) lines.push("メールアドレス：" + o.email);
+        lines.push("意気込み：", o.message);
+        return lines.join("\n");
+      }
+      function validate(o) {
+        var missing = [];
+        FIELDS.forEach(function (f) {
+          var el = w.querySelector('[data-rf-field="' + f[0] + '"]');
+          if (!el) return;
+          var wrap = el.closest ? el.closest(".rf-field") : null;
+          var bad = false;
+          if (f[2] && !o[f[0]]) bad = true;
+          if (f[0] === "email" && o.email && o.email.indexOf("@") < 0) bad = true;
+          if (wrap) wrap.classList.toggle("rf-invalid", bad);
+          if (bad) missing.push(f[1] + (f[0] === "email" ? "（形式を確認してください）" : ""));
+        });
+        return missing;
+      }
+      var toConfirm = q("[data-rf-to-confirm]");
+      if (toConfirm) toConfirm.addEventListener("click", function () {
+        var o = collect();
+        var missing = validate(o);
+        var err = q("[data-rf-errors]");
+        if (missing.length) {
+          if (err) {
+            err.hidden = false;
+            __tunnel.setInnerHTML(err, "未入力の必須項目があります：" + missing.map(escS).join("、") + "<br>赤い枠の項目を入力してください。", "innerHTML");
+          }
+          var first = w.querySelector(".rf-invalid [data-rf-field]");
+          if (first) first.focus();
+          return;
+        }
+        if (err) err.hidden = true;
+        var sum = q("[data-rf-summary]");
+        if (sum) __tunnel.setInnerHTML(sum, FIELDS.filter(function (f) {
+          return !!o[f[0]];
+        }).map(function (f) {
+          return '<div class="rf-sum-row"><dt>' + escS(f[1]) + '</dt><dd>' + escS(o[f[0]]).replace(/\n/g, "<br>") + '</dd></div>';
+        }).join(""), "innerHTML");
+        step("confirm");
+      });
+      var back = q("[data-rf-back]");
+      if (back) back.addEventListener("click", function () {
+        step("input");
+      });
+      var again = q("[data-rf-again]");
+      if (again) again.addEventListener("click", function () {
+        step("input");
+      });
+      var copyBtn = q("[data-rf-copy]");
+      if (copyBtn) copyBtn.addEventListener("click", function () {
+        var ta = q("[data-rf-copy-text]");
+        if (!ta) return;
+        function ok() {
+          copyBtn.textContent = "コピーしました";
+          setTimeout(function () {
+            copyBtn.textContent = "応募内容をコピーする";
+          }, 2000);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(ta.value).then(ok, function () {
+            ta.select();
+            try {
+              document.execCommand("copy");
+              ok();
+            } catch (e) {}
+          });
+        } else {
+          ta.select();
+          try {
+            document.execCommand("copy");
+            ok();
+          } catch (e) {}
+        }
+      });
+      var submit = q("[data-rf-submit]");
+      if (submit) submit.addEventListener("click", function () {
+        var o = collect();
+        var text = formatText(o);
+        function done(mode) {
+          var note = q("[data-rf-sent-note]");
+          var fb = q("[data-rf-fallback]");
+          var fbNote = q("[data-rf-fb-note]");
+          var ta = q("[data-rf-copy-text]");
+          if (ta) ta.value = text;
+          var ma = q("[data-rf-mailto]");
+          if (ma) __tunnel.setUrlProp(ma, "href", "mailto:" + mailTo + "?subject=" + encodeURIComponent("実行委員応募：" + o.name) + "&body=" + encodeURIComponent(text));
+          if (fb) fb.hidden = false;
+          if (mode === "sent") {
+            if (note) note.textContent = preview ? "※ツール内プレビューのため、実際には送信していません（サンプル動作です）。" : "送信しました。";
+            if (fbNote) fbNote.textContent = "念のため、応募内容の控えです。コピーして手元に残せます。";
+          } else {
+            if (note) note.textContent = preview ? "※ツール内プレビューのため、実際には送信していません（サンプル動作です）。" : "";
+            if (fbNote) fbNote.textContent = "送信先URLが未設定のため、この応募はまだ届いていません。下の応募内容をコピーするか、「メールで送る」ボタンから送信してください。";
+          }
+          step("done");
+        }
+        if (preview) {
+          done(submitUrl ? "sent" : "fallback");
+          return;
+        }
+        if (submitUrl) {
+          submit.disabled = true;
+          submit.textContent = "送信中…";
+          var fd = new FormData();
+          FIELDS.forEach(function (f) {
+            if (o[f[0]]) fd.append(f[1], o[f[0]]);
+          });
+          fd.append("応募内容", text);
+          __tunnel.fetch(submitUrl, {
+            method: "POST",
+            body: fd,
+            mode: "no-cors"
+          }).then(function () {
+            done("sent");
+          }).catch(function () {
+            done("fallback");
+          });
+        } else {
+          done("fallback");
+        }
+      });
+    });
+  }
+  function recruitFormScriptTag() {
+    return '<script>\n    (' + rfSiteImpl.toString() + ')();\n    <\/script>';
+  }
+  function setupRecruitFormPreview() {
+    if (typeof previewSec === "undefined" || !previewSec) return;
+    if (previewSec.querySelector("[data-recruitform]")) rfSiteImpl(true);
+  }
+  function staffGateHTML(d, preview) {
+    var h = '<div class="staff-gate" data-staffgate data-pass="' + esc(d.pass || "") + '" data-sg-err="' + esc(d.errText || "合言葉が違います。") + '">';
+    if (d.title && String(d.title).trim()) h += '<h3 class="sub-heading">' + esc(d.title) + '</h3>';
+    if (d.message && String(d.message).trim()) h += '<p class="sg-text">' + esc(d.message).replace(/\n/g, "<br>") + '</p>';
+    h += '<div data-sg-locked>' + '<div class="sg-errors" data-sg-error hidden></div>' + '<div class="sg-row"><input type="password" data-sg-input placeholder="合言葉" aria-label="合言葉" autocomplete="off"><button type="button" class="sg-btn" data-sg-submit>' + esc(d.btnLabel || "入る") + '</button></div>' + '<p class="sg-note">合言葉が合うと、このページの続き（このブロックより下の内容）が表示されます。</p>' + '</div>';
+    h += '<div data-sg-open hidden><p class="sg-open-note">合言葉を確認しました。このページの続きを表示しています。</p></div>';
+    return h + '</div>';
+  }
+  function staffGateSiteImpl() {
+    function run() {
+      document.querySelectorAll("[data-staffgate]").forEach(function (g) {
+        if (g.getAttribute("data-sg-bound")) return;
+        __tunnel.setAttr(g, "data-sg-bound", "1");
+        var pass = g.getAttribute("data-pass") || "";
+        var unit = g.closest && g.closest(".vc-block") || g;
+        var parent = unit.parentElement;
+        if (!parent) return;
+        var targets = [];
+        var el = unit.nextElementSibling;
+        while (el) {
+          var isGate = el.hasAttribute && el.hasAttribute("data-staffgate") || el.querySelector && el.querySelector("[data-staffgate]");
+          if (isGate) break;
+          if (el.tagName !== "SCRIPT" && el.tagName !== "STYLE") targets.push(el);
+          el = el.nextElementSibling;
+        }
+        var lockedBox = g.querySelector("[data-sg-locked]");
+        var openBox = g.querySelector("[data-sg-open]");
+        var input = g.querySelector("[data-sg-input]");
+        var btn = g.querySelector("[data-sg-submit]");
+        var err = g.querySelector("[data-sg-error]");
+        function unlocked() {
+          try {
+            return sessionStorage.getItem("nf_staff_gate_" + pass) === "1";
+          } catch (e) {
+            return g.getAttribute("data-sg-open-state") === "1";
+          }
+        }
+        function apply() {
+          var open = unlocked();
+          targets.forEach(function (t) {
+            __tunnel.setStyle(t, "display", open ? "" : "none");
+          });
+          if (lockedBox) lockedBox.hidden = open;
+          if (openBox) openBox.hidden = !open;
+        }
+        function tryOpen() {
+          var v = input ? String(input.value || "") : "";
+          if (pass && v === pass) {
+            try {
+              sessionStorage.setItem("nf_staff_gate_" + pass, "1");
+            } catch (e) {}
+            __tunnel.setAttr(g, "data-sg-open-state", "1");
+            if (err) err.hidden = true;
+            apply();
+          } else {
+            if (err) {
+              err.hidden = false;
+              err.textContent = g.getAttribute("data-sg-err") || "合言葉が違います。";
+            }
+            if (input) input.focus();
+          }
+        }
+        if (btn) btn.addEventListener("click", tryOpen);
+        if (input) input.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            tryOpen();
+          }
+        });
+        apply();
+      });
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);else run();
+  }
+  function staffGateScriptTag() {
+    return '<script>\n    (' + staffGateSiteImpl.toString() + ')();\n    <\/script>';
+  }
+  function setupStaffGatePreview() {
+    if (typeof previewSec === "undefined" || !previewSec) return;
+    if (previewSec.querySelector("[data-staffgate]")) staffGateSiteImpl();
+  }
+  function parseStaffRows(text, n) {
+    return String(text || "").split(/\n/).map(function (s) {
+      return s.trim();
+    }).filter(Boolean).map(function (line) {
+      var p = line.split("|");
+      var o = [];
+      for (var i = 0; i < n; i++) o.push((p[i] || "").trim());
+      return o;
+    });
+  }
+  function staffDateKey(dateStr, timeStr) {
+    function pad(x) {
+      return String(x).length < 2 ? "0" + x : String(x);
+    }
+    var s = String(dateStr || "");
+    var m = s.match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+    var key;
+    if (m) key = m[1] + pad(m[2]) + pad(m[3]);else {
+      var m2 = s.match(/(\d{1,2})\D+(\d{1,2})/);
+      key = m2 ? "0000" + pad(m2[1]) + pad(m2[2]) : "99999999";
+    }
+    var tm = String(timeStr || "").match(/(\d{1,2})[:：](\d{2})/);
+    return key + (tm ? pad(tm[1]) + tm[2] : "9999");
+  }
+  function staffCalParseDate(s) {
+    var m = String(s || "").match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+    return m ? {
+      y: +m[1],
+      mo: +m[2],
+      d: +m[3]
+    } : null;
+  }
+  function staffCalParseTime(s) {
+    var m = String(s || "").match(/(\d{1,2})[:：](\d{2})/);
+    return m ? {
+      h: +m[1],
+      mi: +m[2]
+    } : null;
+  }
+  function staffCalPad(n) {
+    n = String(n);
+    return n.length < 2 ? "0" + n : n;
+  }
+  function staffCalFmt(dt) {
+    return dt.getFullYear() + staffCalPad(dt.getMonth() + 1) + staffCalPad(dt.getDate()) + "T" + staffCalPad(dt.getHours()) + staffCalPad(dt.getMinutes()) + staffCalPad(dt.getSeconds());
+  }
+  function staffCalFmtDate(dt) {
+    return dt.getFullYear() + staffCalPad(dt.getMonth() + 1) + staffCalPad(dt.getDate());
+  }
+  function staffCalEvent(r) {
+    var dp = staffCalParseDate(r.date);
+    if (!dp) return null;
+    var tp = staffCalParseTime(r.time);
+    var ev = {
+      title: r.title || "予定",
+      place: r.place || "",
+      desc: r.detail || (r.dept ? "対象部門：" + r.dept : ""),
+      allday: !tp || /終日/.test(r.time || "")
+    };
+    if (ev.allday) {
+      ev.start = staffCalFmtDate(new Date(dp.y, dp.mo - 1, dp.d));
+      ev.end = staffCalFmtDate(new Date(dp.y, dp.mo - 1, dp.d + 1));
+    } else {
+      var s = new Date(dp.y, dp.mo - 1, dp.d, tp.h, tp.mi);
+      var ep = staffCalParseTime(r.end);
+      var e = ep ? new Date(dp.y, dp.mo - 1, dp.d, ep.h, ep.mi) : new Date(s.getTime() + 3600000);
+      if (e <= s) e = new Date(e.getTime() + 86400000);
+      ev.start = staffCalFmt(s);
+      ev.end = staffCalFmt(e);
+    }
+    return ev;
+  }
+  function staffGoogleUrl(ev) {
+    var u = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(ev.title) + "&dates=" + ev.start + "/" + ev.end;
+    if (ev.place) u += "&location=" + encodeURIComponent(ev.place);
+    if (ev.desc) u += "&details=" + encodeURIComponent(ev.desc);
+    return u;
+  }
+  function staffScheduleHTML(d) {
+    var rows = parseStaffRows(d.rows, 7).map(function (p, i) {
+      return {
+        date: p[0],
+        time: p[1],
+        title: p[2],
+        place: p[3],
+        dept: p[4],
+        end: p[5],
+        detail: p[6],
+        ord: i
+      };
+    });
+    rows.sort(function (a, b) {
+      var ka = staffDateKey(a.date, a.time),
+        kb = staffDateKey(b.date, b.time);
+      if (ka !== kb) return ka < kb ? -1 : 1;
+      return a.ord - b.ord;
+    });
+    var showCal = d.calBtn !== "表示しない";
+    var h = '<div class="staff-schedule" data-staffcal>';
+    if (d.title && String(d.title).trim()) h += '<h3 class="sub-heading">' + esc(d.title) + '</h3>';
+    if (!rows.length) {
+      h += '<p class="ss-empty">予定がまだ登録されていません。ブロック設定の「予定一覧」に、日付・時刻・タイトル・場所・対象部門を1行に1件ずつ入力してください。</p>';
+      return h + '</div>';
+    }
+    var anyEv = false;
+    h += '<div class="ss-list">' + rows.map(function (r) {
+      var ev = showCal ? staffCalEvent(r) : null;
+      if (ev) anyEv = true;
+      var timeLabel = r.time;
+      if (r.end && staffCalParseTime(r.time) && staffCalParseTime(r.end)) timeLabel = r.time + "〜" + r.end;
+      return '<div class="ss-row"' + (ev ? ' data-ev-title="' + esc(ev.title) + '" data-ev-start="' + ev.start + '" data-ev-end="' + ev.end + '" data-ev-allday="' + (ev.allday ? "1" : "") + '" data-ev-place="' + esc(ev.place) + '" data-ev-desc="' + esc(ev.desc) + '"' : '') + '>' + (r.date ? '<span class="ss-date">' + esc(r.date) + '</span>' : '') + (timeLabel ? '<span class="ss-time">' + esc(timeLabel) + '</span>' : '') + '<span class="ss-title">' + esc(r.title) + '</span>' + (r.place ? '<span class="ss-meta">' + esc(r.place) + '</span>' : '') + (r.dept ? '<span class="ss-dept">' + esc(r.dept) + '</span>' : '') + (ev ? '<span class="ss-cal"><a class="ss-cal-btn gcal" href="' + esc(staffGoogleUrl(ev)) + '" target="_blank" rel="noopener">Googleカレンダーに追加</a><button type="button" class="ss-cal-btn" data-ss-ics>.icsをダウンロード（Appleカレンダー等）</button></span>' : '') + '</div>';
+    }).join("") + '</div>';
+    if (showCal && anyEv) h += '<div class="ss-allcal"><button type="button" class="ss-cal-btn" data-ss-ics-all>全予定を.icsでダウンロード</button></div>';
+    return h + '</div>';
+  }
+  function staffCalSiteImpl() {
+    function escIcs(s) {
+      return String(s == null ? "" : s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+    }
+    function stamp() {
+      var d = new Date();
+      function p(n) {
+        n = String(n);
+        return n.length < 2 ? "0" + n : n;
+      }
+      return d.getUTCFullYear() + p(d.getUTCMonth() + 1) + p(d.getUTCDate()) + "T" + p(d.getUTCHours()) + p(d.getUTCMinutes()) + p(d.getUTCSeconds()) + "Z";
+    }
+    function evFromEl(el) {
+      return {
+        title: el.getAttribute("data-ev-title") || "予定",
+        start: el.getAttribute("data-ev-start") || "",
+        end: el.getAttribute("data-ev-end") || "",
+        allday: el.getAttribute("data-ev-allday") === "1",
+        place: el.getAttribute("data-ev-place") || "",
+        desc: el.getAttribute("data-ev-desc") || ""
+      };
+    }
+    function buildIcs(evs) {
+      var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Nittai Festival//Staff Schedule//JA", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
+      var st = stamp();
+      evs.forEach(function (ev, i) {
+        if (!ev.start || !ev.end) return;
+        var hv = 0,
+          t = ev.title + "|" + ev.start;
+        for (var j = 0; j < t.length; j++) hv = hv * 31 + t.charCodeAt(j) | 0;
+        lines.push("BEGIN:VEVENT");
+        lines.push("UID:ss-" + ev.start + "-" + (hv >>> 0).toString(36) + "-" + i + "@nittaifestival");
+        lines.push("DTSTAMP:" + st);
+        if (ev.allday) {
+          lines.push("DTSTART;VALUE=DATE:" + ev.start);
+          lines.push("DTEND;VALUE=DATE:" + ev.end);
+        } else {
+          lines.push("DTSTART:" + ev.start);
+          lines.push("DTEND:" + ev.end);
+        }
+        lines.push("SUMMARY:" + escIcs(ev.title));
+        if (ev.place) lines.push("LOCATION:" + escIcs(ev.place));
+        if (ev.desc) lines.push("DESCRIPTION:" + escIcs(ev.desc));
+        if (!ev.allday) {
+          lines.push("BEGIN:VALARM");
+          lines.push("ACTION:DISPLAY");
+          lines.push("DESCRIPTION:" + escIcs(ev.title));
+          lines.push("TRIGGER:-PT30M");
+          lines.push("END:VALARM");
+        }
+        lines.push("END:VEVENT");
+      });
+      lines.push("END:VCALENDAR");
+      return lines.join("\r\n") + "\r\n";
+    }
+    function download(name, text) {
+      var blob = new Blob(["\ufeff" + text], {
+        type: "text/calendar;charset=utf-8"
+      });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      __tunnel.setUrlProp(a, "href", url);
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        URL.revokeObjectURL(url);
+        if (a.parentNode) a.parentNode.removeChild(a);
+      }, 500);
+    }
+    document.querySelectorAll("[data-staffcal]").forEach(function (w) {
+      if (w.getAttribute("data-sscal-bound") === "1") return;
+      __tunnel.setAttr(w, "data-sscal-bound", "1");
+      w.querySelectorAll("[data-ss-ics]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var row = btn.closest ? btn.closest("[data-ev-start]") : null;
+          if (row) download("event.ics", buildIcs([evFromEl(row)]));
+        });
+      });
+      var allBtn = w.querySelector("[data-ss-ics-all]");
+      if (allBtn) allBtn.addEventListener("click", function () {
+        var evs = [];
+        w.querySelectorAll("[data-ev-start]").forEach(function (r) {
+          evs.push(evFromEl(r));
+        });
+        if (evs.length) download("staff-schedule.ics", buildIcs(evs));
+      });
+    });
+  }
+  function staffCalScriptTag() {
+    return '<script>\n    (' + staffCalSiteImpl.toString() + ')();\n    <\/script>';
+  }
+  function setupStaffCalPreview() {
+    if (typeof previewSec === "undefined" || !previewSec) return;
+    if (previewSec.querySelector("[data-staffcal]")) staffCalSiteImpl();
+  }
+  function staffManualHTML(d, preview) {
+    var rows = parseStaffRows(d.rows, 4);
+    var groups = [],
+      gmap = {};
+    rows.forEach(function (p) {
+      var dept = p[0] || "部門共通";
+      if (!gmap[dept]) {
+        gmap[dept] = [];
+        groups.push({
+          dept: dept,
+          items: gmap[dept]
+        });
+      }
+      gmap[dept].push({
+        name: p[1],
+        url: p[2],
+        desc: p[3]
+      });
+    });
+    var h = '<div class="staff-manual">';
+    if (d.title && String(d.title).trim()) h += '<h3 class="sub-heading">' + esc(d.title) + '</h3>';
+    if (!groups.length) {
+      h += '<p class="ss-empty">資料がまだ登録されていません。ブロック設定の「資料一覧」に、部門名・資料名・URL・説明を1行に1件ずつ入力してください。</p>';
+      return h + '</div>';
+    }
+    groups.forEach(function (g) {
+      h += '<div class="sm-dept">' + esc(g.dept) + '</div>';
+      g.items.forEach(function (it) {
+        var isPdf = /\.pdf($|\?)/i.test(it.url || "");
+        var embed = d.embed === "PDFを埋め込む" && isPdf && it.url;
+        h += '<div class="sm-item">';
+        if (it.url) {
+          h += preview ? '<a class="sm-link" href="#" onclick="return false">' + esc(it.name || it.url) + '</a>' : '<a class="sm-link" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.name || it.url) + '</a>';
+        } else if (it.name) {
+          h += '<span class="sm-link">' + esc(it.name) + '</span>';
+        }
+        if (it.desc) h += '<p class="sm-desc">' + esc(it.desc) + '</p>';
+        if (embed) {
+          h += preview ? '<div class="sm-frame-ph">PDF（' + esc(it.url) + '）がここに埋め込まれて表示されます</div>' : '<iframe class="sm-frame" src="' + esc(it.url) + '" title="' + esc(it.name || "資料PDF") + '"></iframe>';
+        }
+        h += '</div>';
+      });
+    });
+    return h + '</div>';
+  }
+  function staffInstaHTML(d, preview) {
+    var rows = parseStaffRows(d.rows, 2).filter(function (p) {
+      return !!p[0];
+    });
+    var h = '<div class="staff-insta">';
+    if (d.title && String(d.title).trim()) h += '<h3 class="sub-heading">' + esc(d.title) + '</h3>';
+    if (!rows.length) {
+      h += '<p class="si-empty">投稿がまだ登録されていません。ブロック設定の「投稿一覧」に、Instagramの投稿URLとキャプションを1行に1件ずつ入力してください。</p>';
+    } else {
+      h += '<div class="si-grid">' + rows.map(function (p) {
+        var inner = '<div class="si-bar"></div><div class="si-body"><div class="si-brand">INSTAGRAM</div>' + '<div class="si-cap">' + esc(p[1] || "投稿を見る") + '</div><div class="si-more">投稿を見る →</div></div>';
+        return preview ? '<a class="si-card" href="#" onclick="return false">' + inner + '</a>' : '<a class="si-card" href="' + esc(p[0]) + '" target="_blank" rel="noopener">' + inner + '</a>';
+      }).join("") + '</div>';
+    }
+    if (d.accountUrl && String(d.accountUrl).trim()) {
+      h += preview ? '<div style="text-align:center;"><a class="btn" href="#" onclick="return false">' + esc(d.accountLabel || "公式アカウントを見る") + '</a></div>' : '<div style="text-align:center;"><a class="btn" href="' + esc(d.accountUrl) + '" target="_blank" rel="noopener">' + esc(d.accountLabel || "公式アカウントを見る") + '</a></div>';
+    }
+    return h + '</div>';
+  }
+  function staffShiftDayInfo(v) {
+    var s = String(v || "").trim();
+    if (/両/.test(s)) return {
+      key: "both",
+      label: "両日",
+      ord: 2
+    };
+    if (s.indexOf("2") >= 0) return {
+      key: "d2",
+      label: "2日目",
+      ord: 1
+    };
+    if (s.indexOf("1") >= 0) return {
+      key: "d1",
+      label: "1日目",
+      ord: 0
+    };
+    if (s) return {
+      key: "x:" + s,
+      label: s,
+      ord: 3
+    };
+    return {
+      key: "none",
+      label: "日付未定",
+      ord: 3
+    };
+  }
+  function staffShiftMin(v) {
+    var m = String(v || "").match(/(\d{1,2})[:：時](\d{2})?/);
+    if (!m) return 9999;
+    return parseInt(m[1], 10) * 60 + (m[2] ? parseInt(m[2], 10) : 0);
+  }
+  function staffShiftHTML(d) {
+    var rows = parseStaffRows(d.rows, 9).map(function (p, i) {
+      return {
+        proj: p[0] || "その他",
+        day: staffShiftDayInfo(p[1]),
+        start: p[2],
+        end: p[3],
+        person: p[4],
+        place: p[5],
+        task: p[6],
+        note: p[7],
+        dept: p[8],
+        ord: i
+      };
+    });
+    var h = '<div class="staff-shift" data-staffshift>';
+    if (d.title && String(d.title).trim()) h += '<h3 class="sub-heading">' + esc(d.title) + '</h3>';
+    if (!rows.length) {
+      h += '<p class="sf-empty">シフトがまだ登録されていません。ブロック設定の「シフト一覧」に、企画名・日・開始・終了・担当者名・配置場所・業務内容・備考を1行に1件ずつ入力してください。</p>';
+      return h + '</div>';
+    }
+    var projs = [],
+      pmap = {};
+    rows.forEach(function (r) {
+      if (!pmap[r.proj]) {
+        pmap[r.proj] = [];
+        projs.push({
+          name: r.proj,
+          items: pmap[r.proj]
+        });
+      }
+      pmap[r.proj].push(r);
+    });
+    if (d.tabs !== "表示しない" && projs.length > 1) {
+      h += '<div class="sf-tabs"><button type="button" class="sf-tab active" data-sf-tab="all">全企画</button>' + projs.map(function (g, gi) {
+        return '<button type="button" class="sf-tab" data-sf-tab="' + gi + '">' + esc(g.name) + '</button>';
+      }).join("") + '</div>';
+    }
+    projs.forEach(function (g, gi) {
+      var items = g.items.slice().sort(function (a, b) {
+        if (a.day.ord !== b.day.ord) return a.day.ord - b.day.ord;
+        var ma = staffShiftMin(a.start),
+          mb = staffShiftMin(b.start);
+        if (ma !== mb) return ma - mb;
+        return a.ord - b.ord;
+      });
+      h += '<div class="sf-panel" data-sf-panel="' + gi + '">';
+      h += '<div class="sf-dept">' + esc(g.name) + '</div>';
+      var curDay = null;
+      items.forEach(function (r) {
+        if (r.day.key !== curDay) {
+          curDay = r.day.key;
+          h += '<div class="sf-day">' + esc(r.day.label) + '</div>';
+        }
+        var time = [r.start, r.end].filter(Boolean).join("〜");
+        h += '<div class="sf-card"><div class="sf-top">' + (time ? '<span class="sf-time">' + esc(time) + '</span>' : '') + (r.person ? '<span class="sf-person">' + esc(r.person) + '</span>' : '') + (r.place ? '<span class="sf-place">' + esc(r.place) + '</span>' : '') + (r.dept ? '<span class="sf-deptchip">' + esc(r.dept) + '</span>' : '') + '</div>' + (r.task ? '<div class="sf-task">' + esc(r.task) + '</div>' : '') + (r.note ? '<div class="sf-note">' + esc(r.note) + '</div>' : '') + '</div>';
+      });
+      h += '</div>';
+    });
+    return h + '</div>';
+  }
+  function staffShiftSiteImpl() {
+    document.querySelectorAll("[data-staffshift]").forEach(function (w) {
+      if (w.getAttribute("data-sf-bound") === "1") return;
+      __tunnel.setAttr(w, "data-sf-bound", "1");
+      var tabs = w.querySelectorAll("[data-sf-tab]");
+      var panels = w.querySelectorAll("[data-sf-panel]");
+      if (!tabs.length) return;
+      function show(key) {
+        tabs.forEach(function (t) {
+          t.classList.toggle("active", t.getAttribute("data-sf-tab") === key);
+        });
+        panels.forEach(function (p) {
+          p.hidden = key !== "all" && p.getAttribute("data-sf-panel") !== key;
+        });
+      }
+      tabs.forEach(function (t) {
+        t.addEventListener("click", function () {
+          show(t.getAttribute("data-sf-tab"));
+        });
+      });
+      show("all");
+    });
+  }
+  function staffShiftScriptTag() {
+    return '<script>\n    (' + staffShiftSiteImpl.toString() + ')();\n    <\/script>';
+  }
+  function setupStaffShiftPreview() {
+    if (typeof previewSec === "undefined" || !previewSec) return;
+    if (previewSec.querySelector("[data-staffshift]")) staffShiftSiteImpl();
   }
   var PIN_ICONS = [{
     v: "kikaku",
@@ -8327,6 +9294,72 @@ ${v}`;
           if (obj.wordhuntData) {
             wordhuntData = sanitizeWordhunt(obj.wordhuntData);
           }
+          if (!project.pages.some(function (p) {
+            return p.key === "staff";
+          })) {
+            project.pages.push(sanitizePageExtras({
+              id: "pg-staff",
+              key: "staff",
+              name: "実行委員専用",
+              en: "STAFF",
+              jp: "実行委員専用",
+              file: "staff.html",
+              bg: "",
+              seoTitle: "",
+              seoDesc: "",
+              customCode: "",
+              bgColor: "",
+              bgImage: "",
+              ctaOn: false,
+              ctaText: "",
+              ctaHref: "",
+              ctaColor: "#ff9e00",
+              backscreenOn: false,
+              bsSignText: "",
+              bsAdText: "",
+              bsAdLogoL: "",
+              bsAdLogoR: "",
+              bsAdLogoLSize: "標準",
+              bsAdLogoRSize: "標準",
+              blocks: buildStaffPageBlocks()
+            }));
+          }
+          project.pages.forEach(function (p) {
+            if (p.key !== "staff") return;
+            if (p.blocks.some(function (b) {
+              return b.type === "staffshift";
+            })) return;
+            var insAt = -1;
+            p.blocks.forEach(function (b, bi) {
+              if (b.type === "staffschedule") insAt = bi;
+            });
+            if (insAt < 0) p.blocks.forEach(function (b, bi) {
+              if (b.type === "staffgate" && insAt < 0) insAt = bi;
+            });
+            p.blocks.splice(insAt + 1, 0, newBlock("staffshift"));
+          });
+          (function () {
+            var OLD_RF_DEPTS = "企画部門\n広報部門\n総務部門\nステージ部門\n運営部門";
+            var NEW_RF_DEPTS = "本部\nメイン\n自主\nスポーツ\nPR";
+            var OLD_MANUAL_ROWS = "全部門共通|当日運営マニュアル|documents/staff-manual.pdf|当日の動き・集合場所・連絡体制をまとめた資料\n広報部門|SNS投稿ガイドライン|documents/sns-guide.pdf|投稿の手順と写真の扱いの注意点";
+            var NEW_MANUAL_ROWS = "全部門共通|当日運営マニュアル|documents/staff-manual.pdf|当日の動き・集合場所・連絡体制をまとめた資料\nPR|SNS投稿ガイドライン|documents/sns-guide.pdf|投稿の手順と写真の扱いの注意点";
+            var OLD_SHIFT_ROWS = "総務部門|1日目|8:30|12:00|山田|総合案内所|受付・案内|12時に交代\n総務部門|1日目|12:00|16:00|佐藤|総合案内所|受付・案内|\n総務部門|2日目|8:30|12:00|鈴木|総合案内所|受付・案内|\nステージ部門|1日目|9:00|13:00|田中|メインステージ|進行補助・機材確認|雨天時は体育館に変更\nステージ部門|2日目|13:00|17:00|高橋|メインステージ|撤収補助|";
+            var NEW_SHIFT_ROWS = "本部|1日目|8:30|12:00|山田|総合案内所|受付・案内|12時に交代\n本部|1日目|12:00|16:00|佐藤|総合案内所|受付・案内|\n本部|2日目|8:30|12:00|鈴木|総合案内所|受付・案内|\nメイン|1日目|9:00|13:00|田中|メインステージ|進行補助・機材確認|雨天時は体育館に変更\nメイン|2日目|13:00|17:00|高橋|メインステージ|撤収補助|";
+            var KIKAKU_SHIFT_ROWS = "ミニ実演会|1日目|10:30|12:00|山田|メインステージ|進行補助・受付|\nミニ実演会|2日目|10:30|12:00|佐藤|メインステージ|進行補助・受付|\n受付|1日目|8:30|12:00|鈴木|総合案内所|受付・案内|12時に交代\n受付|1日目|12:00|16:00|高橋|総合案内所|受付・案内|\n模擬店|2日目|9:00|13:00|田中|北門付近|出店団体サポート|雨天時は場所変更あり";
+            project.pages.forEach(function (pg) {
+              pg.blocks.forEach(function (b) {
+                if (!b || !b.data) return;
+                if (b.type === "recruitform" && b.data.departments === OLD_RF_DEPTS) b.data.departments = NEW_RF_DEPTS;
+                if (b.type === "staffmanual" && b.data.rows === OLD_MANUAL_ROWS) b.data.rows = NEW_MANUAL_ROWS;
+                if (b.type === "staffshift" && b.data.rows === OLD_SHIFT_ROWS) b.data.rows = NEW_SHIFT_ROWS;
+                if (b.type === "staffshift" && b.data.rows === NEW_SHIFT_ROWS) b.data.rows = KIKAKU_SHIFT_ROWS;
+                if (b.type === "deptcard" && b.data.name === "企画部門") {
+                  b.data.name = "本部";
+                  if (b.data.desc === "フェスティバルの企画を考える部門です。") b.data.desc = "実行委員会全体の運営をまとめる部門です。";
+                }
+              });
+            });
+          })();
           currentPageId = obj.currentPageId;
           loaded = true;
         }
@@ -8383,6 +9416,16 @@ ${v}`;
           var b = newBlock("wordhunt");
           return b;
         }()];
+        if (p.key === "recruit") p.blocks = [function () {
+          var b = newBlock("heading");
+          b.data.en = "RECRUIT";
+          b.data.jp = "実行委員募集";
+          return b;
+        }(), function () {
+          var b = newBlock("recruitform");
+          return b;
+        }()];
+        if (p.key === "staff") p.blocks = buildStaffPageBlocks();
       });
       currentPageId = "pg-news";
       isRestoring = true;
@@ -9297,6 +10340,18 @@ ${v}`;
         return kikakuListHTML(d, false) + "\n    " + kikakuListScript() + "\n    " + nfSharedScript();
       case "wordhunt":
         return wordhuntHTML(d, false) + "\n    " + wordhuntScriptTag();
+      case "recruitform":
+        return recruitFormHTML(d, false) + "\n    " + recruitFormScriptTag();
+      case "staffgate":
+        return "\x3C!-- \u59D4\u54E1\u5C02\u7528\u30B2\u30FC\u30C8\uFF08\u7C21\u6613\u7248\uFF09\uFF1A\u5408\u8A00\u8449\u306F\u3053\u306EHTML\u30BD\u30FC\u30B9\u306E\u4E2D\u306B\u3082\u542B\u307E\u308C\u3001\u30BD\u30FC\u30B9\u3092\u898B\u308C\u3070\u8AAD\u3081\u307E\u3059\u3002\u500B\u4EBA\u60C5\u5831\u306A\u3069\u3001\u77E5\u3089\u308C\u3066\u56F0\u308B\u5185\u5BB9\u306F\u3053\u306E\u30B2\u30FC\u30C8\u306E\u4E0B\u306B\u7F6E\u304B\u306A\u3044\u3067\u304F\u3060\u3055\u3044 -->\n    " + staffGateHTML(d, false) + "\n    " + staffGateScriptTag();
+      case "staffschedule":
+        return staffScheduleHTML(d) + (d.calBtn !== "表示しない" ? "\n    " + staffCalScriptTag() : "");
+      case "staffshift":
+        return staffShiftHTML(d) + "\n    " + staffShiftScriptTag();
+      case "staffmanual":
+        return staffManualHTML(d, false);
+      case "staffinsta":
+        return staffInstaHTML(d, false);
       case "campusmap":
         return campusMapHTML(b, false) + "\n    " + campusMapScript() + "\n    " + campusMapSearchScript() + "\n    " + nfSharedScript();
       case "timetable":
@@ -9543,6 +10598,18 @@ ${v}`;
         return kikakuListHTML(d, true);
       case "wordhunt":
         return wordhuntHTML(d, true);
+      case "recruitform":
+        return recruitFormHTML(d, true);
+      case "staffgate":
+        return staffGateHTML(d, true);
+      case "staffschedule":
+        return staffScheduleHTML(d);
+      case "staffshift":
+        return staffShiftHTML(d);
+      case "staffmanual":
+        return staffManualHTML(d, true);
+      case "staffinsta":
+        return staffInstaHTML(d, true);
       case "campusmap":
         return campusMapHTML(b, true);
       case "timetable":
@@ -9676,6 +10743,20 @@ ${v}`;
     });
     var imgComment = Object.keys(imgNames).length ? "\x3C!-- \u2605\u9078\u3093\u3060\u753B\u50CF\u306F images \u30D5\u30A9\u30EB\u30C0\u306B\u5165\u308C\u3066\u304F\u3060\u3055\u3044\uFF1A" + Object.keys(imgNames).join("、") + " -->\n" : "";
     return (fonts ? fonts : "") + commonSettingsComment() + (css ? css : "") + (decoCss ? decoCss : "") + (motionCss ? motionCss : "") + imgComment + out.join("\n") + (motionScript ? motionScript : "");
+  }
+  function buildStaffPageBlocks() {
+    function mk(type, over) {
+      var b = newBlock(type);
+      Object.keys(over || {}).forEach(function (k) {
+        b.data[k] = over[k];
+      });
+      return b;
+    }
+    return [mk("staffgate", {}), mk("staffschedule", {}), mk("staffshift", {}), mk("staffmanual", {}), mk("staffinsta", {}), mk("subheading", {
+      text: "全体連絡"
+    }), mk("text", {
+      body: "委員全員への連絡をここに書きます。\n例：次回全体ミーティングの日程変更、持ち物、当日の集合場所など。"
+    })];
   }
   function buildHomeImageBlocks() {
     function mk(type, over) {
@@ -11696,6 +12777,10 @@ ${v}`;
     setupGlobalSearchPreview();
     setupFavDetailPreview();
     setupPosterPreview();
+    setupRecruitFormPreview();
+    setupStaffGatePreview();
+    setupStaffShiftPreview();
+    setupStaffCalPreview();
     var mode = document.querySelector('input[name="mode"]:checked').value;
     var pgOut = getCurrentPage();
     var hasCustomOut = !!(pgOut && String(pgOut.customCode || "").trim());
@@ -14875,6 +15960,10 @@ ${v}`;
           case "recruit":
             if (isBadLink(d.form)) addB("error", "応募フォームURLが未設定です");else if (isFormPlaceholder(d.form)) addB("warning", "応募フォームURLが初期値（https://forms.gle/）のままです");
             break;
+          case "recruitform":
+            if (!rfDepartments(d).length) addB("error", "実行委員募集フォームの希望部門の選択肢が未設定です（ブロック設定で部門を1行に1つずつ入力してください）");
+            if (!String(d.submitUrl || "").trim()) addB("warning", "実行委員募集フォームの送信先URLが未設定です。このままでも応募内容のコピー／メール送信フォールバックで動作しますが、自動で受け取りたい場合はGoogleフォーム等の送信先URLを設定してください");
+            break;
           case "access":
             if (isBadLink(d.mapurl)) addB("error", "アクセス情報のGoogleマップURLが未設定です");else if (String(d.mapurl).trim() === "https://maps.google.com/") addB("warning", "GoogleマップURLが初期値のままです（実際の場所のURLに変えてください）");
             break;
@@ -14954,6 +16043,25 @@ ${v}`;
             break;
           case "wordhunt":
             if (!wordhuntData.spots.length) addB("error", "ワードハントのスポットが0件です（ワードハント設定でスポットを登録してください）");else if (!String(wordhuntData.keyword || "").trim()) addB("warning", "ワードハントのキーワードが未設定です（完成画面にキーワードが出ません）");
+            break;
+          case "staffgate":
+            if (!String(d.pass || "").trim()) addB("error", "委員専用ゲートの合言葉が未設定です。合言葉を入力するまでゲートは開きません（ブロック設定で、委員だけに伝える合言葉を入力してください）");
+            break;
+          case "staffschedule":
+            if (!parseStaffRows(d.rows, 5).length) addB("error", "委員スケジュールに予定が1件もありません（ブロック設定で予定を入力してください）");
+            break;
+          case "staffmanual":
+            if (!parseStaffRows(d.rows, 4).length) addB("error", "部門マニュアルに資料が1件もありません（ブロック設定で資料を入力してください）");else if (parseStaffRows(d.rows, 4).some(function (p) {
+              return !p[2];
+            })) addB("warning", "部門マニュアルにURLが未入力の資料があります");
+            break;
+          case "staffinsta":
+            if (!parseStaffRows(d.rows, 2).length && !String(d.accountUrl || "").trim()) addB("warning", "インスタ投稿に投稿URLが無く、公式アカウントのURLも未設定です");
+            break;
+          case "staffshift":
+            if (!parseStaffRows(d.rows, 9).length) addB("error", "当日シフト表にシフトが1件もありません（ブロック設定でシフトを入力してください）");else if (parseStaffRows(d.rows, 9).some(function (p) {
+              return !p[0];
+            })) addB("warning", "当日シフト表に企画名が未入力のシフトがあります（「その他」にまとめられます）");
             break;
         }
       });
